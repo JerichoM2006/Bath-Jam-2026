@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://cqd6xis4gj8m7"]
+
+[ext_resource type="Script" uid="uid://cs6nxblkuiv86" path="res://rpg/overview/dialogue/rpg_dialogue.gd" id="1_yhsm1"]
+[ext_resource type="Script" uid="uid://veemwj007nss" path="res://visual_novel/control_manager/vn_character_manager.gd" id="2_263np"]
+[ext_resource type="Script" uid="uid://dm7vyitvtx1k1" path="res://visual_novel/control_manager/vn_dialogue_manager.gd" id="2_a751c"]
+[ext_resource type="Script" uid="uid://23vvwu3r2ghl" path="res://rpg/overview/dialogue/dialogue_resource.gd" id="2_ylh6h"]
+[ext_resource type="Texture2D" uid="uid://dxa76ivpw6mxg" path="res://V1-hq.webp" id="3_0pwp3"]
+[ext_resource type="Texture2D" uid="uid://bmc7ddgsv3lxe" path="res://skeleton right.png" id="4_0pwp3"]
+
+[sub_resource type="Resource" id="Resource_263np"]
+script = ExtResource("2_ylh6h")
+sprite = ExtResource("3_0pwp3")
+name = "V1"
+dialgoue = "I hate you!!!"
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="Resource" id="Resource_ylh6h"]
+script = ExtResource("2_ylh6h")
+sprite = ExtResource("4_0pwp3")
+name = "Skelly"
+dialgoue = "I hate you too!!! V1 I never liked you."
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[node name="RPGDialogue" type="Control" unique_id=1567450705 node_paths=PackedStringArray("sprite_manager", "dialogue_manager")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_yhsm1")
+sprite_manager = NodePath("Character")
+dialogue_manager = NodePath("DialogueMargin")
+rpg_script = Array[ExtResource("2_ylh6h")]([SubResource("Resource_263np"), SubResource("Resource_ylh6h")])
+
+[node name="Character" type="Control" parent="." unique_id=336638679 node_paths=PackedStringArray("character_left", "character_middle", "character_right")]
+layout_mode = 1
+anchor_left = 0.25
+anchor_top = 1.0
+anchor_right = 0.25
+anchor_bottom = 1.0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("2_263np")
+character_height = 750.0
+character_left = NodePath("Sprite")
+character_middle = NodePath("Sprite")
+character_right = NodePath("Sprite")
+
+[node name="Sprite" type="TextureRect" parent="Character" unique_id=1972947106]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+offset_transform_pivot_ratio = Vector2(0.5, 1)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 2
+
+[node name="DialogueMargin" type="MarginContainer" parent="." unique_id=195067495 node_paths=PackedStringArray("name_label", "dialogue_label")]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_right = 100
+script = ExtResource("2_a751c")
+name_label = NodePath("DialogueBox/NameRow/NamePlate/NameMargin/Name")
+dialogue_label = NodePath("DialogueBox/PanelContainer/Margin/DialogueText")
+
+[node name="DialogueBox" type="VBoxContainer" parent="DialogueMargin" unique_id=2060220991]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="NameRow" type="MarginContainer" parent="DialogueMargin/DialogueBox" unique_id=268560382]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+
+[node name="NamePlate" type="PanelContainer" parent="DialogueMargin/DialogueBox/NameRow" unique_id=299428113]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="NameMargin" type="MarginContainer" parent="DialogueMargin/DialogueBox/NameRow/NamePlate" unique_id=1632007577]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 6
+
+[node name="Name" type="RichTextLabel" parent="DialogueMargin/DialogueBox/NameRow/NamePlate/NameMargin" unique_id=827196650]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 40
+theme_override_font_sizes/bold_font_size = 40
+bbcode_enabled = true
+text = "[b]Suriya[/b]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="DialogueMargin/DialogueBox" unique_id=1781256732]
+custom_minimum_size = Vector2(0, 260)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="DialogueMargin/DialogueBox/PanelContainer" unique_id=1902198889]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="DialogueText" type="RichTextLabel" parent="DialogueMargin/DialogueBox/PanelContainer/Margin" unique_id=339420297]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "Suriya needed to see if he could reach his lecture in time"

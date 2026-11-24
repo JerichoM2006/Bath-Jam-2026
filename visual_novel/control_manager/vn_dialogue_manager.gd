@@ -13,11 +13,11 @@ var _type_id := 0
 
 func show_line(speaker: String, text: String) -> void:
 	name_label.text = "[b]%s[/b]" % speaker
-
+	
 	dialogue_label.text = text
 	dialogue_label.visible_characters = 0
 	_is_typing = true
-
+	
 	_type_id += 1
 	_type_text(_type_id)
 
