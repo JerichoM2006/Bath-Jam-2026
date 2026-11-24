@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://fqqm41elkqa6" path="res://visual_novel/script_logic/vn_script.gd" id="2_ovt7o"]
 [ext_resource type="Script" uid="uid://ddim5t3sbyvr5" path="res://visual_novel/script_logic/vn_command.gd" id="2_vk7sf"]
 [ext_resource type="Script" uid="uid://tsj50ky1vw2e" path="res://visual_novel/script_logic/commands/cmd_line.gd" id="3_ge5ay"]
+[ext_resource type="Script" uid="uid://badk0k73ola6j" path="res://visual_novel/script_logic/commands/cmd_hide_character.gd" id="4_ge5ay"]
 
 [sub_resource type="Resource" id="Resource_ge5ay"]
 script = ExtResource("3_ge5ay")
@@ -11,9 +12,13 @@ speaker = "Jericho"
 dialogue = "How dare you kill Suriya!!!"
 metadata/_custom_type_script = "uid://tsj50ky1vw2e"
 
+[sub_resource type="Resource" id="Resource_8hq2q"]
+script = ExtResource("4_ge5ay")
+metadata/_custom_type_script = "uid://badk0k73ola6j"
+
 [sub_resource type="Resource" id="Resource_vk7sf"]
 script = ExtResource("1_clswq")
-commands = Array[ExtResource("2_vk7sf")]([SubResource("Resource_ge5ay")])
+commands = Array[ExtResource("2_vk7sf")]([SubResource("Resource_ge5ay"), SubResource("Resource_8hq2q")])
 metadata/_custom_type_script = "uid://2ll31v1lcvuq"
 
 [resource]
