@@ -7,6 +7,10 @@
 [ext_resource type="Script" uid="uid://sqgn5uplpsmo" path="res://visual_novel/script_logic/commands/cmd_show_character.gd" id="4_1fjo8"]
 [ext_resource type="Texture2D" uid="uid://dxa76ivpw6mxg" path="res://V1-hq.webp" id="5_1fjo8"]
 [ext_resource type="Script" uid="uid://badk0k73ola6j" path="res://visual_novel/script_logic/commands/cmd_hide_character.gd" id="6_3jcjd"]
+[ext_resource type="Script" uid="uid://ckjrhoh8xqqk8" path="res://visual_novel/script_logic/vn_choice.gd" id="7_7a8os"]
+[ext_resource type="Script" uid="uid://bw0hvjpainhie" path="res://visual_novel/script_logic/commands/cmd_choice.gd" id="8_h4nnl"]
+[ext_resource type="Resource" uid="uid://dsjbgw4qriaaa" path="res://visual_novel/scripts/script_test_1.tres" id="8_nhven"]
+[ext_resource type="Resource" uid="uid://0yfii1ppyhlh" path="res://visual_novel/scripts/script_test_2.tres" id="9_jqr6v"]
 
 [sub_resource type="Resource" id="Resource_n8kj0"]
 script = ExtResource("3_n8kj0")
@@ -39,7 +43,29 @@ script = ExtResource("1_28iux")
 commands = Array[ExtResource("2_4npjl")]([SubResource("Resource_3jcjd"), SubResource("Resource_vme1l")])
 metadata/_custom_type_script = "uid://2ll31v1lcvuq"
 
+[sub_resource type="Resource" id="Resource_4rwt2"]
+script = ExtResource("7_7a8os")
+title = "Kill Suriya"
+next = ExtResource("8_nhven")
+metadata/_custom_type_script = "uid://ckjrhoh8xqqk8"
+
+[sub_resource type="Resource" id="Resource_pheyc"]
+script = ExtResource("7_7a8os")
+title = "Kill Jericho"
+next = ExtResource("9_jqr6v")
+metadata/_custom_type_script = "uid://ckjrhoh8xqqk8"
+
+[sub_resource type="Resource" id="Resource_j6jti"]
+script = ExtResource("8_h4nnl")
+choices = Array[ExtResource("7_7a8os")]([SubResource("Resource_4rwt2"), SubResource("Resource_pheyc")])
+metadata/_custom_type_script = "uid://bw0hvjpainhie"
+
+[sub_resource type="Resource" id="Resource_ip6gv"]
+script = ExtResource("1_28iux")
+commands = Array[ExtResource("2_4npjl")]([SubResource("Resource_j6jti")])
+metadata/_custom_type_script = "uid://2ll31v1lcvuq"
+
 [resource]
 script = ExtResource("2_k6dpy")
-beats = Array[ExtResource("1_28iux")]([SubResource("Resource_4npjl"), SubResource("Resource_1fjo8")])
+beats = Array[ExtResource("1_28iux")]([SubResource("Resource_4npjl"), SubResource("Resource_1fjo8"), SubResource("Resource_ip6gv")])
 metadata/_custom_type_script = "uid://fqqm41elkqa6"

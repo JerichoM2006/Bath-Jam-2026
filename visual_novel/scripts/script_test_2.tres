@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="VNScript" format=3 uid="uid://0yfii1ppyhlh"]
+
+[ext_resource type="Script" uid="uid://2ll31v1lcvuq" path="res://visual_novel/script_logic/vn_beat.gd" id="1_84lin"]
+[ext_resource type="Script" uid="uid://ddim5t3sbyvr5" path="res://visual_novel/script_logic/vn_command.gd" id="2_m1p6x"]
+[ext_resource type="Script" uid="uid://tsj50ky1vw2e" path="res://visual_novel/script_logic/commands/cmd_line.gd" id="3_7y5wh"]
+[ext_resource type="Script" uid="uid://fqqm41elkqa6" path="res://visual_novel/script_logic/vn_script.gd" id="4_i37jt"]
+
+[sub_resource type="Resource" id="Resource_ge5ay"]
+script = ExtResource("3_7y5wh")
+speaker = "Suriya"
+dialogue = "How dare you kill Jericho!!!"
+metadata/_custom_type_script = "uid://tsj50ky1vw2e"
+
+[sub_resource type="Resource" id="Resource_vk7sf"]
+script = ExtResource("1_84lin")
+commands = Array[ExtResource("2_m1p6x")]([SubResource("Resource_ge5ay")])
+metadata/_custom_type_script = "uid://2ll31v1lcvuq"
+
+[resource]
+script = ExtResource("4_i37jt")
+beats = Array[ExtResource("1_84lin")]([SubResource("Resource_vk7sf")])
+metadata/_custom_type_script = "uid://fqqm41elkqa6"

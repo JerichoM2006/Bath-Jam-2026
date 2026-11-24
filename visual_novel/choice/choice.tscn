@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b7in4pn0x36ga"]
+
+[ext_resource type="Script" uid="uid://cw04lreae206w" path="res://visual_novel/choice/choice.gd" id="1_a3dsq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ln4xa"]
+bg_color = Color(0.65202445, 0.13625708, 9.62615e-08, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lykml"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="Choice" type="PanelContainer" unique_id=2125222826 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 75)
+theme_override_styles/panel = SubResource("StyleBoxFlat_ln4xa")
+script = ExtResource("1_a3dsq")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="." unique_id=2034903262]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_lykml")
+text = "fdfddfdfdfdfdfdfd"

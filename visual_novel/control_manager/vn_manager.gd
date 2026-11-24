@@ -4,6 +4,7 @@ extends Control
 @export_group("References")
 @export var background_manager: VNBackgroundManager
 @export var character_manager: VNCharacterManager
+@export var choice_manager: VNChoiceManager
 @export var dialogue_manager: VNDialogueManager
 
 @export_group("Script")
@@ -11,16 +12,31 @@ extends Control
 
 signal script_finished
 
+var _script_id: int = 0
+
 func _ready() -> void:
+	choice_manager.choice_chosen.connect(new_script)
+	
 	if not vn_script:
 		push_warning("WARNING::vn_manager.gd::_ready::No script")
 		return
 	
 	_run_script()
 
-func _run_script():
+func new_script(new: VNScript) -> void:
+	choice_manager.clear_choices()
+	vn_script = new
+	_run_script()
+
+func _run_script() -> void:
+	_script_id += 1
+	var current_script_id: int = _script_id
+	
 	for beat in vn_script.beats:
 		for cmd in beat.commands:
 			cmd.execute(self)
 		await dialogue_manager.line_advanced
+		if current_script_id != _script_id:
+			return
+	
 	script_finished.emit()

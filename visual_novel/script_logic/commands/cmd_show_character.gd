@@ -6,4 +6,3 @@ extends VNCommand
 
 func execute(_vn: VNManager) -> void:
 	_vn.character_manager.show_character(slot, tex)
-	_vn.character_manager.enter(slot)

@@ -5,11 +5,13 @@
 [ext_resource type="Script" uid="uid://bywe437rki26a" path="res://visual_novel/control_manager/vn_background_manager.gd" id="2_lykml"]
 [ext_resource type="Script" uid="uid://veemwj007nss" path="res://visual_novel/control_manager/vn_character_manager.gd" id="3_f07yr"]
 [ext_resource type="Script" uid="uid://dm7vyitvtx1k1" path="res://visual_novel/control_manager/vn_dialogue_manager.gd" id="4_ip6gv"]
+[ext_resource type="Script" uid="uid://cn2w0uuj1s84f" path="res://visual_novel/control_manager/vn_choice_manager.gd" id="5_f07yr"]
+[ext_resource type="PackedScene" uid="uid://b7in4pn0x36ga" path="res://visual_novel/choice/choice.tscn" id="6_ip6gv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e3avo"]
 bg_color = Color(0, 0, 0, 1)
 
-[node name="Visual Novel" type="Control" unique_id=1904219794 node_paths=PackedStringArray("background_manager", "character_manager", "dialogue_manager")]
+[node name="Visual Novel" type="Control" unique_id=1904219794 node_paths=PackedStringArray("background_manager", "character_manager", "choice_manager", "dialogue_manager")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,6 +22,7 @@ mouse_filter = 2
 script = ExtResource("1_3vp72")
 background_manager = NodePath("BackgroundLayer")
 character_manager = NodePath("CharacterLayer")
+choice_manager = NodePath("ChoiceLayer")
 dialogue_manager = NodePath("DialogueLayer")
 vn_script = ExtResource("2_f07yr")
 
@@ -132,6 +135,60 @@ offset_transform_pivot_ratio = Vector2(0.5, 1)
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 2
+
+[node name="ChoiceLayer" type="Control" parent="." unique_id=464302097 node_paths=PackedStringArray("choice_box")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_f07yr")
+choice_box = NodePath("Margin/ChoiceBox")
+choice_scene = ExtResource("6_ip6gv")
+
+[node name="Margin" type="MarginContainer" parent="ChoiceLayer" unique_id=635420209]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 700
+theme_override_constants/margin_right = 700
+
+[node name="ChoiceBox" type="VBoxContainer" parent="ChoiceLayer/Margin" unique_id=568405400]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="ChoiceLayer" type="Control" parent="ChoiceLayer" unique_id=250980988 node_paths=PackedStringArray("choice_box")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_f07yr")
+choice_box = NodePath("Margin/ChoiceBox")
+choice_scene = ExtResource("6_ip6gv")
+
+[node name="Margin" type="MarginContainer" parent="ChoiceLayer/ChoiceLayer" unique_id=586140221]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 700
+theme_override_constants/margin_right = 700
+
+[node name="ChoiceBox" type="VBoxContainer" parent="ChoiceLayer/ChoiceLayer/Margin" unique_id=362366266]
+layout_mode = 2
+theme_override_constants/separation = 50
 
 [node name="DialogueLayer" type="Control" parent="." unique_id=1664918987 node_paths=PackedStringArray("name_label", "dialogue_label")]
 layout_mode = 1
