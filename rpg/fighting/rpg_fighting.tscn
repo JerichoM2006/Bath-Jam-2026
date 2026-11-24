@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://b706p2m54lvc0"]
+
+[ext_resource type="Script" uid="uid://b6euktvr6ueqf" path="res://rpg/fighting/fighting_manager.gd" id="1_55vse"]
+[ext_resource type="Texture2D" uid="uid://bmc7ddgsv3lxe" path="res://skeleton right.png" id="1_k80ri"]
+[ext_resource type="Script" uid="uid://bbuj3623wtlub" path="res://rpg/fighting/enemy_manager.gd" id="2_q67o1"]
+[ext_resource type="PackedScene" uid="uid://bo2rmqm3mvps1" path="res://rpg/fighting/enemy.tscn" id="3_q67o1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ln4xa"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e3avo"]
+bg_color = Color(0, 0, 1, 1)
+
+[node name="RPGFighting" type="Control" unique_id=993035051]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_55vse")
+
+[node name="EnemyLayer" type="Control" parent="." unique_id=109001754]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_q67o1")
+
+[node name="MarginContainer" type="MarginContainer" parent="EnemyLayer" unique_id=527453926]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.1
+anchor_right = 1.0
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_right = 100
+
+[node name="HBoxContainer" type="HBoxContainer" parent="EnemyLayer/MarginContainer" unique_id=31499613]
+layout_mode = 2
+theme_override_constants/separation = 75
+alignment = 1
+
+[node name="Enemy" parent="EnemyLayer/MarginContainer/HBoxContainer" unique_id=10689813 instance=ExtResource("3_q67o1")]
+layout_mode = 2
+
+[node name="OptionsLayer" type="Control" parent="." unique_id=1266129290]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="OptionsLayer" unique_id=2031055556]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 300
+theme_override_constants/margin_right = 300
+theme_override_constants/margin_bottom = 100
+
+[node name="HBoxContainer" type="HBoxContainer" parent="OptionsLayer/MarginContainer" unique_id=1721820508]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+
+[node name="PortraitPanel" type="PanelContainer" parent="OptionsLayer/MarginContainer/HBoxContainer" unique_id=2123449012]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="OptionsLayer/MarginContainer/HBoxContainer/PortraitPanel" unique_id=970573452]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Portrait" type="TextureRect" parent="OptionsLayer/MarginContainer/HBoxContainer/PortraitPanel/Margin" unique_id=1382717653]
+layout_mode = 2
+texture = ExtResource("1_k80ri")
+expand_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="OptionsLayer/MarginContainer/HBoxContainer" unique_id=1883925389]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_right = 100
+
+[node name="MainOptions" type="VBoxContainer" parent="OptionsLayer/MarginContainer/HBoxContainer/MarginContainer" unique_id=82679691]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 25
+
+[node name="Attack" type="PanelContainer" parent="OptionsLayer/MarginContainer/HBoxContainer/MarginContainer/MainOptions" unique_id=647253434]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_ln4xa")
+
+[node name="Button" type="Button" parent="OptionsLayer/MarginContainer/HBoxContainer/MarginContainer/MainOptions/Attack" unique_id=675031066]
+layout_mode = 2
+theme_override_font_sizes/font_size = 70
+text = "Attack"
+
+[node name="Run" type="PanelContainer" parent="OptionsLayer/MarginContainer/HBoxContainer/MarginContainer/MainOptions" unique_id=21550452]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_e3avo")
+
+[node name="Button" type="Button" parent="OptionsLayer/MarginContainer/HBoxContainer/MarginContainer/MainOptions/Run" unique_id=1393218440]
+layout_mode = 2
+theme_override_font_sizes/font_size = 70
+text = "Run"
