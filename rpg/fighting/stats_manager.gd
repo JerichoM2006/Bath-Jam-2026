@@ -60,6 +60,10 @@ func change_sanity(value: float) -> void:
 		var overflow := sanity_bar.min_value - raw
 		sanity_depleted.emit()
 		change_health(-overflow * overflow_multiplier)
+	elif raw > sanity_bar.max_value:
+		print(raw)
+		var overflow := raw - sanity_bar.max_value
+		change_health(overflow * overflow_multiplier)
 
 
 func _animate_bar(bar: ProgressBar, new_value: float, base_color: Color) -> void:

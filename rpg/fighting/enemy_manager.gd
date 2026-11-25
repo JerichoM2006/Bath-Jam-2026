@@ -11,6 +11,8 @@ extends Control
 @export var max_sanity_damage_mult := 1.2
 @export var difficulty_damage_influence := 0.2
 @export var min_qte_duration := 0.3
+@export var min_sanity_delay_mult := 0.8
+@export var min_qte_delay := 0.15
 
 var enemies: Array[Enemy]
 
@@ -56,7 +58,7 @@ func _create_qte(attack: AttackResource, sanity: int, difficulty: float) -> void
 		get_tree().current_scene.add_child(instance)
 		instance.start(duration, _random_screen_position(instance))
 
-		await get_tree().create_timer(randf_range(attack.qte_delay.x, attack.qte_delay.y)).timeout
+		await get_tree().create_timer(randf_range(attack.qte_delay.x, attack.qte_delay.y) * _get_delay_mult(sanity, difficulty)).timeout
 
 func _get_duration_mult(sanity: int, difficulty: float) -> float:
 	var sanity_ratio := clampf(sanity / 100.0, 0.0, 1.0)
@@ -68,6 +70,11 @@ func _get_damage_mult(sanity: int, difficulty: float) -> float:
 	var sanity_mult := lerpf(max_sanity_damage_mult, 1.0, sanity_ratio)
 	var difficulty_mult := 1.0 + (difficulty - 1.0) * difficulty_damage_influence
 	return sanity_mult * difficulty_mult
+
+func _get_delay_mult(sanity: int, difficulty: float) -> float:
+	var sanity_ratio := clampf(sanity / 100.0, 0.0, 1.0)
+	var sanity_mult := lerpf(min_sanity_delay_mult, 1.0, sanity_ratio)
+	return sanity_mult / sqrt(maxf(difficulty, 0.01))
 
 func _random_screen_position(ctrl: Control) -> Vector2:
 	var screen_size := get_viewport_rect().size

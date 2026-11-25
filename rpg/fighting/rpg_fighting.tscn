@@ -38,7 +38,21 @@ bg_color = Color(0.5333242, 1.0949746e-06, 2.8878452e-07, 1)
 bg_color = Color(1.540184e-06, 0, 0.5015642, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q67o1"]
-bg_color = Color(0, 0.05263298, 0.3927979, 1)
+bg_color = Color(0, 0, 0.45882353, 1)
+
+[sub_resource type="Resource" id="Resource_u8o6r"]
+script = ExtResource("12_hhl23")
+sanity_cost_range = Vector2i(-10, -25)
+difficulty_range = Vector2(1.1, 1.5)
+metadata/_custom_type_script = "uid://bwt4whxxh1xks"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hhl23"]
+bg_color = Color(0, 0.34509805, 0, 1)
+
+[sub_resource type="Resource" id="Resource_fv5sq"]
+script = ExtResource("12_hhl23")
+difficulty_range = Vector2(0.5, 0.8)
+metadata/_custom_type_script = "uid://bwt4whxxh1xks"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aqbn8"]
 bg_color = Color(0.5294118, 0, 0, 1)
@@ -221,12 +235,23 @@ layout_mode = 2
 theme_override_constants/separation = 50
 alignment = 1
 
-[node name="Run" type="Button" parent="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/MainOptions" unique_id=290093286]
+[node name="Rest" type="Button" parent="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/MainOptions" unique_id=290093286]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxFlat_q67o1")
-text = "RUN"
+text = "REST"
+script = ExtResource("11_50i2y")
+attack_resource = SubResource("Resource_u8o6r")
+
+[node name="Block" type="Button" parent="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/MainOptions" unique_id=299392450]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_hhl23")
+text = "BLOCK"
+script = ExtResource("11_50i2y")
+attack_resource = SubResource("Resource_fv5sq")
 
 [node name="Attack" type="Button" parent="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/MainOptions" unique_id=1798699759]
 layout_mode = 2
@@ -289,6 +314,8 @@ typing_delay = 0.01
 [connection signal="hp_damage" from="EnemyLayer" to="OptionsLayer/MarginContainer/VBoxContainer/PortraitPanel" method="change_health"]
 [connection signal="sanity_damage" from="EnemyLayer" to="OptionsLayer/MarginContainer/VBoxContainer/PortraitPanel" method="change_sanity"]
 [connection signal="on_player_attack" from="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel" to="." method="_on_options_panel_on_player_attack"]
+[connection signal="attack_pressed" from="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/MainOptions/Rest" to="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel" method="_preparing_other"]
+[connection signal="attack_pressed" from="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/MainOptions/Block" to="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel" method="_preparing_other"]
 [connection signal="pressed" from="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/MainOptions/Attack" to="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel" method="_on_attack_pressed"]
 [connection signal="pressed" from="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/FightingOptions/Back" to="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel" method="_on_back_pressed"]
 [connection signal="attack_pressed" from="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/FightingOptions/Soft" to="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel" method="_on_preparing_attack"]
