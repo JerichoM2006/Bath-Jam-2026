@@ -7,6 +7,9 @@
 [ext_resource type="Script" uid="uid://dyfd8gnh0riq1" path="res://rpg/fighting/enemy/enemy_resource.gd" id="4_wsvy7"]
 [ext_resource type="Script" uid="uid://d0aaath1nqjxa" path="res://rpg/fighting/options_manager.gd" id="5_tb387"]
 [ext_resource type="Texture2D" uid="uid://dxa76ivpw6mxg" path="res://V1-hq.webp" id="5_tt5ch"]
+[ext_resource type="Script" uid="uid://0h50juso0c8t" path="res://rpg/fighting/qte.gd" id="8_tt5ch"]
+[ext_resource type="Texture2D" uid="uid://c46p1u3e7b5ys" path="res://rpg/fighting/qte_target.png" id="9_oyx56"]
+[ext_resource type="Texture2D" uid="uid://qunop4ksbhdw" path="res://rpg/fighting/qte_ring.png" id="10_j8afm"]
 
 [sub_resource type="Resource" id="Resource_pr7w3"]
 script = ExtResource("4_wsvy7")
@@ -236,6 +239,34 @@ theme_override_font_sizes/font_size = 40
 text = "Pick an enemy..."
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="QTE" type="Control" parent="." unique_id=1257876724]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+script = ExtResource("8_tt5ch")
+
+[node name="Target" type="TextureRect" parent="QTE" unique_id=799820384]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("9_oyx56")
+
+[node name="Ring" type="TextureRect" parent="QTE" unique_id=1242931238]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("10_j8afm")
 
 [connection signal="pressed" from="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/MainOptions/Attack" to="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel" method="_on_attack_pressed"]
 [connection signal="pressed" from="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/FightingOptions/Soft" to="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel" method="_on_preparing_attack" binds= [1]]
