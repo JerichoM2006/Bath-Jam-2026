@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://n44sqwgyqnll"]
+
+[ext_resource type="Script" uid="uid://0h50juso0c8t" path="res://rpg/fighting/qte/qte.gd" id="1_p3iey"]
+[ext_resource type="Texture2D" uid="uid://c46p1u3e7b5ys" path="res://rpg/fighting/qte/qte_target.png" id="2_vr3dh"]
+[ext_resource type="Texture2D" uid="uid://qunop4ksbhdw" path="res://rpg/fighting/qte/qte_ring.png" id="3_chiwd"]
+
+[node name="QTE" type="Control" unique_id=781517959]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_p3iey")
+
+[node name="Target" type="TextureRect" parent="." unique_id=430010153]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_vr3dh")
+
+[node name="Ring" type="TextureRect" parent="." unique_id=1404823555]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_chiwd")

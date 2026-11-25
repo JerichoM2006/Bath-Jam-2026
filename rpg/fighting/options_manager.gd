@@ -4,7 +4,7 @@ extends Control
 @export_group("References")
 @export var main_options: Control
 @export var fighting_options: Control
-@export var fight_label: Label
+@export var typing_label: TypingLabel
 
 enum ATTACK_TYPES {NONE, SOFT, NORMAL, RECKLESS}
 
@@ -22,20 +22,26 @@ func enemy_clicked(enemy: Enemy) -> void:
 	
 	on_player_attack.emit(_current_attack, enemy)
 	_current_attack = ATTACK_TYPES.NONE
-	_on_back_pressed()
+
+func enemy_turn() -> void:
+	main_options.visible = false
+	fighting_options.visible = false
+	typing_label.visible = true
+	typing_label.type_text("Their turn...")
 
 func _on_back_pressed() -> void:
 	main_options.visible = true
 	fighting_options.visible = false
-	fight_label.visible = false
+	typing_label.visible = false
 
 func _on_attack_pressed() -> void:
 	main_options.visible = false
 	fighting_options.visible = true
-	fight_label.visible = false
+	typing_label.visible = false
 
 func _on_preparing_attack(type: ATTACK_TYPES) -> void:
 	main_options.visible = false
 	fighting_options.visible = false
-	fight_label.visible = true
+	typing_label.visible = true
+	typing_label.type_text("Pick a target...")
 	_current_attack = type

@@ -26,7 +26,7 @@ func _ready():
 		node.pivot_offset = node.size / 2.0
 	_target_base_pos = target.position
 
-func start(new_duration: float, new_position: Vector2, new_scale: Vector2, new_start_scale := 1.0):
+func start(new_duration: float, new_position: Vector2, new_scale: Vector2 = Vector2.ONE, new_start_scale := 1.0):
 	if _tween:
 		_tween.kill()
 	# apply the inputs

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qunop4ksbhdw"
-path="res://.godot/imported/qte_ring.png-2d9666b78317481ca844742e266d3f76.ctex"
+uid="uid://c46p1u3e7b5ys"
+path="res://.godot/imported/qte_target.png-215948bb44cac035f81b2e613ebe34e4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://rpg/fighting/qte_ring.png"
-dest_files=["res://.godot/imported/qte_ring.png-2d9666b78317481ca844742e266d3f76.ctex"]
+source_file="res://rpg/fighting/qte/qte_target.png"
+dest_files=["res://.godot/imported/qte_target.png-215948bb44cac035f81b2e613ebe34e4.ctex"]
 
 [params]
 
