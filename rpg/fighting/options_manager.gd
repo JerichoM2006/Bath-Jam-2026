@@ -47,5 +47,5 @@ func _on_preparing_attack(type: OptionAttack) -> void:
 func _preparing_other(type: OptionAttack) -> void:
 	main_options.visible = false
 	fighting_options.visible = false
-	typing_label.visible = false
+	typing_label.visible = true
 	on_player_attack.emit(type, null)

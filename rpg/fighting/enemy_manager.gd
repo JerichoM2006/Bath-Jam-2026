@@ -30,6 +30,7 @@ func add_enemy(enemy: EnemyResource) -> void:
 	instance.spirte.texture = enemy.sprite
 	instance.health_bar.max_value = enemy.max_health
 	instance.attacks = enemy.attacks
+	instance.name = enemy.name
 	
 	enemy_container.add_child(instance)
 	enemies.append(instance)
