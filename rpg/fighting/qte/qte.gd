@@ -3,9 +3,10 @@ extends Control
 
 signal finished(success: bool)
 
-@export var target_scale := 0.4          # ring scale when it lines up with the gold
-@export var tolerance := 0.08             # how far from target_scale still counts
-@export var feedback_time := 0.4         # total time the feedback plays
+@export var target_scale := 0.35
+@export var tolerance := 0.1
+@export var feedback_time := 0.4
+@export var begining_delay := 0.1
 @export var hit_color := Color("4cff6a")
 @export var miss_color := Color("ff4c4c")
 
@@ -42,8 +43,9 @@ func start(new_duration: float, new_position: Vector2, new_scale: Vector2 = Vect
 	target.scale = Vector2.ONE
 	target.modulate = Color.WHITE
 	target.position = _target_base_pos
-	_running = true
 	visible = true
+	await get_tree().create_timer(begining_delay).timeout
+	_running = true
 
 func _process(delta):
 	if not _running:

@@ -4,7 +4,13 @@ extends Control
 @export_group("References")
 @export var qte_prefab: PackedScene
 @export var enemy_prefab: PackedScene
-@export var enemy_container: HBoxContainer 
+@export var enemy_container: HBoxContainer
+
+@export_group("QTE Scaling")
+@export var min_sanity_duration_mult := 0.85
+@export var max_sanity_damage_mult := 1.2
+@export var difficulty_damage_influence := 0.2
+@export var min_qte_duration := 0.3
 
 var enemies: Array[Enemy]
 
@@ -12,9 +18,9 @@ signal combat_ended
 signal hp_damage(value: int)
 signal sanity_damage(value: int)
 
-func enemies_turn() -> void:
+func enemies_turn(sanity: int, difficulty: float) -> void:
 	for enemy in enemies:
-		await _create_qte(enemy.attacks.pick_random())
+		await _create_qte(enemy.attacks.pick_random(), sanity, difficulty)
 
 func add_enemy(enemy: EnemyResource) -> void:
 	var instance: Enemy = enemy_prefab.instantiate()
@@ -31,19 +37,37 @@ func remove_enemy(enemy: Enemy) -> void:
 	if enemies.size() <= 0:
 		combat_ended.emit()
 
-func _create_qte(attack: AttackResource) -> void:
+func _create_qte(attack: AttackResource, sanity: int, difficulty: float) -> void:
+	var duration_mult := _get_duration_mult(sanity, difficulty)
+	var damage_mult := _get_damage_mult(sanity, difficulty)
+
 	for _i in range(randi_range(attack.attack_amount.x, attack.attack_amount.y)):
-		var lambda = func(success: bool):
-			if not success:
-				hp_damage.emit(-randi_range(attack.attack_damage.x, attack.attack_damage.y))
-		
+		var damage := roundi(randi_range(attack.attack_damage.x, attack.attack_damage.y) * damage_mult)
+		var san_damage := roundi(randi_range(attack.attack_sanity.x, attack.attack_sanity.y) * damage_mult)
+		var duration := maxf(randf_range(attack.qte_duration.x, attack.qte_duration.y) * duration_mult, min_qte_duration)
+
 		var instance: QTE = qte_prefab.instantiate()
-		instance.finished.connect(lambda)
-		
+		instance.finished.connect(func(success: bool):
+			if not success:
+				hp_damage.emit(-damage)
+				sanity_damage.emit(-san_damage)
+		)
+
 		get_tree().current_scene.add_child(instance)
-		instance.start(randf_range(attack.qte_duration.x, attack.qte_duration.y), _random_screen_position(instance))
-		
+		instance.start(duration, _random_screen_position(instance))
+
 		await get_tree().create_timer(randf_range(attack.qte_delay.x, attack.qte_delay.y)).timeout
+
+func _get_duration_mult(sanity: int, difficulty: float) -> float:
+	var sanity_ratio := clampf(sanity / 100.0, 0.0, 1.0)
+	var sanity_mult := lerpf(min_sanity_duration_mult, 1.0, sanity_ratio)
+	return sanity_mult / maxf(difficulty, 0.01)
+
+func _get_damage_mult(sanity: int, difficulty: float) -> float:
+	var sanity_ratio := clampf(sanity / 100.0, 0.0, 1.0)
+	var sanity_mult := lerpf(max_sanity_damage_mult, 1.0, sanity_ratio)
+	var difficulty_mult := 1.0 + (difficulty - 1.0) * difficulty_damage_influence
+	return sanity_mult * difficulty_mult
 
 func _random_screen_position(ctrl: Control) -> Vector2:
 	var screen_size := get_viewport_rect().size
