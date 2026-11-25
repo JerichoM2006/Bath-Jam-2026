@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://wu38neesrtyn"]
+
+[ext_resource type="Texture2D" uid="uid://dxa76ivpw6mxg" path="res://V1-hq.webp" id="1_08jig"]
+[ext_resource type="Script" uid="uid://b4vcwub31v7g0" path="res://rpg/overworld/enemy_movement.gd" id="1_hcjag"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ny2g4"]
+size = Vector2(332, 495)
+
+[node name="basic_enemy" type="Node2D" unique_id=1204464079]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1541111172]
+script = ExtResource("1_hcjag")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1714871367]
+position = Vector2(-4, 26.5)
+shape = SubResource("RectangleShape2D_ny2g4")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=300305039]
+position = Vector2(20, 2)
+scale = Vector2(0.251, 0.35835695)
+texture = ExtResource("1_08jig")
+
+[node name="movement_timer" type="Timer" parent="CharacterBody2D" unique_id=1185225435]
+wait_time = 1.5
+autostart = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1440397335]
