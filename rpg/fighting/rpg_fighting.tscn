@@ -3,15 +3,32 @@
 [ext_resource type="Script" uid="uid://b6euktvr6ueqf" path="res://rpg/fighting/fighting_manager.gd" id="1_55vse"]
 [ext_resource type="Texture2D" uid="uid://bmc7ddgsv3lxe" path="res://skeleton right.png" id="1_k80ri"]
 [ext_resource type="Script" uid="uid://bbuj3623wtlub" path="res://rpg/fighting/enemy_manager.gd" id="2_q67o1"]
-[ext_resource type="PackedScene" uid="uid://bo2rmqm3mvps1" path="res://rpg/fighting/enemy.tscn" id="3_q67o1"]
+[ext_resource type="PackedScene" uid="uid://bo2rmqm3mvps1" path="res://rpg/fighting/enemy/enemy.tscn" id="3_q67o1"]
+[ext_resource type="Script" uid="uid://dyfd8gnh0riq1" path="res://rpg/fighting/enemy/enemy_resource.gd" id="4_wsvy7"]
+[ext_resource type="Script" uid="uid://d0aaath1nqjxa" path="res://rpg/fighting/options_manager.gd" id="5_tb387"]
+[ext_resource type="Texture2D" uid="uid://dxa76ivpw6mxg" path="res://V1-hq.webp" id="5_tt5ch"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ln4xa"]
-bg_color = Color(1, 0, 0, 1)
+[sub_resource type="Resource" id="Resource_pr7w3"]
+script = ExtResource("4_wsvy7")
+name = "V1"
+max_health = 100
+max_sanity = 100
+sprite = ExtResource("5_tt5ch")
+metadata/_custom_type_script = "uid://dyfd8gnh0riq1"
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e3avo"]
-bg_color = Color(0, 0, 1, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rt2ho"]
+bg_color = Color(0.5333242, 1.0949746e-06, 2.8878452e-07, 1)
 
-[node name="RPGFighting" type="Control" unique_id=993035051]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ow18j"]
+bg_color = Color(1.540184e-06, 0, 0.5015642, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q67o1"]
+bg_color = Color(0, 0.05263298, 0.3927979, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aqbn8"]
+bg_color = Color(0.5294118, 0, 0, 1)
+
+[node name="RPGFighting" type="Control" unique_id=993035051 node_paths=PackedStringArray("enemy_manager", "options_manager")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,8 +37,11 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_55vse")
+enemy_manager = NodePath("EnemyLayer")
+options_manager = NodePath("OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel")
+enemy_resources = Array[ExtResource("4_wsvy7")]([SubResource("Resource_pr7w3")])
 
-[node name="EnemyLayer" type="Control" parent="." unique_id=109001754]
+[node name="EnemyLayer" type="Control" parent="." unique_id=109001754 node_paths=PackedStringArray("enemy_container")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -30,6 +50,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("2_q67o1")
+enemy_prefab = ExtResource("3_q67o1")
+enemy_container = NodePath("MarginContainer/HBoxContainer")
 
 [node name="MarginContainer" type="MarginContainer" parent="EnemyLayer" unique_id=527453926]
 layout_mode = 1
@@ -47,9 +69,6 @@ layout_mode = 2
 theme_override_constants/separation = 75
 alignment = 1
 
-[node name="Enemy" parent="EnemyLayer/MarginContainer/HBoxContainer" unique_id=10689813 instance=ExtResource("3_q67o1")]
-layout_mode = 2
-
 [node name="OptionsLayer" type="Control" parent="." unique_id=1266129290]
 layout_mode = 1
 anchors_preset = 15
@@ -59,64 +78,167 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="OptionsLayer" unique_id=2031055556]
+[node name="MarginContainer" type="MarginContainer" parent="OptionsLayer" unique_id=1513764323]
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
+anchors_preset = -1
+anchor_top = 0.6
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
-grow_vertical = 0
-theme_override_constants/margin_left = 300
-theme_override_constants/margin_right = 300
-theme_override_constants/margin_bottom = 100
+grow_vertical = 2
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 50
 
-[node name="HBoxContainer" type="HBoxContainer" parent="OptionsLayer/MarginContainer" unique_id=1721820508]
-custom_minimum_size = Vector2(0, 300)
+[node name="VBoxContainer" type="VBoxContainer" parent="OptionsLayer/MarginContainer" unique_id=456278716]
 layout_mode = 2
 
-[node name="PortraitPanel" type="PanelContainer" parent="OptionsLayer/MarginContainer/HBoxContainer" unique_id=2123449012]
+[node name="PortraitPanel" type="MarginContainer" parent="OptionsLayer/MarginContainer/VBoxContainer" unique_id=1740817024]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_right = 750
+
+[node name="PanelContainer" type="PanelContainer" parent="OptionsLayer/MarginContainer/VBoxContainer/PortraitPanel" unique_id=1845035992]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="OptionsLayer/MarginContainer/VBoxContainer/PortraitPanel/PanelContainer" unique_id=1003085805]
 layout_mode = 2
 
-[node name="Margin" type="MarginContainer" parent="OptionsLayer/MarginContainer/HBoxContainer/PortraitPanel" unique_id=970573452]
-layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
-
-[node name="Portrait" type="TextureRect" parent="OptionsLayer/MarginContainer/HBoxContainer/PortraitPanel/Margin" unique_id=1382717653]
+[node name="Portrait" type="TextureRect" parent="OptionsLayer/MarginContainer/VBoxContainer/PortraitPanel/PanelContainer/HBoxContainer" unique_id=1483603053]
 layout_mode = 2
 texture = ExtResource("1_k80ri")
 expand_mode = 3
+stretch_mode = 5
 
-[node name="MarginContainer" type="MarginContainer" parent="OptionsLayer/MarginContainer/HBoxContainer" unique_id=1883925389]
+[node name="MarginContainer" type="MarginContainer" parent="OptionsLayer/MarginContainer/VBoxContainer/PortraitPanel/PanelContainer/HBoxContainer" unique_id=280271667]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/margin_left = 100
-theme_override_constants/margin_right = 100
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
 
-[node name="MainOptions" type="VBoxContainer" parent="OptionsLayer/MarginContainer/HBoxContainer/MarginContainer" unique_id=82679691]
+[node name="StatsBox" type="VBoxContainer" parent="OptionsLayer/MarginContainer/VBoxContainer/PortraitPanel/PanelContainer/HBoxContainer/MarginContainer" unique_id=458787588]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 25
 
-[node name="Attack" type="PanelContainer" parent="OptionsLayer/MarginContainer/HBoxContainer/MarginContainer/MainOptions" unique_id=647253434]
+[node name="HealthRow" type="HBoxContainer" parent="OptionsLayer/MarginContainer/VBoxContainer/PortraitPanel/PanelContainer/HBoxContainer/MarginContainer/StatsBox" unique_id=269972863]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_ln4xa")
+theme_override_constants/separation = 15
 
-[node name="Button" type="Button" parent="OptionsLayer/MarginContainer/HBoxContainer/MarginContainer/MainOptions/Attack" unique_id=675031066]
+[node name="HealthLabel" type="Label" parent="OptionsLayer/MarginContainer/VBoxContainer/PortraitPanel/PanelContainer/HBoxContainer/MarginContainer/StatsBox/HealthRow" unique_id=1950057554]
 layout_mode = 2
-theme_override_font_sizes/font_size = 70
-text = "Attack"
+theme_override_font_sizes/font_size = 25
+text = "HP"
 
-[node name="Run" type="PanelContainer" parent="OptionsLayer/MarginContainer/HBoxContainer/MarginContainer/MainOptions" unique_id=21550452]
+[node name="HealthBar" type="ProgressBar" parent="OptionsLayer/MarginContainer/VBoxContainer/PortraitPanel/PanelContainer/HBoxContainer/MarginContainer/StatsBox/HealthRow" unique_id=1033474402]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_styles/fill = SubResource("StyleBoxFlat_rt2ho")
+value = 100.0
+show_percentage = false
+
+[node name="SanityRow" type="HBoxContainer" parent="OptionsLayer/MarginContainer/VBoxContainer/PortraitPanel/PanelContainer/HBoxContainer/MarginContainer/StatsBox" unique_id=1387633346]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_e3avo")
+theme_override_constants/separation = 15
 
-[node name="Button" type="Button" parent="OptionsLayer/MarginContainer/HBoxContainer/MarginContainer/MainOptions/Run" unique_id=1393218440]
+[node name="SanityLabel" type="Label" parent="OptionsLayer/MarginContainer/VBoxContainer/PortraitPanel/PanelContainer/HBoxContainer/MarginContainer/StatsBox/SanityRow" unique_id=1644599119]
 layout_mode = 2
-theme_override_font_sizes/font_size = 70
-text = "Run"
+theme_override_font_sizes/font_size = 25
+text = "SANITY"
+
+[node name="SanityBar" type="ProgressBar" parent="OptionsLayer/MarginContainer/VBoxContainer/PortraitPanel/PanelContainer/HBoxContainer/MarginContainer/StatsBox/SanityRow" unique_id=1412754210]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_styles/fill = SubResource("StyleBoxFlat_ow18j")
+value = 100.0
+show_percentage = false
+
+[node name="OptionsPanel" type="PanelContainer" parent="OptionsLayer/MarginContainer/VBoxContainer" unique_id=174522048 node_paths=PackedStringArray("main_options", "fighting_options", "fight_label")]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+script = ExtResource("5_tb387")
+main_options = NodePath("OptionsMargin/MainOptions")
+fighting_options = NodePath("OptionsMargin/FightingOptions")
+fight_label = NodePath("OptionsMargin/FightLabel")
+
+[node name="OptionsMargin" type="MarginContainer" parent="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel" unique_id=1601758758]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 25
+
+[node name="MainOptions" type="HBoxContainer" parent="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin" unique_id=1699602079]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="Run" type="Button" parent="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/MainOptions" unique_id=290093286]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_q67o1")
+text = "RUN"
+
+[node name="Attack" type="Button" parent="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/MainOptions" unique_id=1798699759]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_aqbn8")
+text = "ATTACK"
+
+[node name="FightingOptions" type="HBoxContainer" parent="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin" unique_id=1142541248]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="Soft" type="Button" parent="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/FightingOptions" unique_id=559709019]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_q67o1")
+text = "SOFT"
+
+[node name="Normal" type="Button" parent="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/FightingOptions" unique_id=222640445]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_aqbn8")
+text = "NORMAL"
+
+[node name="Reckless" type="Button" parent="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/FightingOptions" unique_id=590182227]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_aqbn8")
+text = "RECKLESS"
+
+[node name="Back" type="Button" parent="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/FightingOptions" unique_id=720797343]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_aqbn8")
+text = "BACK"
+
+[node name="FightLabel" type="Label" parent="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin" unique_id=1153222249]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 40
+text = "Pick an enemy..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/MainOptions/Attack" to="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel" method="_on_attack_pressed"]
+[connection signal="pressed" from="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/FightingOptions/Soft" to="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel" method="_on_preparing_attack" binds= [1]]
+[connection signal="pressed" from="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/FightingOptions/Normal" to="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel" method="_on_preparing_attack" binds= [2]]
+[connection signal="pressed" from="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/FightingOptions/Reckless" to="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel" method="_on_preparing_attack" binds= [3]]
+[connection signal="pressed" from="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/FightingOptions/Back" to="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel" method="_on_back_pressed"]
