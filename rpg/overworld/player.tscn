@@ -8,16 +8,17 @@ radius = 111.16204
 
 [node name="player" type="Node2D" unique_id=49838238]
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1421648187]
+[node name="player_body" type="CharacterBody2D" parent="." unique_id=1421648187]
 position = Vector2(1, 4)
+collision_mask = 6
 script = ExtResource("1_mji10")
 speed = 300
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=516895455]
+[node name="player_collision" type="CollisionShape2D" parent="player_body" unique_id=516895455]
 position = Vector2(2, -1)
 shape = SubResource("CircleShape2D_ny2g4")
 
-[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1278376817]
+[node name="player_sprite" type="Sprite2D" parent="player_body" unique_id=1278376817]
 position = Vector2(14.999992, -6)
 scale = Vector2(0.4941666, 0.40150002)
 texture = ExtResource("2_uypu7")
