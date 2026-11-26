@@ -1,7 +1,8 @@
 extends CharacterBody2D
 
-const SPEED : int = 300
+@export var speed : int = 300
 @onready var timer : Timer = $movement_timer
+@export var move_time : float = 1.0
 
 func _ready() -> void:
 	timer.timeout.connect(_get_direction)
@@ -11,8 +12,6 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	move_and_slide()
-
-
 
 func _get_direction() -> void:
 	var direction : Vector2 = Vector2.ZERO
@@ -26,8 +25,9 @@ func _get_direction() -> void:
 	elif random == 3:
 		direction = Vector2.DOWN
 	
-	velocity = direction * SPEED
-
+	velocity = direction * speed
+	await get_tree().create_timer(move_time).timeout
+	velocity = Vector2.ZERO
 	
 
 	
