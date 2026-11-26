@@ -21,21 +21,15 @@ name = "Skelly"
 dialgoue = "I hate you too!!! V1 I never liked you."
 metadata/_custom_type_script = "uid://23vvwu3r2ghl"
 
-[node name="RPGDialogue" type="Control" unique_id=1567450705 node_paths=PackedStringArray("sprite_manager", "dialogue_manager")]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
+[node name="RPGDialogue" type="CanvasLayer" unique_id=802395346 node_paths=PackedStringArray("sprite_manager", "dialogue_manager")]
+process_mode = 2
 script = ExtResource("1_yhsm1")
 sprite_manager = NodePath("Character")
 dialogue_manager = NodePath("DialogueMargin")
 rpg_script = Array[ExtResource("2_ylh6h")]([SubResource("Resource_263np"), SubResource("Resource_ylh6h")])
 
 [node name="Character" type="Control" parent="." unique_id=336638679 node_paths=PackedStringArray("character_left", "character_middle", "character_right")]
-layout_mode = 1
+layout_mode = 3
 anchor_left = 0.25
 anchor_top = 1.0
 anchor_right = 0.25
@@ -58,7 +52,6 @@ expand_mode = 1
 stretch_mode = 2
 
 [node name="DialogueMargin" type="MarginContainer" parent="." unique_id=195067495 node_paths=PackedStringArray("name_label", "dialogue_label")]
-layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0

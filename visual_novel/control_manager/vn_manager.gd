@@ -1,5 +1,5 @@
 class_name VNManager
-extends Control
+extends CanvasLayer
 
 @export_group("References")
 @export var background_manager: VNBackgroundManager

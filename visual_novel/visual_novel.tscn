@@ -11,14 +11,7 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e3avo"]
 bg_color = Color(0, 0, 0, 1)
 
-[node name="Visual Novel" type="Control" unique_id=1904219794 node_paths=PackedStringArray("background_manager", "character_manager", "choice_manager", "dialogue_manager")]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
+[node name="Visual Novel" type="CanvasLayer" unique_id=1307066182 node_paths=PackedStringArray("background_manager", "character_manager", "choice_manager", "dialogue_manager")]
 script = ExtResource("1_3vp72")
 background_manager = NodePath("BackgroundLayer")
 character_manager = NodePath("CharacterLayer")
@@ -27,7 +20,7 @@ dialogue_manager = NodePath("DialogueLayer")
 vn_script = ExtResource("2_f07yr")
 
 [node name="BackgroundLayer" type="Control" parent="." unique_id=496422132 node_paths=PackedStringArray("background", "background_next")]
-layout_mode = 1
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -68,7 +61,7 @@ expand_mode = 1
 stretch_mode = 6
 
 [node name="CharacterLayer" type="Control" parent="." unique_id=851148682 node_paths=PackedStringArray("character_left", "character_middle", "character_right")]
-layout_mode = 1
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -137,7 +130,7 @@ expand_mode = 1
 stretch_mode = 2
 
 [node name="ChoiceLayer" type="Control" parent="." unique_id=464302097 node_paths=PackedStringArray("choice_box")]
-layout_mode = 1
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -191,7 +184,7 @@ layout_mode = 2
 theme_override_constants/separation = 50
 
 [node name="DialogueLayer" type="Control" parent="." unique_id=1664918987 node_paths=PackedStringArray("name_label", "dialogue_label")]
-layout_mode = 1
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
