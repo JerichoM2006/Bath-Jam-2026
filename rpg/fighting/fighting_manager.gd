@@ -1,5 +1,5 @@
 class_name FightingManager
-extends Control
+extends CanvasLayer
 
 @export_group("References")
 @export var enemy_manager: EnemyManager

@@ -82,14 +82,7 @@ sanity_cost_range = Vector2i(5, 15)
 difficulty_range = Vector2(1.2, 2)
 metadata/_custom_type_script = "uid://bwt4whxxh1xks"
 
-[node name="RPGFighting" type="Control" unique_id=993035051 node_paths=PackedStringArray("enemy_manager", "options_manager", "stats_manager")]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
+[node name="RPGFighting" type="CanvasLayer" unique_id=1016808995 node_paths=PackedStringArray("enemy_manager", "options_manager", "stats_manager")]
 script = ExtResource("1_55vse")
 enemy_manager = NodePath("EnemyLayer")
 options_manager = NodePath("OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel")
@@ -97,7 +90,7 @@ stats_manager = NodePath("OptionsLayer/MarginContainer/VBoxContainer/PortraitPan
 enemy_resources = Array[ExtResource("4_wsvy7")]([SubResource("Resource_pr7w3")])
 
 [node name="EnemyLayer" type="Control" parent="." unique_id=109001754 node_paths=PackedStringArray("enemy_container")]
-layout_mode = 1
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -126,7 +119,7 @@ theme_override_constants/separation = 75
 alignment = 1
 
 [node name="OptionsLayer" type="Control" parent="." unique_id=1266129290]
-layout_mode = 1
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
