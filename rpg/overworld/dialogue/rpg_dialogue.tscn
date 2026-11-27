@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cqd6xis4gj8m7"]
 
-[ext_resource type="Script" uid="uid://cs6nxblkuiv86" path="res://rpg/overview/dialogue/rpg_dialogue.gd" id="1_yhsm1"]
+[ext_resource type="Script" uid="uid://cs6nxblkuiv86" path="res://rpg/overworld/dialogue/rpg_dialogue.gd" id="1_yhsm1"]
 [ext_resource type="Script" uid="uid://veemwj007nss" path="res://visual_novel/control_manager/vn_character_manager.gd" id="2_263np"]
 [ext_resource type="Script" uid="uid://dm7vyitvtx1k1" path="res://visual_novel/control_manager/vn_dialogue_manager.gd" id="2_a751c"]
-[ext_resource type="Script" uid="uid://23vvwu3r2ghl" path="res://rpg/overview/dialogue/dialogue_resource.gd" id="2_ylh6h"]
+[ext_resource type="Script" uid="uid://23vvwu3r2ghl" path="res://rpg/overworld/dialogue/dialogue_resource.gd" id="2_ylh6h"]
 [ext_resource type="Texture2D" uid="uid://dxa76ivpw6mxg" path="res://V1-hq.webp" id="3_0pwp3"]
 [ext_resource type="Texture2D" uid="uid://bmc7ddgsv3lxe" path="res://skeleton right.png" id="4_0pwp3"]
 

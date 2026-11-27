@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://wu38neesrtyn"]
 
 [ext_resource type="Texture2D" uid="uid://dxa76ivpw6mxg" path="res://V1-hq.webp" id="1_08jig"]
-[ext_resource type="Script" uid="uid://b4vcwub31v7g0" path="res://rpg/overworld/enemy_movement.gd" id="1_hcjag"]
+[ext_resource type="Script" uid="uid://b4vcwub31v7g0" path="res://rpg/overworld2/enemy_movement.gd" id="1_hcjag"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ny2g4"]
 size = Vector2(332, 495)

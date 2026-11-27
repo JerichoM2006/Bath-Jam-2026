@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bmiq8vnjos3le"]
+
+[ext_resource type="Script" uid="uid://djtbw1nbrip0m" path="res://rpg/overworld/inventory/item.gd" id="1_f34i2"]
+
+[node name="Item" type="MarginContainer" unique_id=1023042577 node_paths=PackedStringArray("label")]
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_right = 25
+script = ExtResource("1_f34i2")
+label = NodePath("ItemPanel/Margin/ItemName")
+
+[node name="ItemPanel" type="PanelContainer" parent="." unique_id=2064864559]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="ItemPanel" unique_id=1291817295]
+layout_mode = 2
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="ItemName" type="Label" parent="ItemPanel/Margin" unique_id=621569000]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Golden Key"
+horizontal_alignment = 1

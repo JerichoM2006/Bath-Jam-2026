@@ -5,8 +5,9 @@ extends Node2D
 @export var is_oneshot: bool = false
 @export var is_automatic: bool = false
 
-@export_group("Dependencies")
+@export_group("Items")
 @export var needed_items: Array[StringName] = []
+@export var given_items: Array[StringName] = []
 
 @export_group("Scripts")
 @export var dialogue_script: Array[DialogueResource] = []
@@ -19,14 +20,18 @@ extends Node2D
 signal accepted_script_finished()
 signal rejected_script_finished()
 
-var _dialogue_prefab: PackedScene = preload("res://rpg/overview/dialogue/rpg_dialogue.tscn")
+var _player: Player
+
+# Not my way of doing but to avoid needing to reassign it everytime
+var _dialogue_prefab: PackedScene = preload("res://rpg/overworld/dialogue/rpg_dialogue.tscn")
 
 var _is_inside = false
 var _can_continue = true
 
 func _ready() -> void:
-	canvas.reparent.call_deferred(get_tree().current_scene)
 	canvas.visible = false
+	
+	_player = get_tree().get_first_node_in_group("player")
 	
 	area.body_entered.connect(_on_area_2d_body_entered)
 	area.body_exited.connect(_on_area_2d_body_exited)
@@ -43,9 +48,14 @@ func _process(_delta: float) -> void:
 		
 		await instance.dialogue_finished
 		if has_dependency:
+			_player.items += given_items
+			given_items = []
+			
 			accepted_script_finished.emit()
 		else:
 			rejected_script_finished.emit()
+		
+		_on_area_2d_body_entered(null)
 
 func _on_area_2d_body_entered(_body: Node2D) -> void:
 	if not _can_continue and is_oneshot:
@@ -61,4 +71,7 @@ func _on_area_2d_body_exited(_body: Node2D) -> void:
 	_can_continue = false
 
 func _has_dependency() -> bool:
-	return true # To be implemented when items list is added
+	for need in needed_items:
+		if not need in _player.items:
+			return false
+	return true

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bhpqnda781h02"]
 
-[ext_resource type="PackedScene" uid="uid://dxp344de4yrsl" path="res://rpg/overworld/player.tscn" id="1_u6fxq"]
-[ext_resource type="PackedScene" uid="uid://wu38neesrtyn" path="res://rpg/overworld/basic_enemy.tscn" id="2_sbrof"]
+[ext_resource type="PackedScene" uid="uid://dxp344de4yrsl" path="res://rpg/overworld/player/player.tscn" id="1_u6fxq"]
+[ext_resource type="PackedScene" uid="uid://wu38neesrtyn" path="res://rpg/overworld2/basic_enemy.tscn" id="2_sbrof"]
 
 [node name="Playground" type="Node2D" unique_id=1381330477]
 

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dbigxunexu1dl"]
 
-[ext_resource type="Script" uid="uid://bqo1e1fwexvmw" path="res://rpg/overview/enemy/overworld_enemy.gd" id="1_6lda5"]
+[ext_resource type="Script" uid="uid://bqo1e1fwexvmw" path="res://rpg/overworld/enemy/overworld_enemy.gd" id="1_6lda5"]
 [ext_resource type="Script" uid="uid://dyfd8gnh0riq1" path="res://rpg/fighting/enemy/enemy_resource.gd" id="2_6co3q"]
 [ext_resource type="Texture2D" uid="uid://dxa76ivpw6mxg" path="res://V1-hq.webp" id="2_ljedr"]
 [ext_resource type="Resource" uid="uid://cutlkptpa4cqe" path="res://rpg/fighting/enemy/test_enemy.tres" id="3_oxl57"]

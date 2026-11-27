@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cvmqp6p7i4nj0"]
+
+[ext_resource type="Script" uid="uid://bwyii38ia1mtx" path="res://rpg/overworld/inventory/inventory.gd" id="1_mhknl"]
+[ext_resource type="PackedScene" uid="uid://bmiq8vnjos3le" path="res://rpg/overworld/inventory/item.tscn" id="2_22vec"]
+
+[node name="Inventory" type="CanvasLayer" unique_id=660511699 node_paths=PackedStringArray("item_list")]
+process_mode = 2
+script = ExtResource("1_mhknl")
+item_list = NodePath("InventoryWindow/VBoxContainer/ItemScroll/ItemList")
+item_prefab = ExtResource("2_22vec")
+
+[node name="InventoryWindow" type="Panel" parent="." unique_id=851949722]
+anchors_preset = -1
+anchor_left = 0.3
+anchor_top = 0.1
+anchor_right = 0.7
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="InventoryWindow" unique_id=1902998834]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="TitleMargin" type="MarginContainer" parent="InventoryWindow/VBoxContainer" unique_id=1795230779]
+layout_mode = 2
+theme_override_constants/margin_top = 10
+
+[node name="Title" type="Label" parent="InventoryWindow/VBoxContainer/TitleMargin" unique_id=29528919]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Inventory"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ItemScroll" type="ScrollContainer" parent="InventoryWindow/VBoxContainer" unique_id=45818187]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ItemList" type="VBoxContainer" parent="InventoryWindow/VBoxContainer/ItemScroll" unique_id=2117171347]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="ButtonMargin" type="MarginContainer" parent="InventoryWindow/VBoxContainer" unique_id=716769907]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 10
+
+[node name="Close" type="Button" parent="InventoryWindow/VBoxContainer/ButtonMargin" unique_id=949806147]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Close"
+
+[connection signal="pressed" from="InventoryWindow/VBoxContainer/ButtonMargin/Close" to="." method="_on_close_pressed"]

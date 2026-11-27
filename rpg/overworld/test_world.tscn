@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://qy56hlcbo2mt"]
 
-[ext_resource type="Script" uid="uid://c7b2nr5e101d3" path="res://rpg/overview/interactable.gd" id="3_q3fcb"]
-[ext_resource type="Script" uid="uid://23vvwu3r2ghl" path="res://rpg/overview/dialogue/dialogue_resource.gd" id="4_sd0uy"]
+[ext_resource type="Script" uid="uid://c7b2nr5e101d3" path="res://rpg/overworld/interactable.gd" id="3_q3fcb"]
+[ext_resource type="Script" uid="uid://23vvwu3r2ghl" path="res://rpg/overworld/dialogue/dialogue_resource.gd" id="4_sd0uy"]
 [ext_resource type="Texture2D" uid="uid://dxa76ivpw6mxg" path="res://V1-hq.webp" id="5_k5eov"]
-[ext_resource type="PackedScene" uid="uid://dxp344de4yrsl" path="res://rpg/overworld/player.tscn" id="5_sd0uy"]
+[ext_resource type="PackedScene" uid="uid://dxp344de4yrsl" path="res://rpg/overworld/player/player.tscn" id="5_sd0uy"]
 [ext_resource type="Texture2D" uid="uid://bmc7ddgsv3lxe" path="res://skeleton right.png" id="6_7saa2"]
-[ext_resource type="PackedScene" uid="uid://dbigxunexu1dl" path="res://rpg/overview/enemy/enemy_1.tscn" id="6_k5eov"]
+[ext_resource type="PackedScene" uid="uid://dbigxunexu1dl" path="res://rpg/overworld/enemy/enemy_1.tscn" id="6_k5eov"]
 [ext_resource type="Texture2D" uid="uid://c30lsi1k5f50k" path="res://icon.svg" id="7_vbs3o"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_ln4xa"]
@@ -71,9 +71,8 @@ position = Vector2(1141, -659)
 velocity = Vector2(-0.91571045, -0.15795617)
 patrol_path = NodePath("../Path2D")
 
-[node name="player" parent="." unique_id=1421648187 instance=ExtResource("5_sd0uy")]
+[node name="Player" parent="." unique_id=1421648187 instance=ExtResource("5_sd0uy")]
 position = Vector2(1, -6)
-speed = 300.0
 
 [node name="Path2D" type="Path2D" parent="." unique_id=459106301]
 curve = SubResource("Curve2D_k5eov")
@@ -81,6 +80,8 @@ curve = SubResource("Curve2D_k5eov")
 [node name="Interactable" type="Node2D" parent="." unique_id=1761251061 node_paths=PackedStringArray("canvas", "area")]
 position = Vector2(-1152, -204)
 script = ExtResource("3_q3fcb")
+needed_items = Array[StringName]([&"Mead"])
+given_items = Array[StringName]([&"Key"])
 dialogue_script = Array[ExtResource("4_sd0uy")]([SubResource("Resource_e3avo")])
 rejected_script = Array[ExtResource("4_sd0uy")]([SubResource("Resource_rt2ho")])
 canvas = NodePath("../InteractionLayer")
