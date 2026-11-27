@@ -4,6 +4,7 @@ extends Control
 @export_group("References")
 @export var qte_prefab: PackedScene
 @export var enemy_prefab: PackedScene
+@export var qte_layer: Control
 @export var enemy_container: HBoxContainer
 
 @export_group("QTE Scaling")
@@ -16,7 +17,7 @@ extends Control
 
 var enemies: Array[Enemy]
 
-signal combat_ended
+signal enemies_defeated
 signal hp_damage(value: int)
 signal sanity_damage(value: int)
 
@@ -38,7 +39,7 @@ func add_enemy(enemy: EnemyResource) -> void:
 func remove_enemy(enemy: Enemy) -> void:
 	enemies.remove_at(enemies.find(enemy))
 	if enemies.size() <= 0:
-		combat_ended.emit()
+		enemies_defeated.emit()
 
 func _create_qte(attack: AttackResource, sanity: int, difficulty: float) -> void:
 	var duration_mult := _get_duration_mult(sanity, difficulty)
@@ -56,7 +57,7 @@ func _create_qte(attack: AttackResource, sanity: int, difficulty: float) -> void
 				sanity_damage.emit(-san_damage)
 		)
 
-		get_tree().current_scene.add_child(instance)
+		qte_layer.add_child(instance)
 		instance.start(duration, _random_screen_position(instance))
 
 		await get_tree().create_timer(randf_range(attack.qte_delay.x, attack.qte_delay.y) * _get_delay_mult(sanity, difficulty)).timeout

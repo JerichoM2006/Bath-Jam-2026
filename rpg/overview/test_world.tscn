@@ -1,13 +1,15 @@
 [gd_scene format=3 uid="uid://qy56hlcbo2mt"]
 
-[ext_resource type="Script" uid="uid://cimhogiwtqs5a" path="res://rpg/overview/character_body_2d.gd" id="1_jcdhb"]
-[ext_resource type="Texture2D" uid="uid://c30lsi1k5f50k" path="res://icon.svg" id="2_e35e6"]
 [ext_resource type="PackedScene" uid="uid://c6clwuj1p0qfw" path="res://rpg/overview/interactable.tscn" id="3_e35e6"]
 [ext_resource type="Script" uid="uid://23vvwu3r2ghl" path="res://rpg/overview/dialogue/dialogue_resource.gd" id="4_sd0uy"]
 [ext_resource type="Texture2D" uid="uid://dxa76ivpw6mxg" path="res://V1-hq.webp" id="5_k5eov"]
+[ext_resource type="PackedScene" uid="uid://dxp344de4yrsl" path="res://rpg/overworld/player.tscn" id="5_sd0uy"]
+[ext_resource type="PackedScene" uid="uid://dbigxunexu1dl" path="res://rpg/overview/enemy/enemy_1.tscn" id="6_k5eov"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_ln4xa"]
-radius = 80.75271
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ln4xa"]
+vertices = PackedVector2Array(1721.7891, 894.97656, -1719.6797, 889.0078, -1665.2969, -889, 1685.2031, -889)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-1675, -899, 1695, -899, 1732, 905, -1730, 899)])
 
 [sub_resource type="Resource" id="Resource_4wqju"]
 script = ExtResource("4_sd0uy")
@@ -16,17 +18,17 @@ name = "V1"
 dialgoue = "I used to like this gun but now it "
 metadata/_custom_type_script = "uid://23vvwu3r2ghl"
 
+[sub_resource type="Curve2D" id="Curve2D_k5eov"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1256, -569, 0, 0, 0, 0, 1252, 681)
+}
+point_count = 2
+
 [node name="TestWorld" type="Node2D" unique_id=390283281]
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1855699537]
-collision_mask = 7
-script = ExtResource("1_jcdhb")
-
-[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1490973308]
-texture = ExtResource("2_e35e6")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=143266499]
-shape = SubResource("CircleShape2D_ln4xa")
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1073585396]
+visible = false
+navigation_polygon = SubResource("NavigationPolygon_ln4xa")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1600929177]
 zoom = Vector2(0.5, 0.5)
@@ -34,3 +36,15 @@ zoom = Vector2(0.5, 0.5)
 [node name="Interactable" parent="." unique_id=294126726 instance=ExtResource("3_e35e6")]
 position = Vector2(-867, -16)
 dialogue_script = Array[ExtResource("4_sd0uy")]([SubResource("Resource_4wqju")])
+
+[node name="Enemy1" parent="." unique_id=219192114 node_paths=PackedStringArray("patrol_path") instance=ExtResource("6_k5eov")]
+position = Vector2(1141, -659)
+velocity = Vector2(-0.91571045, -0.15795617)
+patrol_path = NodePath("../Path2D")
+
+[node name="player" parent="." unique_id=1421648187 instance=ExtResource("5_sd0uy")]
+position = Vector2(1, -6)
+speed = 300.0
+
+[node name="Path2D" type="Path2D" parent="." unique_id=459106301]
+curve = SubResource("Curve2D_k5eov")

@@ -4,6 +4,8 @@ extends Control
 signal health_depleted
 signal sanity_depleted
 
+signal player_died
+
 @export var health_bar: ProgressBar
 @export var sanity_bar: ProgressBar
 
@@ -48,6 +50,8 @@ func change_health(value: float) -> void:
 	_animate_bar(health_bar, new_value, health_color)
 	if new_value <= health_bar.min_value:
 		health_depleted.emit()
+		if new_value <= 0:
+			player_died.emit()
 
 
 func change_sanity(value: float) -> void:

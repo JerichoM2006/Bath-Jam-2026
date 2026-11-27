@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dbigxunexu1dl"]
+
+[ext_resource type="Script" uid="uid://bqo1e1fwexvmw" path="res://rpg/overview/enemy/overworld_enemy.gd" id="1_6lda5"]
+[ext_resource type="Script" uid="uid://dyfd8gnh0riq1" path="res://rpg/fighting/enemy/enemy_resource.gd" id="2_6co3q"]
+[ext_resource type="Texture2D" uid="uid://dxa76ivpw6mxg" path="res://V1-hq.webp" id="2_ljedr"]
+[ext_resource type="Resource" uid="uid://cutlkptpa4cqe" path="res://rpg/fighting/enemy/test_enemy.tres" id="3_oxl57"]
+[ext_resource type="PackedScene" uid="uid://b706p2m54lvc0" path="res://rpg/fighting/rpg_fighting.tscn" id="4_oxl57"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ln4xa"]
+radius = 53.08484
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e3avo"]
+radius = 170.423
+
+[node name="Enemy1" type="CharacterBody2D" unique_id=219192114 node_paths=PackedStringArray("agent", "nav_timer")]
+script = ExtResource("1_6lda5")
+enemy_resources = Array[ExtResource("2_6co3q")]([ExtResource("3_oxl57")])
+agent = NodePath("NavigationAgent2D")
+nav_timer = NodePath("NavTimer")
+battle_scene = ExtResource("4_oxl57")
+sight_mask = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=604672341]
+position = Vector2(16, -12)
+scale = Vector2(0.17475003, 0.17475)
+texture = ExtResource("2_ljedr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1521933362]
+shape = SubResource("CircleShape2D_ln4xa")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1964790946]
+navigation_layers = 5
+
+[node name="NavTimer" type="Timer" parent="." unique_id=2055343671]
+wait_time = 0.5
+autostart = true
+
+[node name="FightArea" type="Area2D" parent="." unique_id=1938103477]
+collision_layer = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FightArea" unique_id=1833176359]
+shape = SubResource("CircleShape2D_e3avo")
+
+[connection signal="timeout" from="NavTimer" to="." method="_on_nav_timer_timeout"]
+[connection signal="body_entered" from="FightArea" to="." method="_on_fight_area_body_entered"]

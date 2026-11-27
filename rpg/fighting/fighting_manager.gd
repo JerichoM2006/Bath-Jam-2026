@@ -12,6 +12,8 @@ extends CanvasLayer
 @export_group("Testing")
 @export var enemy_resources: Array[EnemyResource]
 
+signal battle_finished(won: bool)
+
 func _ready() -> void:
 	for enemy in enemy_resources:
 		enemy_manager.add_enemy(enemy)
@@ -35,3 +37,12 @@ func _on_options_panel_on_player_attack(type: OptionAttack, target: Enemy) -> vo
 	options_manager.enemy_turn()
 	await enemy_manager.enemies_turn(stats_manager.sanity_bar.value as int, randf_range(type.difficulty_range.x, type.difficulty_range.y))
 	options_manager._on_back_pressed()
+
+
+func _on_portrait_panel_player_died() -> void:
+	battle_finished.emit(false)
+	queue_free()
+
+func _on_enemy_layer_enemies_defeated() -> void:
+	battle_finished.emit(true)
+	queue_free()

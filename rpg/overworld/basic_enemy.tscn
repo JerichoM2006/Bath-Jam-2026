@@ -9,26 +9,21 @@ size = Vector2(332, 495)
 [sub_resource type="CircleShape2D" id="CircleShape2D_ny2g4"]
 radius = 1020.17694
 
-[node name="basic_enemy" type="Node2D" unique_id=1204464079]
-
-[node name="enemy_body" type="CharacterBody2D" parent="." unique_id=1541111172]
+[node name="basic_enemy" type="CharacterBody2D" unique_id=1541111172]
 script = ExtResource("1_hcjag")
 
-[node name="enemy_collision" type="CollisionShape2D" parent="enemy_body" unique_id=1714871367]
+[node name="enemy_collision" type="CollisionShape2D" parent="." unique_id=1714871367]
 position = Vector2(-4, 26.5)
 shape = SubResource("RectangleShape2D_ny2g4")
 
-[node name="enemy_sprite" type="Sprite2D" parent="enemy_body" unique_id=300305039]
+[node name="enemy_sprite" type="Sprite2D" parent="." unique_id=300305039]
 position = Vector2(20, 2)
 scale = Vector2(0.251, 0.35835695)
 texture = ExtResource("1_08jig")
 
-[node name="movement_timer" type="Timer" parent="enemy_body" unique_id=1185225435]
-wait_time = 1.5
-autostart = true
-
-[node name="detection_area" type="Area2D" parent="enemy_body" unique_id=852195407]
+[node name="detection_area" type="Area2D" parent="." unique_id=852195407]
 collision_layer = 2
+monitorable = false
 
-[node name="detection_shape" type="CollisionShape2D" parent="enemy_body/detection_area" unique_id=1201054531]
+[node name="detection_shape" type="CollisionShape2D" parent="detection_area" unique_id=1201054531]
 shape = SubResource("CircleShape2D_ny2g4")

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://qunop4ksbhdw" path="res://rpg/fighting/qte/qte_ring.png" id="3_chiwd"]
 
 [node name="QTE" type="Control" unique_id=781517959]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -22,12 +23,12 @@ script = ExtResource("1_p3iey")
 
 [node name="Target" type="TextureRect" parent="." unique_id=430010153]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 256.0
+offset_bottom = 256.0
 texture = ExtResource("2_vr3dh")
 
 [node name="Ring" type="TextureRect" parent="." unique_id=1404823555]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 256.0
+offset_bottom = 256.0
 texture = ExtResource("3_chiwd")

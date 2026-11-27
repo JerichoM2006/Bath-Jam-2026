@@ -95,12 +95,13 @@ func _flash_sprite() -> void:
 func _die() -> void:
 	_dead = true
 	enemy_died.emit(self)
-
+	
 	# Let the bar finish draining, then fade out and remove
 	if _bar_tween and _bar_tween.is_valid():
 		await _bar_tween.finished
-
+	
 	var fade := create_tween()
 	fade.tween_property(self, "modulate:a", 0.0, death_fade_duration)
 	await fade.finished
+	
 	queue_free()

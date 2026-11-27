@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyResource" format=3 uid="uid://cutlkptpa4cqe"]
+
+[ext_resource type="Script" uid="uid://d27rw8lu3sj2x" path="res://rpg/fighting/enemy/attack_resource.gd" id="1_55eu1"]
+[ext_resource type="Script" uid="uid://dyfd8gnh0riq1" path="res://rpg/fighting/enemy/enemy_resource.gd" id="2_b4xgg"]
+[ext_resource type="Texture2D" uid="uid://dxa76ivpw6mxg" path="res://V1-hq.webp" id="3_7vcs4"]
+
+[sub_resource type="Resource" id="Resource_50i2y"]
+script = ExtResource("1_55eu1")
+attack_amount = Vector2i(1, 3)
+attack_damage = Vector2i(10, 25)
+attack_sanity = Vector2i(5, 10)
+qte_duration = Vector2(0.75, 1.1)
+qte_delay = Vector2(1, 2)
+metadata/_custom_type_script = "uid://d27rw8lu3sj2x"
+
+[resource]
+script = ExtResource("2_b4xgg")
+name = "V1"
+max_health = 1
+sprite = ExtResource("3_7vcs4")
+attacks = Array[ExtResource("1_55eu1")]([SubResource("Resource_50i2y")])
+metadata/_custom_type_script = "uid://dyfd8gnh0riq1"
