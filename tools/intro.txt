@@ -1,15 +1,27 @@
-# comments start with #
-@bg res://art/forest.png
-@enter left res://art/alice_happy.png
-alice: Oh, hello there!
-alice: It's been a while.
+A boy stands in the middle of the playground alone staring into the sky. His eyes blinded by the light of the sun.
 ---
-@show left res://art/alice_sad.png
-alice: Where are you going?
-
-@choice
-- Follow her -> res://story/follow.tres
-- Stay here -> res://story/stay.tres
+???: Hey there! Why are you staring into the sky?
 ---
-@hide left
-@next res://story/chapter2.tres
+Before the boy was his childhood friend, Stella.
+---
+Stella: You love staring into the sky don't you.
+---
+The boy: I'm seeing if I can see the stars with the sun out.
+---
+Stella looks up too. She immediately gives up when all she can see was blue.
+---
+Stella: Can't see a thing. Why can't we just wait until it's dark?
+---
+The boy: But that's too long! The stars are too pretty.
+---
+Stella immediately grabs his hand and drags him to the swings.
+---
+Stella: If we keep playing, it'll get dark faster.
+---
+The boy: I guess...
+---
+Stella giggles seeing the boy's conflicted face
+---
+The Stella: Come on! You're first on the swing. Let me push you.
+---
+The two continue playing losing track of time. Before they knew it, it began to get dark.
