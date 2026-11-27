@@ -2,9 +2,17 @@
 
 [ext_resource type="Script" uid="uid://bapiuuqup4yxw" path="res://movement.gd" id="1_mji10"]
 [ext_resource type="Texture2D" uid="uid://bmc7ddgsv3lxe" path="res://skeleton right.png" id="2_uypu7"]
+[ext_resource type="Script" uid="uid://bwyii38ia1mtx" path="res://rpg/overworld/Inventory/inventory.gd" id="3_hr8fy"]
+[ext_resource type="Script" uid="uid://btvshscychm1s" path="res://rpg/overworld/Inventory/inventory_slot.gd" id="4_ys3ow"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ny2g4"]
 radius = 111.16204
+
+[sub_resource type="LabelSettings" id="LabelSettings_ny2g4"]
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_vbklt"]
+font_size = 27
 
 [node name="player" type="Node2D" unique_id=49838238]
 
@@ -22,3 +30,64 @@ shape = SubResource("CircleShape2D_ny2g4")
 position = Vector2(14.999992, -6)
 scale = Vector2(0.4941666, 0.40150002)
 texture = ExtResource("2_uypu7")
+
+[node name="inventory" type="Control" parent="." unique_id=517549963]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_hr8fy")
+
+[node name="inventory_window" type="Panel" parent="inventory" unique_id=1839964711]
+layout_mode = 0
+offset_right = 1129.0
+offset_bottom = 652.0
+
+[node name="slot_container" type="GridContainer" parent="inventory/inventory_window" unique_id=368635927]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -537.0
+offset_top = -287.5
+offset_right = 537.0
+offset_bottom = 287.5
+grow_horizontal = 2
+grow_vertical = 2
+columns = 2
+
+[node name="inventory_slot" type="Button" parent="inventory/inventory_window/slot_container" unique_id=2017957344]
+custom_minimum_size = Vector2(500, 96)
+layout_mode = 2
+script = ExtResource("4_ys3ow")
+
+[node name="item_name" type="Label" parent="inventory/inventory_window/slot_container/inventory_slot" unique_id=793521175]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -219.5
+offset_top = -11.5
+offset_right = 229.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_ny2g4")
+horizontal_alignment = 1
+
+[node name="info_text" type="Label" parent="inventory/inventory_window" unique_id=994063643]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "We have some text here"
+label_settings = SubResource("LabelSettings_vbklt")
+horizontal_alignment = 1
