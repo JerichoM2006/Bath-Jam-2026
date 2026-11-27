@@ -1,22 +1,17 @@
 [gd_scene format=3 uid="uid://qy56hlcbo2mt"]
 
-[ext_resource type="PackedScene" uid="uid://c6clwuj1p0qfw" path="res://rpg/overview/interactable.tscn" id="3_e35e6"]
+[ext_resource type="Script" uid="uid://c7b2nr5e101d3" path="res://rpg/overview/interactable.gd" id="3_q3fcb"]
 [ext_resource type="Script" uid="uid://23vvwu3r2ghl" path="res://rpg/overview/dialogue/dialogue_resource.gd" id="4_sd0uy"]
 [ext_resource type="Texture2D" uid="uid://dxa76ivpw6mxg" path="res://V1-hq.webp" id="5_k5eov"]
 [ext_resource type="PackedScene" uid="uid://dxp344de4yrsl" path="res://rpg/overworld/player.tscn" id="5_sd0uy"]
+[ext_resource type="Texture2D" uid="uid://bmc7ddgsv3lxe" path="res://skeleton right.png" id="6_7saa2"]
 [ext_resource type="PackedScene" uid="uid://dbigxunexu1dl" path="res://rpg/overview/enemy/enemy_1.tscn" id="6_k5eov"]
+[ext_resource type="Texture2D" uid="uid://c30lsi1k5f50k" path="res://icon.svg" id="7_vbs3o"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_ln4xa"]
 vertices = PackedVector2Array(1721.7891, 894.97656, -1719.6797, 889.0078, -1665.2969, -889, 1685.2031, -889)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-1675, -899, 1695, -899, 1732, 905, -1730, 899)])
-
-[sub_resource type="Resource" id="Resource_4wqju"]
-script = ExtResource("4_sd0uy")
-sprite = ExtResource("5_k5eov")
-name = "V1"
-dialgoue = "I used to like this gun but now it "
-metadata/_custom_type_script = "uid://23vvwu3r2ghl"
 
 [sub_resource type="Curve2D" id="Curve2D_k5eov"]
 _data = {
@@ -24,7 +19,45 @@ _data = {
 }
 point_count = 2
 
+[sub_resource type="Resource" id="Resource_e3avo"]
+script = ExtResource("4_sd0uy")
+sprite = ExtResource("5_k5eov")
+name = "V1"
+dialgoue = "I hate it here"
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="Resource" id="Resource_rt2ho"]
+script = ExtResource("4_sd0uy")
+sprite = ExtResource("6_7saa2")
+name = "Ralph"
+dialgoue = "I don't have the key"
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kyt5s"]
+radius = 58.077534
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ln4xa"]
+radius = 240.20824
+
 [node name="TestWorld" type="Node2D" unique_id=390283281]
+
+[node name="InteractionLayer" type="CanvasLayer" parent="." unique_id=1518936534]
+
+[node name="Label" type="Label" parent="InteractionLayer" unique_id=1099421541]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.95
+anchor_right = 0.5
+anchor_bottom = 0.95
+offset_left = -74.0
+offset_top = -23.0
+offset_right = 74.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 50
+text = "Press 'E' to interact"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1073585396]
 visible = false
@@ -32,10 +65,6 @@ navigation_polygon = SubResource("NavigationPolygon_ln4xa")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1600929177]
 zoom = Vector2(0.5, 0.5)
-
-[node name="Interactable" parent="." unique_id=294126726 instance=ExtResource("3_e35e6")]
-position = Vector2(-867, -16)
-dialogue_script = Array[ExtResource("4_sd0uy")]([SubResource("Resource_4wqju")])
 
 [node name="Enemy1" parent="." unique_id=219192114 node_paths=PackedStringArray("patrol_path") instance=ExtResource("6_k5eov")]
 position = Vector2(1141, -659)
@@ -48,3 +77,28 @@ speed = 300.0
 
 [node name="Path2D" type="Path2D" parent="." unique_id=459106301]
 curve = SubResource("Curve2D_k5eov")
+
+[node name="Interactable" type="Node2D" parent="." unique_id=1761251061 node_paths=PackedStringArray("canvas", "area")]
+position = Vector2(-1152, -204)
+script = ExtResource("3_q3fcb")
+dialogue_script = Array[ExtResource("4_sd0uy")]([SubResource("Resource_e3avo")])
+rejected_script = Array[ExtResource("4_sd0uy")]([SubResource("Resource_rt2ho")])
+canvas = NodePath("../InteractionLayer")
+area = NodePath("Area2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="Interactable" unique_id=1076714574]
+texture = ExtResource("7_vbs3o")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Interactable" unique_id=334795140]
+collision_layer = 4
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable/StaticBody2D" unique_id=1162277941]
+shape = SubResource("CircleShape2D_kyt5s")
+
+[node name="Area2D" type="Area2D" parent="Interactable" unique_id=838477525]
+collision_layer = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable/Area2D" unique_id=1900660923]
+shape = SubResource("CircleShape2D_ln4xa")
