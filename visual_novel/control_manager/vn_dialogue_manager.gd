@@ -3,6 +3,7 @@ extends Control
 
 @export var typing_delay: float = 0.02
 @export var name_label: RichTextLabel
+@export var name_plate: Control
 @export var dialogue_label: RichTextLabel
 
 signal line_finished
@@ -12,6 +13,8 @@ var _is_typing := false
 var _type_id := 0   
 
 func show_line(speaker: String, text: String) -> void:
+	name_plate.visible = speaker != ""
+	
 	name_label.text = "[b]%s[/b]" % speaker
 	
 	dialogue_label.text = text

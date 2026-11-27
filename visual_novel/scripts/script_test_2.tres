@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://badk0k73ola6j" path="res://visual_novel/script_logic/commands/cmd_hide_character.gd" id="4_m1p6x"]
 
 [sub_resource type="Resource" id="Resource_ge5ay"]
+resource_name = "Suriya: How dare you kill Jericho!!!"
 script = ExtResource("3_7y5wh")
 speaker = "Suriya"
 dialogue = "How dare you kill Jericho!!!"

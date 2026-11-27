@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dk77cfjd4wd32"]
 
 [ext_resource type="Script" uid="uid://4b8ajcwf4pmp" path="res://visual_novel/control_manager/vn_manager.gd" id="1_3vp72"]
-[ext_resource type="Resource" uid="uid://ctwi8hoxnvk7p" path="res://visual_novel/scripts/script_test.tres" id="2_f07yr"]
 [ext_resource type="Script" uid="uid://bywe437rki26a" path="res://visual_novel/control_manager/vn_background_manager.gd" id="2_lykml"]
 [ext_resource type="Script" uid="uid://veemwj007nss" path="res://visual_novel/control_manager/vn_character_manager.gd" id="3_f07yr"]
 [ext_resource type="Script" uid="uid://dm7vyitvtx1k1" path="res://visual_novel/control_manager/vn_dialogue_manager.gd" id="4_ip6gv"]
@@ -17,7 +16,6 @@ background_manager = NodePath("BackgroundLayer")
 character_manager = NodePath("CharacterLayer")
 choice_manager = NodePath("ChoiceLayer")
 dialogue_manager = NodePath("DialogueLayer")
-vn_script = ExtResource("2_f07yr")
 
 [node name="BackgroundLayer" type="Control" parent="." unique_id=496422132 node_paths=PackedStringArray("background", "background_next")]
 layout_mode = 3
@@ -183,7 +181,7 @@ theme_override_constants/margin_right = 700
 layout_mode = 2
 theme_override_constants/separation = 50
 
-[node name="DialogueLayer" type="Control" parent="." unique_id=1664918987 node_paths=PackedStringArray("name_label", "dialogue_label")]
+[node name="DialogueLayer" type="Control" parent="." unique_id=1664918987 node_paths=PackedStringArray("name_label", "name_plate", "dialogue_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -193,6 +191,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("4_ip6gv")
 name_label = NodePath("DialogueBox/NameRow/NamePlate/NameMargin/Name")
+name_plate = NodePath("DialogueBox/NameRow/NamePlate")
 dialogue_label = NodePath("DialogueBox/PanelContainer/Margin/DialogueText")
 
 [node name="DialogueBox" type="VBoxContainer" parent="DialogueLayer" unique_id=1148119354]

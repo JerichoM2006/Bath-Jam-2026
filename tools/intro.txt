@@ -1,0 +1,15 @@
+# comments start with #
+@bg res://art/forest.png
+@enter left res://art/alice_happy.png
+alice: Oh, hello there!
+alice: It's been a while.
+---
+@show left res://art/alice_sad.png
+alice: Where are you going?
+
+@choice
+- Follow her -> res://story/follow.tres
+- Stay here -> res://story/stay.tres
+---
+@hide left
+@next res://story/chapter2.tres

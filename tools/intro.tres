@@ -1,0 +1,84 @@
+[gd_resource type="Resource" script_class="VNScript" format=3 uid="uid://dfs1yjabtpihh"]
+
+[ext_resource type="Script" uid="uid://2ll31v1lcvuq" path="res://visual_novel/script_logic/vn_beat.gd" id="1_o7oi7"]
+[ext_resource type="Script" uid="uid://ddim5t3sbyvr5" path="res://visual_novel/script_logic/vn_command.gd" id="2_e557f"]
+[ext_resource type="Script" uid="uid://dn1gbsb6hxdjl" path="res://visual_novel/script_logic/commands/cmd_change_background.gd" id="3_22vka"]
+[ext_resource type="Script" uid="uid://b010xl7a56qy7" path="res://visual_novel/script_logic/commands/cmd_enter_character.gd" id="4_pq21g"]
+[ext_resource type="Script" uid="uid://tsj50ky1vw2e" path="res://visual_novel/script_logic/commands/cmd_line.gd" id="5_jtilf"]
+[ext_resource type="Script" uid="uid://sqgn5uplpsmo" path="res://visual_novel/script_logic/commands/cmd_show_character.gd" id="6_1gykl"]
+[ext_resource type="Script" uid="uid://ckjrhoh8xqqk8" path="res://visual_novel/script_logic/vn_choice.gd" id="7_q3kfl"]
+[ext_resource type="Script" uid="uid://bw0hvjpainhie" path="res://visual_novel/script_logic/commands/cmd_choice.gd" id="8_mqx47"]
+[ext_resource type="Script" uid="uid://badk0k73ola6j" path="res://visual_novel/script_logic/commands/cmd_hide_character.gd" id="9_cirhv"]
+[ext_resource type="Script" uid="uid://cqoi0r3tuqpj" path="res://visual_novel/script_logic/commands/cmd_next.gd" id="10_7w3vy"]
+[ext_resource type="Script" uid="uid://fqqm41elkqa6" path="res://visual_novel/script_logic/vn_script.gd" id="11_2bhkw"]
+
+[sub_resource type="Resource" id="Resource_xgggs"]
+resource_name = "Background: none"
+script = ExtResource("3_22vka")
+
+[sub_resource type="Resource" id="Resource_osnfl"]
+resource_name = "Enter LEFT: none"
+script = ExtResource("4_pq21g")
+
+[sub_resource type="Resource" id="Resource_4jdmc"]
+resource_name = "alice: Oh, hello there!"
+script = ExtResource("5_jtilf")
+speaker = "alice"
+dialogue = "Oh, hello there!"
+
+[sub_resource type="Resource" id="Resource_1olq2"]
+resource_name = "alice: It's been a while."
+script = ExtResource("5_jtilf")
+speaker = "alice"
+dialogue = "It's been a while."
+
+[sub_resource type="Resource" id="Resource_fgodb"]
+resource_name = "[4] Background: none"
+script = ExtResource("1_o7oi7")
+commands = Array[ExtResource("2_e557f")]([SubResource("Resource_xgggs"), SubResource("Resource_osnfl"), SubResource("Resource_4jdmc"), SubResource("Resource_1olq2")])
+
+[sub_resource type="Resource" id="Resource_ptwra"]
+resource_name = "Show LEFT: none"
+script = ExtResource("6_1gykl")
+
+[sub_resource type="Resource" id="Resource_6siuo"]
+resource_name = "alice: Where are you going?"
+script = ExtResource("5_jtilf")
+speaker = "alice"
+dialogue = "Where are you going?"
+
+[sub_resource type="Resource" id="Resource_ucyt7"]
+resource_name = "Follow her"
+script = ExtResource("7_q3kfl")
+title = "Follow her"
+
+[sub_resource type="Resource" id="Resource_jvlki"]
+resource_name = "Stay here"
+script = ExtResource("7_q3kfl")
+title = "Stay here"
+
+[sub_resource type="Resource" id="Resource_jque4"]
+script = ExtResource("8_mqx47")
+choices = Array[ExtResource("7_q3kfl")]([SubResource("Resource_ucyt7"), SubResource("Resource_jvlki")])
+
+[sub_resource type="Resource" id="Resource_im13e"]
+resource_name = "[3] Show LEFT: none"
+script = ExtResource("1_o7oi7")
+commands = Array[ExtResource("2_e557f")]([SubResource("Resource_ptwra"), SubResource("Resource_6siuo"), SubResource("Resource_jque4")])
+
+[sub_resource type="Resource" id="Resource_0jqse"]
+resource_name = "Hide LEFT"
+script = ExtResource("9_cirhv")
+
+[sub_resource type="Resource" id="Resource_2il75"]
+resource_name = "Next: none"
+script = ExtResource("10_7w3vy")
+
+[sub_resource type="Resource" id="Resource_h8m5m"]
+resource_name = "[2] Hide LEFT"
+script = ExtResource("1_o7oi7")
+commands = Array[ExtResource("2_e557f")]([SubResource("Resource_0jqse"), SubResource("Resource_2il75")])
+
+[resource]
+script = ExtResource("11_2bhkw")
+beats = Array[ExtResource("1_o7oi7")]([SubResource("Resource_fgodb"), SubResource("Resource_im13e"), SubResource("Resource_h8m5m")])

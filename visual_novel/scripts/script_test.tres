@@ -13,6 +13,7 @@
 [ext_resource type="Resource" uid="uid://0yfii1ppyhlh" path="res://visual_novel/scripts/script_test_2.tres" id="9_jqr6v"]
 
 [sub_resource type="Resource" id="Resource_n8kj0"]
+resource_name = "Suriya: Who are you?"
 script = ExtResource("3_n8kj0")
 speaker = "Suriya"
 dialogue = "Who are you?"
@@ -29,6 +30,7 @@ commands = Array[ExtResource("2_4npjl")]([SubResource("Resource_n8kj0"), SubReso
 metadata/_custom_type_script = "uid://2ll31v1lcvuq"
 
 [sub_resource type="Resource" id="Resource_3jcjd"]
+resource_name = "Jericho: It's a me. JERICHO!!!"
 script = ExtResource("3_n8kj0")
 speaker = "Jericho"
 dialogue = "It's a me. JERICHO!!!"
