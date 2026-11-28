@@ -1,21 +1,23 @@
 [gd_scene format=3 uid="uid://56tfyuyarr71"]
 
-[ext_resource type="Script" uid="uid://4b8ajcwf4pmp" path="res://visual_novel/control_manager/vn_manager.gd" id="1_isnxw"]
-[ext_resource type="Script" uid="uid://bywe437rki26a" path="res://visual_novel/control_manager/vn_background_manager.gd" id="2_jdbn4"]
-[ext_resource type="Script" uid="uid://veemwj007nss" path="res://visual_novel/control_manager/vn_character_manager.gd" id="3_w5dc6"]
-[ext_resource type="Script" uid="uid://cn2w0uuj1s84f" path="res://visual_novel/control_manager/vn_choice_manager.gd" id="4_t2hq8"]
-[ext_resource type="PackedScene" uid="uid://b7in4pn0x36ga" path="res://visual_novel/choice/choice.tscn" id="5_51h6f"]
-[ext_resource type="Script" uid="uid://dm7vyitvtx1k1" path="res://visual_novel/control_manager/vn_dialogue_manager.gd" id="6_ogom4"]
+[ext_resource type="Script" uid="uid://4b8ajcwf4pmp" path="res://visual_novel/control_manager/vn_manager.gd" id="1_rw362"]
+[ext_resource type="Resource" uid="uid://dfs1yjabtpihh" path="res://visual_novel/vn1/VN1.tres" id="2_01xll"]
+[ext_resource type="Script" uid="uid://bywe437rki26a" path="res://visual_novel/control_manager/vn_background_manager.gd" id="3_votk0"]
+[ext_resource type="Script" uid="uid://veemwj007nss" path="res://visual_novel/control_manager/vn_character_manager.gd" id="4_g1klm"]
+[ext_resource type="Script" uid="uid://cn2w0uuj1s84f" path="res://visual_novel/control_manager/vn_choice_manager.gd" id="5_55xyx"]
+[ext_resource type="PackedScene" uid="uid://b7in4pn0x36ga" path="res://visual_novel/choice/choice.tscn" id="6_tf0wj"]
+[ext_resource type="Script" uid="uid://dm7vyitvtx1k1" path="res://visual_novel/control_manager/vn_dialogue_manager.gd" id="7_hi1yr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e3avo"]
 bg_color = Color(0, 0, 0, 1)
 
 [node name="Visual Novel" type="CanvasLayer" unique_id=1307066182 node_paths=PackedStringArray("background_manager", "character_manager", "choice_manager", "dialogue_manager")]
-script = ExtResource("1_isnxw")
+script = ExtResource("1_rw362")
 background_manager = NodePath("BackgroundLayer")
 character_manager = NodePath("CharacterLayer")
 choice_manager = NodePath("ChoiceLayer")
 dialogue_manager = NodePath("DialogueLayer")
+vn_script = ExtResource("2_01xll")
 
 [node name="BackgroundLayer" type="Control" parent="." unique_id=496422132 node_paths=PackedStringArray("background", "background_next")]
 layout_mode = 3
@@ -25,7 +27,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("2_jdbn4")
+script = ExtResource("3_votk0")
 background = NodePath("Background")
 background_next = NodePath("BackgroundNext")
 
@@ -66,7 +68,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("3_w5dc6")
+script = ExtResource("4_g1klm")
 character_left = NodePath("CharacterLeft/Sprite")
 character_middle = NodePath("CharacterMiddle/Sprite")
 character_right = NodePath("CharacterRight/Sprite")
@@ -135,9 +137,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("4_t2hq8")
+script = ExtResource("5_55xyx")
 choice_box = NodePath("Margin/ChoiceBox")
-choice_scene = ExtResource("5_51h6f")
+choice_scene = ExtResource("6_tf0wj")
 
 [node name="Margin" type="MarginContainer" parent="ChoiceLayer" unique_id=635420209]
 layout_mode = 1
@@ -162,9 +164,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("4_t2hq8")
+script = ExtResource("5_55xyx")
 choice_box = NodePath("Margin/ChoiceBox")
-choice_scene = ExtResource("5_51h6f")
+choice_scene = ExtResource("6_tf0wj")
 
 [node name="Margin" type="MarginContainer" parent="ChoiceLayer/ChoiceLayer" unique_id=586140221]
 layout_mode = 1
@@ -189,7 +191,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("6_ogom4")
+script = ExtResource("7_hi1yr")
 name_label = NodePath("DialogueBox/NameRow/NamePlate/NameMargin/Name")
 name_plate = NodePath("DialogueBox/NameRow/NamePlate")
 dialogue_label = NodePath("DialogueBox/PanelContainer/Margin/DialogueText")

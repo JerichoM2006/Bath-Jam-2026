@@ -16,7 +16,7 @@ metadata/_custom_type_script = "uid://d27rw8lu3sj2x"
 [resource]
 script = ExtResource("2_b4xgg")
 name = "V1"
-max_health = 1
+max_health = 100
 sprite = ExtResource("3_7vcs4")
 attacks = Array[ExtResource("1_55eu1")]([SubResource("Resource_50i2y")])
 metadata/_custom_type_script = "uid://dyfd8gnh0riq1"

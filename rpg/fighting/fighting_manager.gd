@@ -44,5 +44,6 @@ func _on_portrait_panel_player_died() -> void:
 	queue_free()
 
 func _on_enemy_layer_enemies_defeated() -> void:
+	await stats_manager.show_win()
 	battle_finished.emit(true)
 	queue_free()

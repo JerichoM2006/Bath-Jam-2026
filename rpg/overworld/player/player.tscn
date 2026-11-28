@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dxp344de4yrsl"]
 
 [ext_resource type="Script" uid="uid://bapiuuqup4yxw" path="res://rpg/overworld/player/player.gd" id="1_qtbl1"]
-[ext_resource type="PackedScene" uid="uid://cvmqp6p7i4nj0" path="res://rpg/overworld/Inventory/inventory.tscn" id="2_fh6jj"]
-[ext_resource type="Texture2D" uid="uid://coft8vw1bcosa" path="res://IMG_0827.png" id="3_fh6jj"]
+[ext_resource type="PackedScene" uid="uid://cvmqp6p7i4nj0" path="res://rpg/overworld/inventory/inventory.tscn" id="2_fh6jj"]
+[ext_resource type="Texture2D" uid="uid://coft8vw1bcosa" path="res://sprites/ralph/IMG_0827.png" id="3_fh6jj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ny2g4"]
 radius = 111.16204

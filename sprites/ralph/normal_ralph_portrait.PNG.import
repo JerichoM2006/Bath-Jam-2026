@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://coft8vw1bcosa"
-path="res://.godot/imported/IMG_0827.png-fbd9288ca9dd462280cd7693418e86cf.ctex"
+uid="uid://dr077jnyvvsxv"
+path="res://.godot/imported/normal_ralph_portrait.PNG-b2934eb68894e08848595348a391616b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://IMG_0827.png"
-dest_files=["res://.godot/imported/IMG_0827.png-fbd9288ca9dd462280cd7693418e86cf.ctex"]
+source_file="res://sprites/ralph/normal_ralph_portrait.PNG"
+dest_files=["res://.godot/imported/normal_ralph_portrait.PNG-b2934eb68894e08848595348a391616b.ctex"]
 
 [params]
 

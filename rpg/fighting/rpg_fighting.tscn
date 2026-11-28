@@ -5,7 +5,9 @@
 [ext_resource type="Script" uid="uid://bbuj3623wtlub" path="res://rpg/fighting/enemy_manager.gd" id="2_q67o1"]
 [ext_resource type="PackedScene" uid="uid://bo2rmqm3mvps1" path="res://rpg/fighting/enemy/enemy.tscn" id="3_q67o1"]
 [ext_resource type="Script" uid="uid://d0aaath1nqjxa" path="res://rpg/fighting/options_manager.gd" id="5_tb387"]
+[ext_resource type="Texture2D" uid="uid://dr077jnyvvsxv" path="res://sprites/ralph/normal_ralph_portrait.PNG" id="6_50i2y"]
 [ext_resource type="PackedScene" uid="uid://n44sqwgyqnll" path="res://rpg/fighting/qte/qte.tscn" id="6_j8afm"]
+[ext_resource type="Texture2D" uid="uid://cywxk773dfcv0" path="res://sprites/ralph/happy_ralph_portrait.PNG" id="7_ag5yi"]
 [ext_resource type="Script" uid="uid://c77ub7lrrocud" path="res://rpg/fighting/stats_manager.gd" id="7_hhl23"]
 [ext_resource type="Script" uid="uid://bxgs81v365nq8" path="res://rpg/fighting/typing_label.gd" id="9_50i2y"]
 [ext_resource type="Script" uid="uid://u8i5qbkvwjkx" path="res://rpg/fighting/options/attack_button.gd" id="11_50i2y"]
@@ -134,13 +136,18 @@ theme_override_constants/margin_bottom = 50
 [node name="VBoxContainer" type="VBoxContainer" parent="OptionsLayer/MarginContainer" unique_id=456278716]
 layout_mode = 2
 
-[node name="PortraitPanel" type="MarginContainer" parent="OptionsLayer/MarginContainer/VBoxContainer" unique_id=1740817024 node_paths=PackedStringArray("health_bar", "sanity_bar")]
+[node name="PortraitPanel" type="MarginContainer" parent="OptionsLayer/MarginContainer/VBoxContainer" unique_id=1740817024 node_paths=PackedStringArray("health_bar", "sanity_bar", "portrait")]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_right = 750
 script = ExtResource("7_hhl23")
 health_bar = NodePath("PanelContainer/HBoxContainer/MarginContainer/StatsBox/HealthRow/HealthBar")
 sanity_bar = NodePath("PanelContainer/HBoxContainer/MarginContainer/StatsBox/SanityRow/SanityBar")
+portrait = NodePath("PanelContainer/HBoxContainer/Portrait")
+normal_sprite = ExtResource("6_50i2y")
+low_health_sprite = ExtResource("6_50i2y")
+low_sanity_sprite = ExtResource("6_50i2y")
+happy_sprite = ExtResource("7_ag5yi")
 
 [node name="PanelContainer" type="PanelContainer" parent="OptionsLayer/MarginContainer/VBoxContainer/PortraitPanel" unique_id=1845035992]
 layout_mode = 2
@@ -154,6 +161,7 @@ layout_mode = 2
 texture = ExtResource("1_k80ri")
 expand_mode = 3
 stretch_mode = 5
+flip_h = true
 
 [node name="MarginContainer" type="MarginContainer" parent="OptionsLayer/MarginContainer/VBoxContainer/PortraitPanel/PanelContainer/HBoxContainer" unique_id=280271667]
 layout_mode = 2
@@ -310,7 +318,7 @@ offset_bottom = 40.0
 [connection signal="enemies_defeated" from="EnemyLayer" to="." method="_on_enemy_layer_enemies_defeated"]
 [connection signal="hp_damage" from="EnemyLayer" to="OptionsLayer/MarginContainer/VBoxContainer/PortraitPanel" method="change_health"]
 [connection signal="sanity_damage" from="EnemyLayer" to="OptionsLayer/MarginContainer/VBoxContainer/PortraitPanel" method="change_sanity"]
-[connection signal="player_died" from="OptionsLayer/MarginContainer/VBoxContainer/PortraitPanel" to="." method="_on_portrait_panel_player_died"]
+[connection signal="health_depleted" from="OptionsLayer/MarginContainer/VBoxContainer/PortraitPanel" to="." method="_on_portrait_panel_player_died"]
 [connection signal="on_player_attack" from="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel" to="." method="_on_options_panel_on_player_attack"]
 [connection signal="attack_pressed" from="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/MainOptions/Rest" to="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel" method="_preparing_other"]
 [connection signal="attack_pressed" from="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/MainOptions/Block" to="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel" method="_preparing_other"]

@@ -4,10 +4,20 @@ extends Control
 signal health_depleted
 signal sanity_depleted
 
-signal player_died
-
+@export_group("References")
 @export var health_bar: ProgressBar
 @export var sanity_bar: ProgressBar
+@export var portrait: TextureRect
+
+@export_group("Sprite Parameters")
+@export var health_threshold: float = 0.5
+@export var sanity_threshold: float = 0.5
+
+@export_group("Sprites")
+@export var normal_sprite: Texture2D
+@export var low_health_sprite: Texture2D
+@export var low_sanity_sprite: Texture2D
+@export var happy_sprite: Texture2D
 
 @export_group("Animation")
 @export var tween_duration := 0.5
@@ -30,6 +40,8 @@ var _tweens := {}    # bar -> active Tween
 func _ready() -> void:
 	_setup_bar(health_bar, health_color)
 	_setup_bar(sanity_bar, sanity_color)
+	
+	portrait.texture = normal_sprite
 
 
 func _setup_bar(bar: ProgressBar, base_color: Color) -> void:
@@ -48,26 +60,35 @@ func _setup_bar(bar: ProgressBar, base_color: Color) -> void:
 func change_health(value: float) -> void:
 	var new_value: float = clamp(_targets[health_bar] + value, health_bar.min_value, health_bar.max_value)
 	_animate_bar(health_bar, new_value, health_color)
+	
+	if new_value < health_bar.max_value * health_threshold:
+		portrait.texture = low_health_sprite
+	
 	if new_value <= health_bar.min_value:
 		health_depleted.emit()
-		if new_value <= 0:
-			player_died.emit()
 
 
 func change_sanity(value: float) -> void:
 	var raw: float = _targets[sanity_bar] + value
 	var new_value: float = clamp(raw, sanity_bar.min_value, sanity_bar.max_value)
 	_animate_bar(sanity_bar, new_value, sanity_color)
-
+	
+	if new_value < sanity_bar.max_value * sanity_threshold and health_bar.value > health_bar.max_value * health_threshold:
+		portrait.texture = low_sanity_sprite
+	
 	# Anything that would push sanity below its minimum spills over into health
 	if raw < sanity_bar.min_value:
 		var overflow := sanity_bar.min_value - raw
 		sanity_depleted.emit()
 		change_health(-overflow * overflow_multiplier)
 	elif raw > sanity_bar.max_value:
-		print(raw)
 		var overflow := raw - sanity_bar.max_value
 		change_health(overflow * overflow_multiplier)
+
+
+func show_win() -> void:
+	portrait.texture = happy_sprite
+	await get_tree().create_timer(3.0).timeout
 
 
 func _animate_bar(bar: ProgressBar, new_value: float, base_color: Color) -> void:
