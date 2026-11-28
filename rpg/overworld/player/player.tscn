@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dxp344de4yrsl"]
 
 [ext_resource type="Script" uid="uid://bapiuuqup4yxw" path="res://rpg/overworld/player/player.gd" id="1_qtbl1"]
-[ext_resource type="PackedScene" uid="uid://cvmqp6p7i4nj0" path="res://rpg/overworld/inventory/inventory.tscn" id="2_fh6jj"]
-[ext_resource type="Texture2D" uid="uid://bmc7ddgsv3lxe" path="res://skeleton right.png" id="2_m2f28"]
+[ext_resource type="PackedScene" uid="uid://cvmqp6p7i4nj0" path="res://rpg/overworld/Inventory/inventory.tscn" id="2_fh6jj"]
+[ext_resource type="Texture2D" uid="uid://coft8vw1bcosa" path="res://IMG_0827.png" id="3_fh6jj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ny2g4"]
 radius = 111.16204
@@ -17,6 +17,6 @@ position = Vector2(1, -5)
 shape = SubResource("CircleShape2D_ny2g4")
 
 [node name="PlayerSprite" type="Sprite2D" parent="." unique_id=1278376817]
-position = Vector2(14.999992, -6)
-scale = Vector2(0.4941666, 0.40150002)
-texture = ExtResource("2_m2f28")
+position = Vector2(4, -9.999999)
+scale = Vector2(0.11772771, 0.09565132)
+texture = ExtResource("3_fh6jj")
