@@ -60,7 +60,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1073585396]
-visible = false
 navigation_polygon = SubResource("NavigationPolygon_ln4xa")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1600929177]
@@ -73,6 +72,7 @@ patrol_path = NodePath("../Path2D")
 
 [node name="Player" parent="." unique_id=1421648187 instance=ExtResource("5_sd0uy")]
 position = Vector2(1, -6)
+items = Array[StringName]([&"Mead"])
 
 [node name="Path2D" type="Path2D" parent="." unique_id=459106301]
 curve = SubResource("Curve2D_k5eov")

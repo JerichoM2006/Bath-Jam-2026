@@ -51,7 +51,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 2
 
-[node name="DialogueMargin" type="MarginContainer" parent="." unique_id=195067495 node_paths=PackedStringArray("name_label", "dialogue_label")]
+[node name="DialogueMargin" type="MarginContainer" parent="." unique_id=195067495 node_paths=PackedStringArray("name_label", "name_plate", "dialogue_label")]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -62,6 +62,7 @@ theme_override_constants/margin_left = 100
 theme_override_constants/margin_right = 100
 script = ExtResource("2_a751c")
 name_label = NodePath("DialogueBox/NameRow/NamePlate/NameMargin/Name")
+name_plate = NodePath("DialogueBox/NameRow/NamePlate/NameMargin/Name")
 dialogue_label = NodePath("DialogueBox/PanelContainer/Margin/DialogueText")
 
 [node name="DialogueBox" type="VBoxContainer" parent="DialogueMargin" unique_id=2060220991]

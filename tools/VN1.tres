@@ -1,0 +1,341 @@
+[gd_resource type="Resource" script_class="VNScript" format=3 uid="uid://dfs1yjabtpihh"]
+
+[ext_resource type="Script" uid="uid://2ll31v1lcvuq" path="res://visual_novel/script_logic/vn_beat.gd" id="1_tsw4j"]
+[ext_resource type="Script" uid="uid://ddim5t3sbyvr5" path="res://visual_novel/script_logic/vn_command.gd" id="2_6kagh"]
+[ext_resource type="Script" uid="uid://tsj50ky1vw2e" path="res://visual_novel/script_logic/commands/cmd_line.gd" id="3_cq4sg"]
+[ext_resource type="Script" uid="uid://fqqm41elkqa6" path="res://visual_novel/script_logic/vn_script.gd" id="4_o5heb"]
+
+[sub_resource type="Resource" id="Resource_ehbgv"]
+resource_name = "A boy is standing in the middle of a par"
+script = ExtResource("3_cq4sg")
+dialogue = "A boy is standing in the middle of a park, looking bored and unimpressed. His dad walks up to him."
+
+[sub_resource type="Resource" id="Resource_wadjr"]
+resource_name = "[1] A boy is standing in the middle of a par"
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_ehbgv")])
+
+[sub_resource type="Resource" id="Resource_5tgs3"]
+resource_name = "Dad: Hey, watcha doing there bud?"
+script = ExtResource("3_cq4sg")
+speaker = "Dad"
+dialogue = "Hey, watcha doing there bud?"
+
+[sub_resource type="Resource" id="Resource_o7oi7"]
+resource_name = "[1] Dad: Hey, watcha doing there bud?"
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_5tgs3")])
+
+[sub_resource type="Resource" id="Resource_e557f"]
+resource_name = "???: Nothing much."
+script = ExtResource("3_cq4sg")
+speaker = "???"
+dialogue = "Nothing much."
+
+[sub_resource type="Resource" id="Resource_22vka"]
+resource_name = "[1] ???: Nothing much."
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_e557f")])
+
+[sub_resource type="Resource" id="Resource_pq21g"]
+resource_name = "Dad: You wanna go on the swings?"
+script = ExtResource("3_cq4sg")
+speaker = "Dad"
+dialogue = "You wanna go on the swings?"
+
+[sub_resource type="Resource" id="Resource_jtilf"]
+resource_name = "[1] Dad: You wanna go on the swings?"
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_pq21g")])
+
+[sub_resource type="Resource" id="Resource_1gykl"]
+resource_name = "???: Sure!"
+script = ExtResource("3_cq4sg")
+speaker = "???"
+dialogue = "Sure!"
+
+[sub_resource type="Resource" id="Resource_q3kfl"]
+resource_name = "[1] ???: Sure!"
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_1gykl")])
+
+[sub_resource type="Resource" id="Resource_mqx47"]
+resource_name = "His dad leads the boy to the swings. The"
+script = ExtResource("3_cq4sg")
+dialogue = "His dad leads the boy to the swings. The boy happily follows."
+
+[sub_resource type="Resource" id="Resource_cirhv"]
+resource_name = "[1] His dad leads the boy to the swings. The"
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_mqx47")])
+
+[sub_resource type="Resource" id="Resource_7w3vy"]
+resource_name = "The kid gets on the swings and is pushed"
+script = ExtResource("3_cq4sg")
+dialogue = "The kid gets on the swings and is pushed, while the dad looks up at the night sky."
+
+[sub_resource type="Resource" id="Resource_2bhkw"]
+resource_name = "[1] The kid gets on the swings and is pushed"
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_7w3vy")])
+
+[sub_resource type="Resource" id="Resource_xgggs"]
+resource_name = "Dad: The stars look pretty don’t they. You se"
+script = ExtResource("3_cq4sg")
+speaker = "Dad"
+dialogue = "The stars look pretty don’t they. You see that constellation over there? It’s called Lepus, the hare, constantly chased by Orion and his hunting dogs."
+
+[sub_resource type="Resource" id="Resource_osnfl"]
+resource_name = "[1] Dad: The stars look pretty don’t they. You se"
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_xgggs")])
+
+[sub_resource type="Resource" id="Resource_4jdmc"]
+resource_name = "???: I guess. They’re just dots in the sky. I"
+script = ExtResource("3_cq4sg")
+speaker = "???"
+dialogue = "I guess. They’re just dots in the sky. I don’t really see the point of adding meaning to these things."
+
+[sub_resource type="Resource" id="Resource_1olq2"]
+resource_name = "[1] ???: I guess. They’re just dots in the sky. I"
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_4jdmc")])
+
+[sub_resource type="Resource" id="Resource_fgodb"]
+resource_name = "Dad: It makes life more interesting, people l"
+script = ExtResource("3_cq4sg")
+speaker = "Dad"
+dialogue = "It makes life more interesting, people like to find stories in the small things. One night, we should go stargazing. I have an old telescope lying around somewhere."
+
+[sub_resource type="Resource" id="Resource_ptwra"]
+resource_name = "[1] Dad: It makes life more interesting, people l"
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_fgodb")])
+
+[sub_resource type="Resource" id="Resource_6siuo"]
+resource_name = "???: …"
+script = ExtResource("3_cq4sg")
+speaker = "???"
+dialogue = "…"
+
+[sub_resource type="Resource" id="Resource_ucyt7"]
+resource_name = "[1] ???: …"
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_6siuo")])
+
+[sub_resource type="Resource" id="Resource_jvlki"]
+resource_name = "???: Maybe. Sure it might be fun."
+script = ExtResource("3_cq4sg")
+speaker = "???"
+dialogue = "Maybe. Sure it might be fun."
+
+[sub_resource type="Resource" id="Resource_jque4"]
+resource_name = "[1] ???: Maybe. Sure it might be fun."
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_jvlki")])
+
+[sub_resource type="Resource" id="Resource_im13e"]
+resource_name = "The boy looks down hiding his interest a"
+script = ExtResource("3_cq4sg")
+dialogue = "The boy looks down hiding his interest as his dad smiles and ruffles his hair."
+
+[sub_resource type="Resource" id="Resource_0jqse"]
+resource_name = "[1] The boy looks down hiding his interest a"
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_im13e")])
+
+[sub_resource type="Resource" id="Resource_2il75"]
+resource_name = "Suddenly, the dad’s phone starts ringing"
+script = ExtResource("3_cq4sg")
+dialogue = "Suddenly, the dad’s phone starts ringing."
+
+[sub_resource type="Resource" id="Resource_h8m5m"]
+resource_name = "[1] Suddenly, the dad’s phone starts ringing"
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_2il75")])
+
+[sub_resource type="Resource" id="Resource_yqvpp"]
+resource_name = "Dad: It’s time to go. It’s getting late."
+script = ExtResource("3_cq4sg")
+speaker = "Dad"
+dialogue = "It’s time to go. It’s getting late."
+
+[sub_resource type="Resource" id="Resource_rvh6o"]
+resource_name = "[1] Dad: It’s time to go. It’s getting late."
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_yqvpp")])
+
+[sub_resource type="Resource" id="Resource_wmfmf"]
+resource_name = "The two begin to leave the park. A woman"
+script = ExtResource("3_cq4sg")
+dialogue = "The two begin to leave the park. A woman stands by the exit."
+
+[sub_resource type="Resource" id="Resource_t4oo5"]
+resource_name = "[1] The two begin to leave the park. A woman"
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_wmfmf")])
+
+[sub_resource type="Resource" id="Resource_5k36k"]
+resource_name = "Mum: I was getting worried! What were you doi"
+script = ExtResource("3_cq4sg")
+speaker = "Mum"
+dialogue = "I was getting worried! What were you doing?"
+
+[sub_resource type="Resource" id="Resource_df8x0"]
+resource_name = "[1] Mum: I was getting worried! What were you doi"
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_5k36k")])
+
+[sub_resource type="Resource" id="Resource_ijud6"]
+resource_name = "???: Oh I was playing with dad!"
+script = ExtResource("3_cq4sg")
+speaker = "???"
+dialogue = "Oh I was playing with dad!"
+
+[sub_resource type="Resource" id="Resource_ra0lj"]
+resource_name = "[1] ???: Oh I was playing with dad!"
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_ijud6")])
+
+[sub_resource type="Resource" id="Resource_gas8i"]
+resource_name = "Mum: Well it’s time to come home now, dinner "
+script = ExtResource("3_cq4sg")
+speaker = "Mum"
+dialogue = "Well it’s time to come home now, dinner is ready!"
+
+[sub_resource type="Resource" id="Resource_7t8ok"]
+resource_name = "[1] Mum: Well it’s time to come home now, dinner "
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_gas8i")])
+
+[sub_resource type="Resource" id="Resource_ngbdt"]
+resource_name = "???: I don’t want to."
+script = ExtResource("3_cq4sg")
+speaker = "???"
+dialogue = "I don’t want to."
+
+[sub_resource type="Resource" id="Resource_ydiev"]
+resource_name = "[1] ???: I don’t want to."
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_ngbdt")])
+
+[sub_resource type="Resource" id="Resource_gi1gl"]
+resource_name = "Mum: It’s getting late. Your dinner is gettin"
+script = ExtResource("3_cq4sg")
+speaker = "Mum"
+dialogue = "It’s getting late. Your dinner is getting cold."
+
+[sub_resource type="Resource" id="Resource_va5ic"]
+resource_name = "[1] Mum: It’s getting late. Your dinner is gettin"
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_gi1gl")])
+
+[sub_resource type="Resource" id="Resource_halva"]
+resource_name = "???: But I wanna stay and play with dad!"
+script = ExtResource("3_cq4sg")
+speaker = "???"
+dialogue = "But I wanna stay and play with dad!"
+
+[sub_resource type="Resource" id="Resource_tt4et"]
+resource_name = "[1] ???: But I wanna stay and play with dad!"
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_halva")])
+
+[sub_resource type="Resource" id="Resource_6v7t6"]
+resource_name = "Mum: What are you talking about? Hurry up, we"
+script = ExtResource("3_cq4sg")
+speaker = "Mum"
+dialogue = "What are you talking about? Hurry up, we need to get home."
+
+[sub_resource type="Resource" id="Resource_d6yrf"]
+resource_name = "[1] Mum: What are you talking about? Hurry up, we"
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_6v7t6")])
+
+[sub_resource type="Resource" id="Resource_2t61w"]
+resource_name = "Annoyed, the boy turns around trying to "
+script = ExtResource("3_cq4sg")
+dialogue = "Annoyed, the boy turns around trying to get his dad to defend him."
+
+[sub_resource type="Resource" id="Resource_wxfin"]
+resource_name = "[1] Annoyed, the boy turns around trying to "
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_2t61w")])
+
+[sub_resource type="Resource" id="Resource_qeiof"]
+resource_name = "No one is there."
+script = ExtResource("3_cq4sg")
+dialogue = "No one is there."
+
+[sub_resource type="Resource" id="Resource_ttpcr"]
+resource_name = "[1] No one is there."
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_qeiof")])
+
+[sub_resource type="Resource" id="Resource_jciak"]
+resource_name = "???: Dad, where are you?"
+script = ExtResource("3_cq4sg")
+speaker = "???"
+dialogue = "Dad, where are you?"
+
+[sub_resource type="Resource" id="Resource_rq3ek"]
+resource_name = "[1] ???: Dad, where are you?"
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_jciak")])
+
+[sub_resource type="Resource" id="Resource_7lx5y"]
+resource_name = "(Black hole) Mum: We need to go home now."
+script = ExtResource("3_cq4sg")
+speaker = "(Black hole) Mum"
+dialogue = "We need to go home now."
+
+[sub_resource type="Resource" id="Resource_p7u5a"]
+resource_name = "[1] (Black hole) Mum: We need to go home now."
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_7lx5y")])
+
+[sub_resource type="Resource" id="Resource_60p3m"]
+resource_name = "The boy runs off, trying to find his dad"
+script = ExtResource("3_cq4sg")
+dialogue = "The boy runs off, trying to find his dad."
+
+[sub_resource type="Resource" id="Resource_k5qub"]
+resource_name = "[1] The boy runs off, trying to find his dad"
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_60p3m")])
+
+[sub_resource type="Resource" id="Resource_6l5dv"]
+resource_name = "???: Dad!"
+script = ExtResource("3_cq4sg")
+speaker = "???"
+dialogue = "Dad!"
+
+[sub_resource type="Resource" id="Resource_a6vxe"]
+resource_name = "[1] ???: Dad!"
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_6l5dv")])
+
+[sub_resource type="Resource" id="Resource_v74l1"]
+resource_name = "???: Where are you!"
+script = ExtResource("3_cq4sg")
+speaker = "???"
+dialogue = "Where are you!"
+
+[sub_resource type="Resource" id="Resource_7g16j"]
+resource_name = "[1] ???: Where are you!"
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_v74l1")])
+
+[sub_resource type="Resource" id="Resource_8rghg"]
+resource_name = "Running onto the road, he gets hit by a-"
+script = ExtResource("3_cq4sg")
+dialogue = "Running onto the road, he gets hit by a-"
+
+[sub_resource type="Resource" id="Resource_040h2"]
+resource_name = "[1] Running onto the road, he gets hit by a-"
+script = ExtResource("1_tsw4j")
+commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_8rghg")])
+
+[resource]
+script = ExtResource("4_o5heb")
+beats = Array[ExtResource("1_tsw4j")]([SubResource("Resource_wadjr"), SubResource("Resource_o7oi7"), SubResource("Resource_22vka"), SubResource("Resource_jtilf"), SubResource("Resource_q3kfl"), SubResource("Resource_cirhv"), SubResource("Resource_2bhkw"), SubResource("Resource_osnfl"), SubResource("Resource_1olq2"), SubResource("Resource_ptwra"), SubResource("Resource_ucyt7"), SubResource("Resource_jque4"), SubResource("Resource_0jqse"), SubResource("Resource_h8m5m"), SubResource("Resource_rvh6o"), SubResource("Resource_t4oo5"), SubResource("Resource_df8x0"), SubResource("Resource_ra0lj"), SubResource("Resource_7t8ok"), SubResource("Resource_ydiev"), SubResource("Resource_va5ic"), SubResource("Resource_tt4et"), SubResource("Resource_d6yrf"), SubResource("Resource_wxfin"), SubResource("Resource_ttpcr"), SubResource("Resource_rq3ek"), SubResource("Resource_p7u5a"), SubResource("Resource_k5qub"), SubResource("Resource_a6vxe"), SubResource("Resource_7g16j"), SubResource("Resource_040h2")])
