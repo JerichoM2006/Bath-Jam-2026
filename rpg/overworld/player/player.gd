@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 @export_group("References")
 @export var inventory_prefab: PackedScene
+@export var player_sprite: AnimatedSprite2D
 @export var stats_overworld: StatsOverworld
 
 @export_group("Parameters")
@@ -16,6 +17,7 @@ func _process(_delta: float) -> void:
 
 func _physics_process(_delta: float) -> void:
 	_movement()
+	_animated_movement()
 
 func _process_inventory() -> void:
 	if Input.is_action_pressed("open_inventory"):
@@ -36,3 +38,14 @@ func _movement() -> void:
 		velocity = velocity.move_toward(Vector2.ZERO, speed)
 	
 	move_and_slide()
+
+func _animated_movement() -> void:
+	if abs(velocity.x) != 0:
+		player_sprite.play("side_walk")
+		player_sprite.flip_h = velocity.x < 0
+	elif velocity.y > 0:
+		player_sprite.play("front_walk")
+	elif velocity.y < 0:
+		player_sprite.play("back_walk")
+	else:
+		player_sprite.play("default")
