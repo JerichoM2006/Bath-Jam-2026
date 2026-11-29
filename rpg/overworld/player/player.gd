@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 @export_group("References")
 @export var inventory_prefab: PackedScene
+@export var stats_overworld: StatsOverworld
 
 @export_group("Parameters")
 @export var speed: float = 300.0

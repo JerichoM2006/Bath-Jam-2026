@@ -63,6 +63,8 @@ func change_health(value: float) -> void:
 	
 	if new_value < health_bar.max_value * health_threshold:
 		portrait.texture = low_health_sprite
+	elif sanity_bar.value > sanity_bar.max_value * sanity_threshold and health_bar.value > health_bar.max_value * health_threshold:
+		portrait.texture = normal_sprite
 	
 	if new_value <= health_bar.min_value:
 		health_depleted.emit()
@@ -75,6 +77,8 @@ func change_sanity(value: float) -> void:
 	
 	if new_value < sanity_bar.max_value * sanity_threshold and health_bar.value > health_bar.max_value * health_threshold:
 		portrait.texture = low_sanity_sprite
+	elif sanity_bar.value > sanity_bar.max_value * sanity_threshold and health_bar.value > health_bar.max_value * health_threshold:
+		portrait.texture = normal_sprite
 	
 	# Anything that would push sanity below its minimum spills over into health
 	if raw < sanity_bar.min_value:
@@ -84,6 +88,11 @@ func change_sanity(value: float) -> void:
 	elif raw > sanity_bar.max_value:
 		var overflow := raw - sanity_bar.max_value
 		change_health(overflow * overflow_multiplier)
+
+
+func setup(health: float, sanity: float):
+	health_bar.value = health
+	sanity_bar.value = sanity
 
 
 func show_win() -> void:
