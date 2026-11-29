@@ -58,6 +58,10 @@ func _process(_delta: float) -> void:
 		_on_area_2d_body_entered(null)
 
 func _on_area_2d_body_entered(_body: Node2D) -> void:
+	if not _body:
+		return
+	if not _body.is_in_group("player"):
+		return
 	if not _can_continue and is_oneshot:
 		return
 	
@@ -66,6 +70,11 @@ func _on_area_2d_body_entered(_body: Node2D) -> void:
 	_can_continue = true
 
 func _on_area_2d_body_exited(_body: Node2D) -> void:
+	if not _body:
+		return
+	if not _body.is_in_group("player"):
+		return
+	
 	canvas.visible = false
 	_is_inside = false
 	_can_continue = false

@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://3nylwvmsmtbg" path="res://sprites/ralph/ralph_overworld_spritesheet.png" id="3_fh6jj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_omu6a"]
-size = Vector2(69, 209)
+size = Vector2(110, 375)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qtbl1"]
 atlas = ExtResource("3_fh6jj")
@@ -82,7 +82,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"back_idle",
-"speed": 2.5
+"speed": 1.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -104,7 +104,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"front_idle",
-"speed": 2.5
+"speed": 1.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -126,7 +126,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"left_idle",
-"speed": 2.5
+"speed": 1.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -148,7 +148,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"right_idle",
-"speed": 2.5
+"speed": 1.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -176,19 +176,20 @@ collision_mask = 7
 script = ExtResource("1_qtbl1")
 inventory_prefab = ExtResource("2_fh6jj")
 player_sprite = NodePath("PlayerSprite")
+speed = 500.0
 
 [node name="PlayerCollision" type="CollisionShape2D" parent="." unique_id=516895455]
-position = Vector2(-7.5, -13.5)
+position = Vector2(-17, 3.5)
 shape = SubResource("RectangleShape2D_omu6a")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=317861651]
 position = Vector2(6.9999995, -39)
-scale = Vector2(0.15, 0.15)
+scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_fh6jj")
-animation = &"right_walk"
+animation = &"right_idle"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=716142277]
-zoom = Vector2(0.5, 0.5)
+zoom = Vector2(0.4, 0.4)
 position_smoothing_enabled = true
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=601921886]
