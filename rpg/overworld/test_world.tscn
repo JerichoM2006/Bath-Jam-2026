@@ -10,6 +10,17 @@
 [ext_resource type="TileSet" uid="uid://qoismc6pgyct" path="res://sprites/tilemap/ship_tileset.tres" id="8_7esc1"]
 [ext_resource type="Script" uid="uid://b6e1sguswfr74" path="res://rpg/overworld/player/stats_overworld.gd" id="9_autp6"]
 [ext_resource type="Texture2D" uid="uid://dr077jnyvvsxv" path="res://sprites/ralph/normal_ralph_portrait.PNG" id="10_1o3xr"]
+[ext_resource type="Shader" uid="uid://ji3xohar3ufw" path="res://shaders/low_health_shader.gdshader" id="11_yb8rf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lhg4b"]
+shader = ExtResource("11_yb8rf")
+shader_parameter/insanity = 0.30000001425
+shader_parameter/wobble_strength = 0.006
+shader_parameter/aberration_strength = 0.012
+shader_parameter/heartbeat_speed = 1.4
+shader_parameter/glitch_amount = 0.5
+shader_parameter/grain_strength = 0.1
+shader_parameter/vignette_color = Color(0.3, 0, 0.05, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rorg4"]
 bg_color = Color(0.5333242, 1.0949746e-06, 2.8878452e-07, 1)
@@ -51,6 +62,18 @@ radius = 240.20824
 [node name="TestWorld" type="Node2D" unique_id=390283281]
 
 [node name="InteractionLayer" type="CanvasLayer" parent="." unique_id=1518936534]
+
+[node name="ShaderEffects" type="CanvasLayer" parent="InteractionLayer" unique_id=1308342231]
+layer = 100
+
+[node name="ColorRect" type="ColorRect" parent="InteractionLayer/ShaderEffects" unique_id=1798469273]
+material = SubResource("ShaderMaterial_lhg4b")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="Label" type="Label" parent="InteractionLayer" unique_id=1099421541]
 anchors_preset = -1
