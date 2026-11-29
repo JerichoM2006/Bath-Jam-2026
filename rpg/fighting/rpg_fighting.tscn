@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bo2rmqm3mvps1" path="res://rpg/fighting/enemy/enemy.tscn" id="3_q67o1"]
 [ext_resource type="Script" uid="uid://d0aaath1nqjxa" path="res://rpg/fighting/options_manager.gd" id="5_tb387"]
 [ext_resource type="Texture2D" uid="uid://dr077jnyvvsxv" path="res://sprites/ralph/normal_ralph_portrait.PNG" id="6_50i2y"]
+[ext_resource type="Shader" uid="uid://ji3xohar3ufw" path="res://shaders/low_health_shader.gdshader" id="6_hhl23"]
 [ext_resource type="PackedScene" uid="uid://n44sqwgyqnll" path="res://rpg/fighting/qte/qte.tscn" id="6_j8afm"]
 [ext_resource type="Texture2D" uid="uid://cywxk773dfcv0" path="res://sprites/ralph/happy_ralph_portrait.PNG" id="7_ag5yi"]
 [ext_resource type="Script" uid="uid://c77ub7lrrocud" path="res://rpg/fighting/stats_manager.gd" id="7_hhl23"]
@@ -15,6 +16,16 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ln4xa"]
 bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ag5yi"]
+shader = ExtResource("6_hhl23")
+shader_parameter/insanity = 0.0
+shader_parameter/wobble_strength = 0.006
+shader_parameter/aberration_strength = 0.012
+shader_parameter/heartbeat_speed = 1.4
+shader_parameter/glitch_amount = 0.5
+shader_parameter/grain_strength = 0.1
+shader_parameter/vignette_color = Color(0.3, 0, 0.05, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rt2ho"]
 bg_color = Color(0.5333242, 1.0949746e-06, 2.8878452e-07, 1)
@@ -144,6 +155,7 @@ script = ExtResource("7_hhl23")
 health_bar = NodePath("PanelContainer/HBoxContainer/MarginContainer/StatsBox/HealthRow/HealthBar")
 sanity_bar = NodePath("PanelContainer/HBoxContainer/MarginContainer/StatsBox/SanityRow/SanityBar")
 portrait = NodePath("PanelContainer/HBoxContainer/Portrait")
+hurt_material = SubResource("ShaderMaterial_ag5yi")
 normal_sprite = ExtResource("6_50i2y")
 low_health_sprite = ExtResource("6_50i2y")
 low_sanity_sprite = ExtResource("6_50i2y")

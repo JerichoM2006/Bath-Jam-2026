@@ -14,7 +14,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lhg4b"]
 shader = ExtResource("11_yb8rf")
-shader_parameter/insanity = 0.30000001425
+shader_parameter/intensity = 0.50000002375
 shader_parameter/wobble_strength = 0.006
 shader_parameter/aberration_strength = 0.012
 shader_parameter/heartbeat_speed = 1.4
@@ -61,12 +61,11 @@ radius = 240.20824
 
 [node name="TestWorld" type="Node2D" unique_id=390283281]
 
-[node name="InteractionLayer" type="CanvasLayer" parent="." unique_id=1518936534]
-
-[node name="ShaderEffects" type="CanvasLayer" parent="InteractionLayer" unique_id=1308342231]
+[node name="Shaders" type="CanvasLayer" parent="." unique_id=1308342231]
 layer = 100
 
-[node name="ColorRect" type="ColorRect" parent="InteractionLayer/ShaderEffects" unique_id=1798469273]
+[node name="DamageEffect" type="ColorRect" parent="Shaders" unique_id=1798469273]
+process_mode = 3
 material = SubResource("ShaderMaterial_lhg4b")
 anchors_preset = 15
 anchor_right = 1.0
@@ -74,6 +73,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="InteractionLayer" type="CanvasLayer" parent="." unique_id=1518936534]
 
 [node name="Label" type="Label" parent="InteractionLayer" unique_id=1099421541]
 anchors_preset = -1
@@ -91,11 +92,12 @@ text = "Press 'E' to interact"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="StatsLayer" type="CanvasLayer" parent="." unique_id=345987929 node_paths=PackedStringArray("health_bar", "sanity_bar", "portrait")]
+[node name="StatsLayer" type="CanvasLayer" parent="." unique_id=345987929 node_paths=PackedStringArray("health_bar", "sanity_bar", "portrait", "hurt_material")]
 script = ExtResource("9_autp6")
 health_bar = NodePath("OptionsLayer/PortraitPanel/PanelContainer/HBoxContainer/MarginContainer/StatsBox/HealthRow/HealthBar")
 sanity_bar = NodePath("OptionsLayer/PortraitPanel/PanelContainer/HBoxContainer/MarginContainer/StatsBox/SanityRow/SanityBar")
 portrait = NodePath("OptionsLayer/PortraitPanel/PanelContainer/HBoxContainer/Portrait")
+hurt_material = NodePath("../Shaders/DamageEffect")
 normal_sprite = ExtResource("10_1o3xr")
 low_health_sprite = ExtResource("10_1o3xr")
 low_sanity_sprite = ExtResource("10_1o3xr")

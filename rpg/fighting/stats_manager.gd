@@ -36,6 +36,8 @@ signal sanity_depleted
 var _targets := {}   # bar -> target value
 var _tweens := {}    # bar -> active Tween
 
+var _is_winning: bool = false
+var _hurt_material: ShaderMaterial
 
 func _ready() -> void:
 	_setup_bar(health_bar, health_color)
@@ -43,6 +45,9 @@ func _ready() -> void:
 	
 	portrait.texture = normal_sprite
 
+func _process(_delta: float) -> void:
+	var value: float = ((health_bar.max_value - health_bar.value) / health_bar.max_value) * 0.5
+	_hurt_material.set_shader_parameter("intensity", value)
 
 func _setup_bar(bar: ProgressBar, base_color: Color) -> void:
 	# Give each bar its own fill stylebox so we can tint just the fill
@@ -61,10 +66,11 @@ func change_health(value: float) -> void:
 	var new_value: float = clamp(_targets[health_bar] + value, health_bar.min_value, health_bar.max_value)
 	_animate_bar(health_bar, new_value, health_color)
 	
-	if new_value < health_bar.max_value * health_threshold:
-		portrait.texture = low_health_sprite
-	elif sanity_bar.value > sanity_bar.max_value * sanity_threshold and health_bar.value > health_bar.max_value * health_threshold:
-		portrait.texture = normal_sprite
+	if not _is_winning:
+		if new_value < health_bar.max_value * health_threshold:
+			portrait.texture = low_health_sprite
+		elif sanity_bar.value > sanity_bar.max_value * sanity_threshold and health_bar.value > health_bar.max_value * health_threshold:
+			portrait.texture = normal_sprite
 	
 	if new_value <= health_bar.min_value:
 		health_depleted.emit()
@@ -75,10 +81,11 @@ func change_sanity(value: float) -> void:
 	var new_value: float = clamp(raw, sanity_bar.min_value, sanity_bar.max_value)
 	_animate_bar(sanity_bar, new_value, sanity_color)
 	
-	if new_value < sanity_bar.max_value * sanity_threshold and health_bar.value > health_bar.max_value * health_threshold:
-		portrait.texture = low_sanity_sprite
-	elif sanity_bar.value > sanity_bar.max_value * sanity_threshold and health_bar.value > health_bar.max_value * health_threshold:
-		portrait.texture = normal_sprite
+	if not _is_winning:
+		if new_value < sanity_bar.max_value * sanity_threshold and health_bar.value > health_bar.max_value * health_threshold:
+			portrait.texture = low_sanity_sprite
+		elif sanity_bar.value > sanity_bar.max_value * sanity_threshold and health_bar.value > health_bar.max_value * health_threshold:
+			portrait.texture = normal_sprite
 	
 	# Anything that would push sanity below its minimum spills over into health
 	if raw < sanity_bar.min_value:
@@ -90,14 +97,17 @@ func change_sanity(value: float) -> void:
 		change_health(overflow * overflow_multiplier)
 
 
-func setup(health: float, sanity: float):
+func setup(health: float, sanity: float, hurt_shader: ColorRect):
 	health_bar.value = health
 	sanity_bar.value = sanity
+	_hurt_material = hurt_shader.material
 
 
 func show_win() -> void:
+	_is_winning = true
 	portrait.texture = happy_sprite
 	await get_tree().create_timer(3.0).timeout
+	_is_winning = false
 
 
 func _animate_bar(bar: ProgressBar, new_value: float, base_color: Color) -> void:

@@ -3,7 +3,7 @@ shader_type canvas_item;
 uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
 
 // 0 = sane, 1 = completely insane. Drive this from code.
-uniform float insanity : hint_range(0.0, 1.0) = 0.0;
+uniform float intensity : hint_range(0.0, 1.0) = 0.0;
 
 uniform float wobble_strength = 0.006;
 uniform float aberration_strength = 0.012;
@@ -19,7 +19,7 @@ float hash13(vec3 p) {
 }
 
 void fragment() {
-	float ins = insanity;
+	float ins = intensity;
 	float ins2 = ins * ins; // ramps in slowly at the start
 
 	vec2 uv = SCREEN_UV;

@@ -5,6 +5,7 @@ extends CanvasLayer
 @export var health_bar: ProgressBar
 @export var sanity_bar: ProgressBar
 @export var portrait: TextureRect
+@export var hurt_material: ColorRect
 
 @export_group("Sprite Parameters")
 @export var health_threshold: float = 0.5
@@ -18,6 +19,10 @@ extends CanvasLayer
 
 func _ready() -> void:
 	portrait.texture = normal_sprite
+
+func _process(_delta: float) -> void:
+	var value: float = ((health_bar.max_value - health_bar.value) / health_bar.max_value) * 0.5
+	hurt_material.material.set_shader_parameter("intensity", value)
 
 func _health_changed(value: float) -> void:
 	if value < health_bar.max_value * health_threshold:

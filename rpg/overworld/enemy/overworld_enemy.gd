@@ -124,7 +124,8 @@ func _start_fight() -> void:
 	
 	var instance: FightingManager = battle_scene.instantiate()
 	instance.enemy_resources = enemy_resources
-	instance.stats_manager.setup(_player.stats_overworld.health_bar.value, _player.stats_overworld.sanity_bar.value)
+	instance.stats_manager.setup(_player.stats_overworld.health_bar.value, _player.stats_overworld.sanity_bar.value, _player.stats_overworld.hurt_material)
+	
 	get_tree().current_scene.add_child(instance)
 	
 	var battle_info: Array = await instance.battle_finished
