@@ -4,19 +4,38 @@
 [ext_resource type="PackedScene" uid="uid://cvmqp6p7i4nj0" path="res://rpg/overworld/inventory/inventory.tscn" id="2_fh6jj"]
 [ext_resource type="Texture2D" uid="uid://coft8vw1bcosa" path="res://sprites/ralph/IMG_0827.png" id="3_fh6jj"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_ny2g4"]
-radius = 111.16204
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_omu6a"]
+size = Vector2(79, 212)
+
+[sub_resource type="Gradient" id="Gradient_fh6jj"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qtbl1"]
+gradient = SubResource("Gradient_fh6jj")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.85470086, 0.17094018)
 
 [node name="Player" type="CharacterBody2D" unique_id=1421648187 groups=["player"]]
-collision_mask = 6
+collision_mask = 7
 script = ExtResource("1_qtbl1")
 inventory_prefab = ExtResource("2_fh6jj")
 
 [node name="PlayerCollision" type="CollisionShape2D" parent="." unique_id=516895455]
-position = Vector2(1, -5)
-shape = SubResource("CircleShape2D_ny2g4")
+position = Vector2(-5.5, -21)
+shape = SubResource("RectangleShape2D_omu6a")
 
 [node name="PlayerSprite" type="Sprite2D" parent="." unique_id=1278376817]
-position = Vector2(4, -9.999999)
+position = Vector2(2, -33)
 scale = Vector2(0.11772771, 0.09565132)
 texture = ExtResource("3_fh6jj")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=716142277]
+zoom = Vector2(0.5, 0.5)
+position_smoothing_enabled = true
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=601921886]
+position = Vector2(-1, 6)
+scale = Vector2(25, 25)
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_qtbl1")
