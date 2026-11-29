@@ -28,6 +28,8 @@ var _direction: int = 1
 enum State {PATROL, CHASE}
 var _current_state: State = State.PATROL
 
+signal starting_fight()
+
 func _ready() -> void:
 	_player = get_tree().get_first_node_in_group("player")
 	
@@ -116,11 +118,14 @@ func _can_see_player() -> bool:
 	return result.is_empty() or result.collider == _player
 
 func _start_fight() -> void:
+	starting_fight.emit()
+	get_tree().paused = true
+	await get_tree().create_timer(2.0).timeout
+	
 	var instance: FightingManager = battle_scene.instantiate()
 	instance.enemy_resources = enemy_resources
 	get_tree().current_scene.add_child(instance)
 	
-	get_tree().paused = true
 	var won: bool = await instance.battle_finished
 	get_tree().paused = false
 	

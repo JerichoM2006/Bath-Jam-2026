@@ -9,6 +9,8 @@ extends VBoxContainer
 @export var tween_duration := 0.4
 @export var flash_duration := 0.6
 @export var death_fade_duration := 0.4
+@export var jump_height := 24.0
+@export var jump_duration := 0.3
 
 @export_group("Colours")
 @export var health_color := Color(0.75, 0.1, 0.1)
@@ -50,6 +52,28 @@ func damage(hp: float) -> void:
 
 func heal(hp: float) -> void:
 	_change_health(hp)
+
+
+var _jump_tween: Tween
+
+
+func jump_animation() -> void:
+	if _dead:
+		return
+	# Ignore if already mid-jump so the sprite can't drift from its rest position
+	if _jump_tween and _jump_tween.is_valid():
+		return
+
+	var rest_y := spirte.position.y
+	var half := jump_duration * 0.5
+
+	_jump_tween = create_tween()
+	_jump_tween.tween_property(spirte, "position:y", rest_y - jump_height, half) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_jump_tween.tween_property(spirte, "position:y", rest_y, half) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+	await _jump_tween.finished
 
 
 func _change_health(delta: float) -> void:

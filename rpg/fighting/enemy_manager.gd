@@ -23,6 +23,7 @@ signal sanity_damage(value: int)
 
 func enemies_turn(sanity: int, difficulty: float) -> void:
 	for enemy in enemies:
+		enemy.jump_animation()
 		await _create_qte(enemy.attacks.pick_random(), sanity, difficulty)
 
 func add_enemy(enemy: EnemyResource) -> void:
