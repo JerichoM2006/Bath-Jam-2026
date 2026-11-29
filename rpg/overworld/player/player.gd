@@ -12,6 +12,8 @@ extends CharacterBody2D
 @export_group("Testing")
 @export var items: Array[StringName]
 
+var _current_direction: Vector2 = Vector2.DOWN
+
 func _process(_delta: float) -> void:
 	_process_inventory()
 
@@ -40,12 +42,24 @@ func _movement() -> void:
 	move_and_slide()
 
 func _animated_movement() -> void:
-	if abs(velocity.x) != 0:
-		player_sprite.play("side_walk")
-		player_sprite.flip_h = velocity.x < 0
+	if velocity.x > 0:
+		player_sprite.play("right_walk")
+		_current_direction = Vector2.RIGHT
+	elif velocity.x < 0:
+		player_sprite.play("left_walk")
+		_current_direction = Vector2.LEFT
 	elif velocity.y > 0:
 		player_sprite.play("front_walk")
+		_current_direction = Vector2.DOWN
 	elif velocity.y < 0:
 		player_sprite.play("back_walk")
+		_current_direction = Vector2.UP
 	else:
-		player_sprite.play("default")
+		if _current_direction == Vector2.RIGHT:
+			player_sprite.play("right_idle")
+		elif _current_direction == Vector2.LEFT:
+			player_sprite.play("left_idle")
+		elif _current_direction == Vector2.DOWN:
+			player_sprite.play("front_idle")
+		else:
+			player_sprite.play("back_idle")
