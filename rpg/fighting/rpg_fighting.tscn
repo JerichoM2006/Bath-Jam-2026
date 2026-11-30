@@ -110,23 +110,18 @@ script = ExtResource("2_q67o1")
 qte_prefab = ExtResource("6_j8afm")
 enemy_prefab = ExtResource("3_q67o1")
 qte_layer = NodePath("../QTELayer")
-enemy_container = NodePath("MarginContainer/HBoxContainer")
+enemy_container = NodePath("MarginContainer")
 
 [node name="MarginContainer" type="MarginContainer" parent="EnemyLayer" unique_id=527453926]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.1
 anchor_right = 1.0
-anchor_bottom = 0.9
+anchor_bottom = 0.8
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_constants/margin_left = 100
-theme_override_constants/margin_right = 100
-
-[node name="HBoxContainer" type="HBoxContainer" parent="EnemyLayer/MarginContainer" unique_id=31499613]
-layout_mode = 2
-theme_override_constants/separation = 75
-alignment = 1
+theme_override_constants/margin_left = 500
+theme_override_constants/margin_right = 500
 
 [node name="OptionsLayer" type="Control" parent="." unique_id=1266129290]
 layout_mode = 3

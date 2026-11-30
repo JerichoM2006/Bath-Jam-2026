@@ -2,28 +2,97 @@
 
 [ext_resource type="Script" uid="uid://bqo1e1fwexvmw" path="res://rpg/overworld/enemy/overworld_enemy.gd" id="1_6lda5"]
 [ext_resource type="Script" uid="uid://dyfd8gnh0riq1" path="res://rpg/fighting/enemy/enemy_resource.gd" id="2_6co3q"]
-[ext_resource type="Texture2D" uid="uid://dxa76ivpw6mxg" path="res://V1-hq.webp" id="2_ljedr"]
-[ext_resource type="Resource" uid="uid://cutlkptpa4cqe" path="res://rpg/fighting/enemy/test_enemy.tres" id="3_oxl57"]
+[ext_resource type="Script" uid="uid://d27rw8lu3sj2x" path="res://rpg/fighting/enemy/attack_resource.gd" id="2_7yi4w"]
+[ext_resource type="Texture2D" uid="uid://bac5cq0ev4x7u" path="res://sprites/enemies/enemy1/enemy1_orange.png" id="3_1t63t"]
+[ext_resource type="Texture2D" uid="uid://bsvbr2ytrkiv0" path="res://sprites/enemies/enemy1/enemy1_purple.png" id="4_jhe1x"]
 [ext_resource type="PackedScene" uid="uid://b706p2m54lvc0" path="res://rpg/fighting/rpg_fighting.tscn" id="4_oxl57"]
+[ext_resource type="Texture2D" uid="uid://bi27qr1551v0s" path="res://sprites/enemies/overworld/black_hole_orange.png" id="5_6c76p"]
+[ext_resource type="Texture2D" uid="uid://cptkonm2ngv8j" path="res://sprites/enemies/enemy1/enemy1.png" id="6_m0ovh"]
+
+[sub_resource type="Resource" id="Resource_fj7gc"]
+script = ExtResource("2_7yi4w")
+attack_amount = Vector2i(2, 5)
+attack_damage = Vector2i(5, 10)
+qte_duration = Vector2(0.75, 1.25)
+qte_delay = Vector2(1, 1.5)
+sprite = ExtResource("3_1t63t")
+metadata/_custom_type_script = "uid://d27rw8lu3sj2x"
+
+[sub_resource type="Resource" id="Resource_ne1rc"]
+script = ExtResource("2_7yi4w")
+attack_amount = Vector2i(1, 2)
+attack_damage = Vector2i(10, 25)
+qte_duration = Vector2(0.5, 0.75)
+qte_delay = Vector2(0.75, 1.25)
+sprite = ExtResource("4_jhe1x")
+metadata/_custom_type_script = "uid://d27rw8lu3sj2x"
+
+[sub_resource type="Resource" id="Resource_dveub"]
+script = ExtResource("2_6co3q")
+name = "Lizard Hole"
+max_health = 50
+sprite = ExtResource("6_m0ovh")
+attacks = Array[ExtResource("2_7yi4w")]([SubResource("Resource_fj7gc"), SubResource("Resource_ne1rc")])
+metadata/_custom_type_script = "uid://dyfd8gnh0riq1"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ln4xa"]
-radius = 53.08484
+radius = 129.65338
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_e3avo"]
-radius = 170.423
+radius = 221.38202
+
+[sub_resource type="Animation" id="Animation_ugfmm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_j550k"]
+resource_name = "default"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.3490658503988659, 0.34906584, -0.34906584]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7yi4w"]
+_data = {
+&"RESET": SubResource("Animation_ugfmm"),
+&"default": SubResource("Animation_j550k")
+}
 
 [node name="Enemy1" type="CharacterBody2D" unique_id=219192114 node_paths=PackedStringArray("agent", "nav_timer")]
 script = ExtResource("1_6lda5")
-enemy_resources = Array[ExtResource("2_6co3q")]([ExtResource("3_oxl57")])
+enemy_resource = SubResource("Resource_dveub")
 agent = NodePath("NavigationAgent2D")
 nav_timer = NodePath("NavTimer")
 battle_scene = ExtResource("4_oxl57")
+speed = 300.0
+sight_distance = 1000.0
 sight_mask = 5
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=604672341]
-position = Vector2(16, -12)
+position = Vector2(1, 1)
 scale = Vector2(0.17475003, 0.17475)
-texture = ExtResource("2_ljedr")
+texture = ExtResource("5_6c76p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1521933362]
 shape = SubResource("CircleShape2D_ln4xa")
@@ -41,6 +110,10 @@ monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FightArea" unique_id=1833176359]
 shape = SubResource("CircleShape2D_e3avo")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1848460717]
+libraries/ = SubResource("AnimationLibrary_7yi4w")
+autoplay = &"default"
 
 [connection signal="timeout" from="NavTimer" to="." method="_on_nav_timer_timeout"]
 [connection signal="body_entered" from="FightArea" to="." method="_on_fight_area_body_entered"]
