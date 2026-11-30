@@ -43,6 +43,15 @@ func play_music(stream: AudioStream) -> void:
 	
 	current_player = next_player
 
+func instant_play(stream: AudioStream) -> void:
+	if current_player.stream == stream:
+		return
+	var next_player: AudioStreamPlayer2D = secondary_player if current_player == primary_player else primary_player
+	next_player.stream = stream
+	next_player.play()
+	current_player.stop()
+	current_player = next_player
+
 func stop_music() -> void:
 	if tween and tween.is_running():
 		tween.kill()
