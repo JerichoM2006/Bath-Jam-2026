@@ -85,7 +85,7 @@ enemy_resource = SubResource("Resource_dveub")
 agent = NodePath("NavigationAgent2D")
 nav_timer = NodePath("NavTimer")
 battle_scene = ExtResource("4_oxl57")
-speed = 300.0
+speed = 600.0
 sight_distance = 1000.0
 sight_mask = 5
 
