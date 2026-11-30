@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://dr077jnyvvsxv" path="res://sprites/ralph/normal_ralph_portrait.PNG" id="11_ttc7n"]
 [ext_resource type="Texture2D" uid="uid://cywxk773dfcv0" path="res://sprites/ralph/happy_ralph_portrait.PNG" id="12_m6pd1"]
 [ext_resource type="PackedScene" uid="uid://b1i5ffx82c8fx" path="res://rpg/overworld/door/door.tscn" id="13_ttc7n"]
+[ext_resource type="Texture2D" uid="uid://bmis0s4td0b6n" path="res://sprites/console.png" id="15_mr5vv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lhg4b"]
 shader = ExtResource("1_3j2ba")
@@ -63,6 +64,51 @@ _data = {
 "points": PackedVector2Array(0, 0, 0, 0, -8162, 4147, 0, 0, 0, 0, -8116, 755, 0, 0, 0, 0, -6904, 628, 0, 0, 0, 0, -9223, 513)
 }
 point_count = 4
+
+[sub_resource type="Resource" id="Resource_0rlxo"]
+script = ExtResource("10_m6pd1")
+sprite = ExtResource("11_ttc7n")
+name = "Ralph"
+dialgoue = "Wait..."
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="Resource" id="Resource_by072"]
+script = ExtResource("10_m6pd1")
+sprite = ExtResource("11_ttc7n")
+name = "Ralph"
+dialgoue = "Why was the storage room locked?"
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="Resource" id="Resource_ecknr"]
+script = ExtResource("10_m6pd1")
+sprite = ExtResource("11_ttc7n")
+name = "Ralph"
+dialgoue = "If mum was in there, she would've left it unlocked to let me in..."
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="Resource" id="Resource_vdeuo"]
+script = ExtResource("10_m6pd1")
+sprite = ExtResource("11_ttc7n")
+name = "Ralph"
+dialgoue = "I wasn't able to find her either in her room or the kitchen..."
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="Resource" id="Resource_0vvho"]
+script = ExtResource("10_m6pd1")
+sprite = ExtResource("11_ttc7n")
+name = "Ralph"
+dialgoue = "And the computer said that the front part of the ship was detached to prevent further damage to the ship..."
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="Resource" id="Resource_tblxf"]
+script = ExtResource("10_m6pd1")
+sprite = ExtResource("11_ttc7n")
+name = "Ralph"
+dialgoue = "So she... she's..."
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fykra"]
+size = Vector2(1804, 430)
 
 [sub_resource type="Resource" id="Resource_e3avo"]
 script = ExtResource("10_m6pd1")
@@ -240,50 +286,22 @@ metadata/_custom_type_script = "uid://23vvwu3r2ghl"
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tblxf"]
 size = Vector2(1031.9999, 137)
 
-[sub_resource type="Resource" id="Resource_0rlxo"]
+[sub_resource type="Resource" id="Resource_p3pi5"]
 script = ExtResource("10_m6pd1")
 sprite = ExtResource("11_ttc7n")
 name = "Ralph"
-dialgoue = "Wait..."
+dialgoue = "There's something on the console."
 metadata/_custom_type_script = "uid://23vvwu3r2ghl"
 
-[sub_resource type="Resource" id="Resource_by072"]
+[sub_resource type="Resource" id="Resource_6ey7r"]
 script = ExtResource("10_m6pd1")
 sprite = ExtResource("11_ttc7n")
 name = "Ralph"
-dialgoue = "Why was the storage room locked?"
+dialgoue = "It says that the password is 5173."
 metadata/_custom_type_script = "uid://23vvwu3r2ghl"
 
-[sub_resource type="Resource" id="Resource_ecknr"]
-script = ExtResource("10_m6pd1")
-sprite = ExtResource("11_ttc7n")
-name = "Ralph"
-dialgoue = "If mum was in there, she would've left it unlocked to let me in..."
-metadata/_custom_type_script = "uid://23vvwu3r2ghl"
-
-[sub_resource type="Resource" id="Resource_vdeuo"]
-script = ExtResource("10_m6pd1")
-sprite = ExtResource("11_ttc7n")
-name = "Ralph"
-dialgoue = "I wasn't able to find her either in her room or the kitchen..."
-metadata/_custom_type_script = "uid://23vvwu3r2ghl"
-
-[sub_resource type="Resource" id="Resource_0vvho"]
-script = ExtResource("10_m6pd1")
-sprite = ExtResource("11_ttc7n")
-name = "Ralph"
-dialgoue = "And the computer said that the front part of the ship was detached to prevent further damage to the ship..."
-metadata/_custom_type_script = "uid://23vvwu3r2ghl"
-
-[sub_resource type="Resource" id="Resource_tblxf"]
-script = ExtResource("10_m6pd1")
-sprite = ExtResource("11_ttc7n")
-name = "Ralph"
-dialgoue = "So she... she's..."
-metadata/_custom_type_script = "uid://23vvwu3r2ghl"
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fykra"]
-size = Vector2(1804, 430)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ln4xa"]
+size = Vector2(770, 414)
 
 [node name="TestWorld" type="Node2D" unique_id=390283281]
 script = ExtResource("1_d1h71")
@@ -367,6 +385,21 @@ patrol_path = NodePath("../../EnemyPaths/enemy_path_3")
 [node name="Enemy4" parent="Enemies" unique_id=309491862 node_paths=PackedStringArray("patrol_path") instance=ExtResource("6_ldx18")]
 position = Vector2(-7789, 612)
 patrol_path = NodePath("../../EnemyPaths/enemy_path_4")
+
+[node name="end_cutscene" type="Node2D" parent="Enemies" unique_id=1148922670 node_paths=PackedStringArray("canvas", "area")]
+position = Vector2(-5605.3037, 8654.625)
+script = ExtResource("9_6m2tb")
+is_oneshot = true
+is_automatic = true
+dialogue_script = Array[ExtResource("10_m6pd1")]([SubResource("Resource_0rlxo"), SubResource("Resource_by072"), SubResource("Resource_ecknr"), SubResource("Resource_vdeuo"), SubResource("Resource_0vvho"), SubResource("Resource_tblxf")])
+canvas = NodePath("../../InteractionLayer")
+area = NodePath("Area2D")
+
+[node name="Area2D" type="Area2D" parent="Enemies/end_cutscene" unique_id=1175255211]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/end_cutscene/Area2D" unique_id=825003051]
+position = Vector2(-71.69629, 26.375)
+shape = SubResource("RectangleShape2D_fykra")
 
 [node name="Interactions" type="Node2D" parent="." unique_id=138045777]
 
@@ -508,21 +541,6 @@ area = NodePath("Area2D")
 position = Vector2(-12.433838, 24.823364)
 shape = SubResource("RectangleShape2D_tblxf")
 
-[node name="end_cutscene" type="Node2D" parent="Interactions/cutscenes" unique_id=1148922670 node_paths=PackedStringArray("canvas", "area")]
-position = Vector2(-5605.3037, 8654.625)
-script = ExtResource("9_6m2tb")
-is_oneshot = true
-is_automatic = true
-dialogue_script = Array[ExtResource("10_m6pd1")]([SubResource("Resource_0rlxo"), SubResource("Resource_by072"), SubResource("Resource_ecknr"), SubResource("Resource_vdeuo"), SubResource("Resource_0vvho"), SubResource("Resource_tblxf")])
-canvas = NodePath("../../../InteractionLayer")
-area = NodePath("Area2D")
-
-[node name="Area2D" type="Area2D" parent="Interactions/cutscenes/end_cutscene" unique_id=1175255211]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/cutscenes/end_cutscene/Area2D" unique_id=825003051]
-position = Vector2(-71.69629, 26.375)
-shape = SubResource("RectangleShape2D_fykra")
-
 [node name="doors" type="Node2D" parent="Interactions" unique_id=1456249249]
 
 [node name="hall_door" parent="Interactions/doors" unique_id=1271753093 instance=ExtResource("13_ttc7n")]
@@ -590,3 +608,29 @@ is_locked = false
 position = Vector2(-9672, 317)
 scale = Vector2(1.25, 1.3)
 is_locked = false
+
+[node name="Console" type="Node2D" parent="Interactions" unique_id=1927289385 node_paths=PackedStringArray("canvas", "area")]
+position = Vector2(-2216, 5616)
+script = ExtResource("9_6m2tb")
+is_oneshot = true
+given_items = Array[StringName]([&"Storage room code"])
+dialogue_script = Array[ExtResource("10_m6pd1")]([SubResource("Resource_p3pi5"), SubResource("Resource_6ey7r")])
+canvas = NodePath("../../InteractionLayer")
+area = NodePath("Area2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="Interactions/Console" unique_id=568780496]
+z_index = 10
+position = Vector2(122, -821)
+rotation = -1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("15_mr5vv")
+
+[node name="Area2D" type="Area2D" parent="Interactions/Console" unique_id=544166913]
+collision_layer = 4
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/Console/Area2D" unique_id=726992753]
+position = Vector2(48, -108)
+shape = SubResource("RectangleShape2D_ln4xa")
+
+[connection signal="accepted_script_finished" from="Enemies/end_cutscene" to="." method="_on_next_scene"]
