@@ -60,6 +60,7 @@ animations = [{
 size = Vector2(84, 772)
 
 [node name="Door" type="Node2D" unique_id=1271753093 node_paths=PackedStringArray("animated_sprite", "static_body")]
+scale = Vector2(1.25, 1.4)
 script = ExtResource("1_2ivab")
 is_locked = true
 animated_sprite = NodePath("AnimatedSprite2D")

@@ -120,7 +120,7 @@ metadata/_custom_type_script = "uid://23vvwu3r2ghl"
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oefst"]
 size = Vector2(748.79395, 393.3047)
 
-[node name="TestWorld" type="Node2D" unique_id=390283281]
+[node name="TestWorld2" type="Node2D" unique_id=390283281]
 
 [node name="Shaders" type="CanvasLayer" parent="." unique_id=1308342231]
 layer = 100
@@ -277,7 +277,7 @@ area = NodePath("Area2D")
 position = Vector2(9.077148, -2.5195313)
 shape = SubResource("RectangleShape2D_u6wks")
 
-[node name="Cutscene4" type="Node2D" parent="Cutscenes" unique_id=200815060 node_paths=PackedStringArray("canvas", "area")]
+[node name="end_cutscene" type="Node2D" parent="Cutscenes" unique_id=200815060 node_paths=PackedStringArray("canvas", "area")]
 position = Vector2(-355.5879, 7639.6094)
 script = ExtResource("8_u88vb")
 is_automatic = true
@@ -287,8 +287,8 @@ rejected_script = Array[ExtResource("9_lrnvv")]([SubResource("Resource_u6wks")])
 canvas = NodePath("../../InteractionLayer")
 area = NodePath("Area2D")
 
-[node name="Area2D" type="Area2D" parent="Cutscenes/Cutscene4" unique_id=28669305]
+[node name="Area2D" type="Area2D" parent="Cutscenes/end_cutscene" unique_id=28669305]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Cutscenes/Cutscene4/Area2D" unique_id=676600748]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cutscenes/end_cutscene/Area2D" unique_id=676600748]
 position = Vector2(113.19092, -125.26172)
 shape = SubResource("RectangleShape2D_oefst")
