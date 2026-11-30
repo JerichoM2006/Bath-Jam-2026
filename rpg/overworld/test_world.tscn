@@ -11,7 +11,6 @@
 [ext_resource type="Texture2D" uid="uid://c30lsi1k5f50k" path="res://icon.svg" id="7_vbs3o"]
 [ext_resource type="TileSet" uid="uid://qoismc6pgyct" path="res://sprites/tilemap/ship_tileset.tres" id="8_7esc1"]
 [ext_resource type="Script" uid="uid://b6e1sguswfr74" path="res://rpg/overworld/player/stats_overworld.gd" id="9_autp6"]
-[ext_resource type="AudioStream" uid="uid://mbl3o3vn4pes" path="res://music/FightEncounterSound.wav" id="9_nyxgh"]
 [ext_resource type="Texture2D" uid="uid://dr077jnyvvsxv" path="res://sprites/ralph/normal_ralph_portrait.PNG" id="10_1o3xr"]
 [ext_resource type="Shader" uid="uid://ji3xohar3ufw" path="res://shaders/low_health_shader.gdshader" id="11_yb8rf"]
 
@@ -212,7 +211,6 @@ patrol_path = NodePath("../Path2D")
 position = Vector2(1, -6)
 static_material = NodePath("../Shaders/StaticEffect")
 stats_overworld = NodePath("../StatsLayer")
-encounter_sound = ExtResource("9_nyxgh")
 items = Array[StringName]([&"Mead"])
 
 [node name="Path2D" type="Path2D" parent="." unique_id=459106301]
