@@ -47,7 +47,7 @@ script = ExtResource("8_p6rnf")
 name = "Mum???"
 max_health = 200
 sprite = ExtResource("10_n4ld2")
-attacks = Array[ExtResource("7_4e4re")]([SubResource("Resource_n4ld2")])
+attacks = Array[ExtResource("7_4e4re")]([SubResource("Resource_n4ld2"), null])
 metadata/_custom_type_script = "uid://dyfd8gnh0riq1"
 
 [node name="Rpg3" type="Node2D" unique_id=1399097073]
