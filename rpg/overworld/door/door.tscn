@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://b1i5ffx82c8fx"]
+
+[ext_resource type="Script" uid="uid://d1sohi4g6r7nj" path="res://rpg/overworld/door/door.gd" id="1_2ivab"]
+[ext_resource type="Texture2D" uid="uid://gt0edc65ji83" path="res://sprites/door_spritesheet.png" id="2_u1ebn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_snpfm"]
+atlas = ExtResource("2_u1ebn")
+region = Rect2(0, 0, 2048, 2048)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xbkjt"]
+atlas = ExtResource("2_u1ebn")
+region = Rect2(4096, 0, 2048, 2048)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7ncr"]
+atlas = ExtResource("2_u1ebn")
+region = Rect2(0, 0, 2048, 2048)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_infum"]
+atlas = ExtResource("2_u1ebn")
+region = Rect2(2048, 0, 2048, 2048)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l7olb"]
+atlas = ExtResource("2_u1ebn")
+region = Rect2(4096, 0, 2048, 2048)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e3avo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_snpfm")
+}],
+"loop": 1,
+"name": &"close",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xbkjt")
+}],
+"loop": 1,
+"name": &"open",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7ncr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_infum")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l7olb")
+}],
+"loop": 0,
+"name": &"opening",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ln4xa"]
+size = Vector2(84, 772)
+
+[node name="Door" type="Node2D" unique_id=1271753093 node_paths=PackedStringArray("animated_sprite", "static_body")]
+script = ExtResource("1_2ivab")
+is_locked = true
+animated_sprite = NodePath("AnimatedSprite2D")
+static_body = NodePath("StaticBody2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=611972739]
+position = Vector2(-154, 0)
+scale = Vector2(0.2, 0.38720706)
+sprite_frames = SubResource("SpriteFrames_e3avo")
+animation = &"opening"
+frame = 2
+frame_progress = 1.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1723296054]
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=103148987]
+position = Vector2(2, 5)
+shape = SubResource("RectangleShape2D_ln4xa")
