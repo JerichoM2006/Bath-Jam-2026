@@ -29,7 +29,7 @@ metadata/_custom_type_script = "uid://d27rw8lu3sj2x"
 
 [sub_resource type="Resource" id="Resource_dveub"]
 script = ExtResource("2_o116q")
-name = "Crab Hole"
+name = "Void Stalker"
 max_health = 50
 sprite = ExtResource("6_k0v4t")
 attacks = Array[ExtResource("2_pkqd3")]([SubResource("Resource_fj7gc"), SubResource("Resource_ne1rc")])

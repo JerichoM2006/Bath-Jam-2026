@@ -4,6 +4,7 @@
 [ext_resource type="Shader" uid="uid://3lsfgwuwijye" path="res://shaders/encounter.gdshader" id="2_8c165"]
 [ext_resource type="PackedScene" uid="uid://qg4o3fekj5ci" path="res://rpg/overworld/ui/interaction_layer.tscn" id="3_j2j3n"]
 [ext_resource type="PackedScene" uid="uid://rg4moplph3dm" path="res://rpg/overworld/ui/stats_layer.tscn" id="4_4e4re"]
+[ext_resource type="Texture2D" uid="uid://re68ued50j8k" path="res://sprites/escape.png" id="5_eu7n0"]
 [ext_resource type="PackedScene" uid="uid://dxp344de4yrsl" path="res://rpg/overworld/player/player.tscn" id="5_p6rnf"]
 [ext_resource type="AudioStream" uid="uid://bpaqt2ollvggg" path="res://music/Boss_Fight.wav" id="6_8liko"]
 [ext_resource type="Script" uid="uid://b3g3027eel5jl" path="res://rpg/overworld/boss_start.gd" id="6_mmu0c"]
@@ -15,7 +16,6 @@
 [ext_resource type="Texture2D" uid="uid://cqs0ll3dr7vot" path="res://sprites/enemies/boss/corrupted_eye.png" id="10_s4xp2"]
 [ext_resource type="Texture2D" uid="uid://bu804dn67mtjl" path="res://sprites/enemies/boss/corrupted_blue.png" id="11_ul1qc"]
 [ext_resource type="Texture2D" uid="uid://cdkw0hd6fs5m3" path="res://sprites/enemies/boss/corrupted_orange.png" id="12_glxa2"]
-[ext_resource type="PackedScene" uid="uid://cpt1ipipn6u0h" path="res://menu/menu.tscn" id="12_n4ld2"]
 [ext_resource type="Texture2D" uid="uid://oa5h0k7sxmtx" path="res://sprites/enemies/boss/hollow_purple.png" id="13_eu7n0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_n4ld2"]
@@ -87,7 +87,7 @@ metadata/_custom_type_script = "uid://d27rw8lu3sj2x"
 
 [sub_resource type="Resource" id="Resource_wlyxv"]
 script = ExtResource("8_p6rnf")
-name = "Mum???"
+name = "Null"
 max_health = 150
 sprite = ExtResource("10_n4ld2")
 attacks = Array[ExtResource("7_4e4re")]([SubResource("Resource_n4ld2"), SubResource("Resource_8liko"), SubResource("Resource_s4xp2"), SubResource("Resource_glxa2"), SubResource("Resource_eu7n0")])
@@ -123,6 +123,18 @@ visible = false
 [node name="StatsLayer" parent="." unique_id=1181645923 node_paths=PackedStringArray("hurt_material") instance=ExtResource("4_4e4re")]
 hurt_material = NodePath("../Shaders/DamageEffect")
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2039953067]
+process_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=623187192]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_eu7n0")
+
 [node name="Player" parent="." unique_id=1421648187 node_paths=PackedStringArray("static_material", "stats_overworld") instance=ExtResource("5_p6rnf")]
 position = Vector2(8, 4)
 static_material = NodePath("../Shaders/StaticEffect")
@@ -130,8 +142,9 @@ stats_overworld = NodePath("../StatsLayer")
 fighting_music = ExtResource("6_8liko")
 speed = 800.0
 
-[node name="BossStart" type="Node2D" parent="." unique_id=118157667]
+[node name="BossStart" type="Node2D" parent="." unique_id=118157667 node_paths=PackedStringArray("escape")]
 script = ExtResource("6_mmu0c")
 enemy_resource = SubResource("Resource_wlyxv")
 battle_scene = ExtResource("9_mmu0c")
-next_scene = ExtResource("12_n4ld2")
+escape = NodePath("../CanvasLayer/TextureRect")
+next_scene = "uid://cpt1ipipn6u0h"
