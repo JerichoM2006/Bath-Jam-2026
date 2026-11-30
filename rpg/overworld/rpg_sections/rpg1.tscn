@@ -15,7 +15,9 @@
 [ext_resource type="Texture2D" uid="uid://dr077jnyvvsxv" path="res://sprites/ralph/normal_ralph_portrait.PNG" id="11_ttc7n"]
 [ext_resource type="Texture2D" uid="uid://cywxk773dfcv0" path="res://sprites/ralph/happy_ralph_portrait.PNG" id="12_m6pd1"]
 [ext_resource type="PackedScene" uid="uid://b1i5ffx82c8fx" path="res://rpg/overworld/door/door.tscn" id="13_ttc7n"]
+[ext_resource type="AudioStream" uid="uid://chpqac7adj6uy" path="res://sfx/ExplosionSFX.wav" id="14_sk66s"]
 [ext_resource type="Texture2D" uid="uid://bmis0s4td0b6n" path="res://sprites/console.png" id="15_mr5vv"]
+[ext_resource type="AudioStream" uid="uid://cp0yglvqosv84" path="res://sfx/warning_Track1.wav" id="15_vigxa"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lhg4b"]
 shader = ExtResource("1_3j2ba")
@@ -103,6 +105,7 @@ metadata/_custom_type_script = "uid://23vvwu3r2ghl"
 
 [sub_resource type="Resource" id="Resource_tblxf"]
 script = ExtResource("10_m6pd1")
+audio = ExtResource("14_sk66s")
 sprite = ExtResource("11_ttc7n")
 name = "Ralph"
 dialgoue = "So she... she's..."
@@ -151,6 +154,7 @@ metadata/_custom_type_script = "uid://23vvwu3r2ghl"
 
 [sub_resource type="Resource" id="Resource_ttc7n"]
 script = ExtResource("10_m6pd1")
+audio = ExtResource("15_vigxa")
 name = "8-3-JASC-WTFF"
 dialgoue = "WARNING. WARNING. WARNING."
 metadata/_custom_type_script = "uid://23vvwu3r2ghl"
