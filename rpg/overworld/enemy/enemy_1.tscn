@@ -29,7 +29,7 @@ metadata/_custom_type_script = "uid://d27rw8lu3sj2x"
 
 [sub_resource type="Resource" id="Resource_dveub"]
 script = ExtResource("2_6co3q")
-name = "Lizard Hole"
+name = "Void Hound"
 max_health = 50
 sprite = ExtResource("6_m0ovh")
 attacks = Array[ExtResource("2_7yi4w")]([SubResource("Resource_fj7gc"), SubResource("Resource_ne1rc")])

@@ -2,7 +2,7 @@ extends Node2D
 
 @export var enemy_resource: EnemyResource
 @export var battle_scene: PackedScene
-@export var next_scene: PackedScene
+@export_file("*.tscn") var next_scene: String
 
 var _player: Player
 
@@ -25,9 +25,6 @@ func _start_fight() -> void:
 	get_tree().paused = false
 	
 	if battle_info[0]:
-		_player.stats_overworld.health_bar.value = battle_info[1]
-		_player.stats_overworld.sanity_bar.value = battle_info[2]
-		MusicManager.play_music(_player.overworld_music)
-		queue_free()
+		TransitionManager.change_scene(next_scene)
 	else:
 		get_tree().reload_current_scene()
