@@ -5,6 +5,7 @@ extends Node2D
 @export var interactable: Interactable
 @export var animated_sprite: AnimatedSprite2D
 @export var static_body: StaticBody2D
+@export var audio: AudioStreamPlayer
 
 func _ready() -> void:
 	if is_locked:
@@ -19,4 +20,6 @@ func _ready() -> void:
 func open() -> void:
 	animated_sprite.play("opening")
 	animated_sprite.play("open")
+	audio.play()
+	await audio.finished
 	static_body.queue_free()

@@ -22,11 +22,12 @@ name = "Skelly"
 dialgoue = "I hate you too!!! V1 I never liked you."
 metadata/_custom_type_script = "uid://23vvwu3r2ghl"
 
-[node name="RPGDialogue" type="CanvasLayer" unique_id=802395346 node_paths=PackedStringArray("sprite_manager", "dialogue_manager")]
+[node name="RPGDialogue" type="CanvasLayer" unique_id=802395346 node_paths=PackedStringArray("sprite_manager", "dialogue_manager", "audio")]
 process_mode = 2
 script = ExtResource("1_yhsm1")
 sprite_manager = NodePath("Character")
 dialogue_manager = NodePath("DialogueMargin")
+audio = NodePath("AudioStreamPlayer")
 rpg_script = Array[ExtResource("2_ylh6h")]([SubResource("Resource_263np"), SubResource("Resource_ylh6h")])
 
 [node name="Character" type="Control" parent="." unique_id=336638679 node_paths=PackedStringArray("character_left", "character_middle", "character_right")]
@@ -115,3 +116,5 @@ theme_override_fonts/normal_font = ExtResource("7_e0qic")
 theme_override_fonts/bold_font = ExtResource("7_e0qic")
 theme_override_font_sizes/normal_font_size = 40
 text = "Suriya needed to see if he could reach his lecture in time"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1065161780]
