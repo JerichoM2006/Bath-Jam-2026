@@ -1,20 +1,21 @@
 [gd_scene format=3 uid="uid://bo2rmqm3mvps1"]
 
-[ext_resource type="Texture2D" uid="uid://dxa76ivpw6mxg" path="res://V1-hq.webp" id="1_echxy"]
 [ext_resource type="Script" uid="uid://dyihi4tavohc" path="res://rpg/fighting/enemy/enemy.gd" id="1_je2yx"]
+[ext_resource type="Texture2D" uid="uid://cptkonm2ngv8j" path="res://sprites/enemies/enemy1/enemy1.png" id="2_yrdpj"]
 [ext_resource type="Script" uid="uid://d0gh2dobcqa6" path="res://rpg/fighting/enemy/enemy_sprite.gd" id="3_yrdpj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tb387"]
 bg_color = Color(1, 0, 0, 1)
 
 [node name="Enemy" type="VBoxContainer" unique_id=480242032 node_paths=PackedStringArray("health_bar", "spirte")]
-size_flags_horizontal = 4
+size_flags_horizontal = 3
 script = ExtResource("1_je2yx")
 health_bar = NodePath("MarginContainer/HealthBar")
 spirte = NodePath("Sprite")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1180162073]
 layout_mode = 2
+size_flags_vertical = 3
 theme_override_constants/margin_left = -20
 theme_override_constants/margin_right = -20
 
@@ -30,7 +31,7 @@ custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 0
-texture = ExtResource("1_echxy")
-expand_mode = 3
+texture = ExtResource("2_yrdpj")
+expand_mode = 5
 stretch_mode = 5
 script = ExtResource("3_yrdpj")

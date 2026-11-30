@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdoi5d1n6fdh0"
-path="res://.godot/imported/overworld_ralph_front.PNG-b3dfcac1476bc3cd33432ef8010f7e33.ctex"
+uid="uid://ckp5v45ovvk06"
+path="res://.godot/imported/enemy1_multi.png-6237f74d440053a34dbaf4b13fc2d3eb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/ralph/overworld_ralph_front.PNG"
-dest_files=["res://.godot/imported/overworld_ralph_front.PNG-b3dfcac1476bc3cd33432ef8010f7e33.ctex"]
+source_file="res://sprites/enemies/enemy1/enemy1_multi.png"
+dest_files=["res://.godot/imported/enemy1_multi.png-6237f74d440053a34dbaf4b13fc2d3eb.ctex"]
 
 [params]
 

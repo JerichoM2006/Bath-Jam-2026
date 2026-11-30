@@ -9,8 +9,11 @@
 [ext_resource type="PackedScene" uid="uid://n44sqwgyqnll" path="res://rpg/fighting/qte/qte.tscn" id="6_j8afm"]
 [ext_resource type="Texture2D" uid="uid://cywxk773dfcv0" path="res://sprites/ralph/happy_ralph_portrait.PNG" id="7_ag5yi"]
 [ext_resource type="Script" uid="uid://c77ub7lrrocud" path="res://rpg/fighting/stats_manager.gd" id="7_hhl23"]
+[ext_resource type="Texture2D" uid="uid://clchwi8cqutmw" path="res://sprites/ralph/ralph_portrait_hurt.png" id="7_u8o6r"]
+[ext_resource type="Texture2D" uid="uid://6d2lgl007llv" path="res://sprites/ralph/ralph_portrait_insane.png" id="8_fv5sq"]
 [ext_resource type="Script" uid="uid://bxgs81v365nq8" path="res://rpg/fighting/typing_label.gd" id="9_50i2y"]
 [ext_resource type="FontFile" uid="uid://yc0qub8e1s20" path="res://OMORI_GAME2.ttf" id="9_hhl23"]
+[ext_resource type="Texture2D" uid="uid://lr2l3n847i7a" path="res://sprites/ralph/ralph_portrait_both.png" id="9_t1d7s"]
 [ext_resource type="Script" uid="uid://u8i5qbkvwjkx" path="res://rpg/fighting/options/attack_button.gd" id="11_50i2y"]
 [ext_resource type="Script" uid="uid://bwt4whxxh1xks" path="res://rpg/fighting/options/option_attack.gd" id="12_hhl23"]
 
@@ -24,7 +27,25 @@ bg_color = Color(0.5333242, 1.0949746e-06, 2.8878452e-07, 1)
 bg_color = Color(1.540184e-06, 0, 0.5015642, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q67o1"]
-bg_color = Color(0, 0, 0.45882353, 1)
+bg_color = Color(0.6852765, 0.28294826, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_20x4v"]
+bg_color = Color(0.2462782, 0.07772941, 6.016344e-08, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ag5yi"]
+bg_color = Color(0.41766182, 0.16010782, 9.62615e-08, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
 
 [sub_resource type="Resource" id="Resource_u8o6r"]
 script = ExtResource("12_hhl23")
@@ -33,26 +54,20 @@ sanity_cost_range = Vector2i(-10, -25)
 difficulty_range = Vector2(1.1, 1.5)
 metadata/_custom_type_script = "uid://bwt4whxxh1xks"
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hhl23"]
-bg_color = Color(0, 0.34509805, 0, 1)
-
 [sub_resource type="Resource" id="Resource_fv5sq"]
 script = ExtResource("12_hhl23")
 attack_name = "Block"
 difficulty_range = Vector2(0.5, 0.8)
 metadata/_custom_type_script = "uid://bwt4whxxh1xks"
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aqbn8"]
-bg_color = Color(0.5294118, 0, 0, 1)
-
-[sub_resource type="Resource" id="Resource_hhl23"]
+[sub_resource type="Resource" id="Resource_v04r1"]
 script = ExtResource("12_hhl23")
 attack_name = "Soft Attack"
 damage_range = Vector2i(3, 10)
 difficulty_range = Vector2(0.9, 1)
 metadata/_custom_type_script = "uid://bwt4whxxh1xks"
 
-[sub_resource type="Resource" id="Resource_ag5yi"]
+[sub_resource type="Resource" id="Resource_hk8mk"]
 script = ExtResource("12_hhl23")
 attack_name = "Normal Attack"
 damage_range = Vector2i(8, 15)
@@ -95,23 +110,18 @@ script = ExtResource("2_q67o1")
 qte_prefab = ExtResource("6_j8afm")
 enemy_prefab = ExtResource("3_q67o1")
 qte_layer = NodePath("../QTELayer")
-enemy_container = NodePath("MarginContainer/HBoxContainer")
+enemy_container = NodePath("MarginContainer")
 
 [node name="MarginContainer" type="MarginContainer" parent="EnemyLayer" unique_id=527453926]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.1
 anchor_right = 1.0
-anchor_bottom = 0.9
+anchor_bottom = 0.8
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_constants/margin_left = 100
-theme_override_constants/margin_right = 100
-
-[node name="HBoxContainer" type="HBoxContainer" parent="EnemyLayer/MarginContainer" unique_id=31499613]
-layout_mode = 2
-theme_override_constants/separation = 75
-alignment = 1
+theme_override_constants/margin_left = 500
+theme_override_constants/margin_right = 500
 
 [node name="OptionsLayer" type="Control" parent="." unique_id=1266129290]
 layout_mode = 3
@@ -146,8 +156,9 @@ health_bar = NodePath("PanelContainer/HBoxContainer/MarginContainer/StatsBox/Hea
 sanity_bar = NodePath("PanelContainer/HBoxContainer/MarginContainer/StatsBox/SanityRow/SanityBar")
 portrait = NodePath("PanelContainer/HBoxContainer/Portrait")
 normal_sprite = ExtResource("6_50i2y")
-low_health_sprite = ExtResource("6_50i2y")
-low_sanity_sprite = ExtResource("6_50i2y")
+low_health_sprite = ExtResource("7_u8o6r")
+low_sanity_sprite = ExtResource("8_fv5sq")
+both_sprite = ExtResource("9_t1d7s")
 happy_sprite = ExtResource("7_ag5yi")
 
 [node name="PanelContainer" type="PanelContainer" parent="OptionsLayer/MarginContainer/VBoxContainer/PortraitPanel" unique_id=1845035992]
@@ -231,7 +242,6 @@ theme_override_constants/margin_right = 50
 theme_override_constants/margin_bottom = 25
 
 [node name="MainOptions" type="HBoxContainer" parent="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin" unique_id=1699602079]
-visible = false
 layout_mode = 2
 theme_override_constants/separation = 50
 alignment = 1
@@ -239,8 +249,11 @@ alignment = 1
 [node name="Rest" type="Button" parent="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/MainOptions" unique_id=290093286]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 40
+theme_override_fonts/font = ExtResource("9_hhl23")
+theme_override_font_sizes/font_size = 70
 theme_override_styles/normal = SubResource("StyleBoxFlat_q67o1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_20x4v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ag5yi")
 text = "REST"
 script = ExtResource("11_50i2y")
 attack_resource = SubResource("Resource_u8o6r")
@@ -248,8 +261,11 @@ attack_resource = SubResource("Resource_u8o6r")
 [node name="Block" type="Button" parent="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/MainOptions" unique_id=299392450]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_hhl23")
+theme_override_fonts/font = ExtResource("9_hhl23")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxFlat_q67o1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_20x4v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ag5yi")
 text = "BLOCK"
 script = ExtResource("11_50i2y")
 attack_resource = SubResource("Resource_fv5sq")
@@ -257,8 +273,11 @@ attack_resource = SubResource("Resource_fv5sq")
 [node name="Attack" type="Button" parent="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/MainOptions" unique_id=1798699759]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_aqbn8")
+theme_override_fonts/font = ExtResource("9_hhl23")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxFlat_q67o1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_20x4v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ag5yi")
 text = "ATTACK"
 
 [node name="FightingOptions" type="HBoxContainer" parent="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin" unique_id=1142541248]
@@ -270,38 +289,51 @@ alignment = 1
 [node name="Back" type="Button" parent="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/FightingOptions" unique_id=720797343]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_aqbn8")
+theme_override_fonts/font = ExtResource("9_hhl23")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxFlat_q67o1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_20x4v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ag5yi")
 text = "BACK"
 
 [node name="Soft" type="Button" parent="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/FightingOptions" unique_id=559709019]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 40
+theme_override_fonts/font = ExtResource("9_hhl23")
+theme_override_font_sizes/font_size = 70
 theme_override_styles/normal = SubResource("StyleBoxFlat_q67o1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_20x4v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ag5yi")
 text = "SOFT"
 script = ExtResource("11_50i2y")
-attack_resource = SubResource("Resource_hhl23")
+attack_resource = SubResource("Resource_v04r1")
 
 [node name="Normal" type="Button" parent="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/FightingOptions" unique_id=222640445]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_aqbn8")
+theme_override_fonts/font = ExtResource("9_hhl23")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxFlat_q67o1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_20x4v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ag5yi")
 text = "NORMAL"
 script = ExtResource("11_50i2y")
-attack_resource = SubResource("Resource_ag5yi")
+attack_resource = SubResource("Resource_hk8mk")
 
 [node name="Reckless" type="Button" parent="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin/FightingOptions" unique_id=590182227]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_aqbn8")
+theme_override_fonts/font = ExtResource("9_hhl23")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxFlat_q67o1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_20x4v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ag5yi")
 text = "RECKLESS"
 script = ExtResource("11_50i2y")
 attack_resource = SubResource("Resource_20x4v")
 
 [node name="TypingLabel" type="Label" parent="OptionsLayer/MarginContainer/VBoxContainer/OptionsPanel/OptionsMargin" unique_id=1031821642]
+visible = false
 layout_mode = 2
 size_flags_vertical = 1
 theme_override_fonts/font = ExtResource("9_hhl23")

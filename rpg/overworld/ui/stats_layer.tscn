@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://b6e1sguswfr74" path="res://rpg/overworld/player/stats_overworld.gd" id="1_6hrka"]
 [ext_resource type="Texture2D" uid="uid://dr077jnyvvsxv" path="res://sprites/ralph/normal_ralph_portrait.PNG" id="2_r3bhd"]
-[ext_resource type="Texture2D" uid="uid://bmc7ddgsv3lxe" path="res://skeleton right.png" id="3_5r104"]
+[ext_resource type="Texture2D" uid="uid://lr2l3n847i7a" path="res://sprites/ralph/ralph_portrait_both.png" id="3_r3bhd"]
+[ext_resource type="Texture2D" uid="uid://clchwi8cqutmw" path="res://sprites/ralph/ralph_portrait_hurt.png" id="3_wbuyb"]
+[ext_resource type="Texture2D" uid="uid://6d2lgl007llv" path="res://sprites/ralph/ralph_portrait_insane.png" id="4_ehjmi"]
 [ext_resource type="FontFile" uid="uid://yc0qub8e1s20" path="res://OMORI_GAME2.ttf" id="4_r3bhd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rorg4"]
@@ -17,8 +19,9 @@ health_bar = NodePath("OptionsLayer/PortraitPanel/PanelContainer/HBoxContainer/M
 sanity_bar = NodePath("OptionsLayer/PortraitPanel/PanelContainer/HBoxContainer/MarginContainer/StatsBox/SanityRow/SanityBar")
 portrait = NodePath("OptionsLayer/PortraitPanel/PanelContainer/HBoxContainer/Portrait")
 normal_sprite = ExtResource("2_r3bhd")
-low_health_sprite = ExtResource("2_r3bhd")
-low_sanity_sprite = ExtResource("2_r3bhd")
+low_health_sprite = ExtResource("3_wbuyb")
+low_sanity_sprite = ExtResource("4_ehjmi")
+both_sprite = ExtResource("3_r3bhd")
 
 [node name="OptionsLayer" type="Control" parent="." unique_id=738053699]
 layout_mode = 3
@@ -50,7 +53,7 @@ layout_mode = 2
 
 [node name="Portrait" type="TextureRect" parent="OptionsLayer/PortraitPanel/PanelContainer/HBoxContainer" unique_id=1128286587]
 layout_mode = 2
-texture = ExtResource("3_5r104")
+texture = ExtResource("3_r3bhd")
 expand_mode = 3
 stretch_mode = 5
 flip_h = true
