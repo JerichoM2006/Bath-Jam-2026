@@ -13,6 +13,10 @@
 [ext_resource type="Texture2D" uid="uid://dr077jnyvvsxv" path="res://sprites/ralph/normal_ralph_portrait.PNG" id="10_pi5ch"]
 [ext_resource type="Texture2D" uid="uid://cywxk773dfcv0" path="res://sprites/ralph/happy_ralph_portrait.PNG" id="11_lrnvv"]
 [ext_resource type="PackedScene" uid="uid://b1i5ffx82c8fx" path="res://rpg/overworld/door/door.tscn" id="12_pi5ch"]
+[ext_resource type="Texture2D" uid="uid://y2rt4vlvir7c" path="res://sprites/objects/manual.png" id="14_510s5"]
+[ext_resource type="Script" uid="uid://hl830625irck" path="res://rpg/overworld/rpg_sections/destroy.gd" id="15_87tcb"]
+[ext_resource type="Texture2D" uid="uid://rdpq3ftg84nj" path="res://sprites/objects/fuel_cells.png" id="15_p4xo6"]
+[ext_resource type="Texture2D" uid="uid://cqbhlwwfurkql" path="res://sprites/objects/wires.png" id="16_87tcb"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lhg4b"]
 shader = ExtResource("1_gtlm8")
@@ -156,6 +160,36 @@ metadata/_custom_type_script = "uid://23vvwu3r2ghl"
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oefst"]
 size = Vector2(748.79395, 393.3047)
 
+[sub_resource type="Resource" id="Resource_6awn2"]
+script = ExtResource("9_lrnvv")
+sprite = ExtResource("10_pi5ch")
+name = "Ralph"
+dialgoue = "Here's the fuel cells, they're a bit heavy though"
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v6sip"]
+size = Vector2(385, 392)
+
+[sub_resource type="Resource" id="Resource_tk8d1"]
+script = ExtResource("9_lrnvv")
+sprite = ExtResource("10_pi5ch")
+name = "Ralph"
+dialgoue = "Got the wires now, they're a mess. It's going to be a pain to untangle them..."
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fykra"]
+size = Vector2(262, 326)
+
+[sub_resource type="Resource" id="Resource_r6140"]
+script = ExtResource("9_lrnvv")
+sprite = ExtResource("10_pi5ch")
+name = "Ralph"
+dialgoue = "I've got the manual. It's quite boring and pretty long. Though it should have everything I need to fix the escape pod."
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tblxf"]
+size = Vector2(373.90332, 373)
+
 [node name="TestWorld2" type="Node2D" unique_id=390283281]
 script = ExtResource("1_pi5ch")
 next_scene = "uid://wua2xlbxjbm5"
@@ -221,7 +255,7 @@ tile_map_data = PackedByteArray("AAABAAEAAAABAAIAAAAAAAEAAAABAAIAAAD//wEAAAADAAA
 tile_set = ExtResource("4_h1bn1")
 
 [node name="Player" parent="." unique_id=1421648187 node_paths=PackedStringArray("static_material", "stats_overworld") instance=ExtResource("5_nagqb")]
-position = Vector2(-5664, -192)
+position = Vector2(3418.7363, 420.5376)
 static_material = NodePath("../Shaders/StaticEffect")
 stats_overworld = NodePath("../StatsLayer")
 speed = 800.0
@@ -333,6 +367,54 @@ area = NodePath("Area2D")
 position = Vector2(113.19092, -125.26172)
 shape = SubResource("RectangleShape2D_oefst")
 
+[node name="fuel_cell_scene" type="Node2D" parent="Interactables/Cutscenes" unique_id=170989276 node_paths=PackedStringArray("canvas", "area")]
+position = Vector2(8336.2705, -126.93262)
+script = ExtResource("8_u88vb")
+is_oneshot = true
+is_automatic = true
+given_items = Array[StringName]([&"Fuel cells"])
+dialogue_script = Array[ExtResource("9_lrnvv")]([SubResource("Resource_6awn2")])
+canvas = NodePath("../../../InteractionLayer")
+area = NodePath("Area2D")
+
+[node name="Area2D" type="Area2D" parent="Interactables/Cutscenes/fuel_cell_scene" unique_id=1203386681]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Cutscenes/fuel_cell_scene/Area2D" unique_id=746055127]
+position = Vector2(42.229492, 61.932617)
+shape = SubResource("RectangleShape2D_v6sip")
+
+[node name="wires_scene" type="Node2D" parent="Interactables/Cutscenes" unique_id=290048 node_paths=PackedStringArray("canvas", "area")]
+position = Vector2(9736.158, 1276.1211)
+script = ExtResource("8_u88vb")
+is_oneshot = true
+is_automatic = true
+given_items = Array[StringName]([&"Wires"])
+dialogue_script = Array[ExtResource("9_lrnvv")]([SubResource("Resource_tk8d1")])
+canvas = NodePath("../../../InteractionLayer")
+area = NodePath("Area2D")
+
+[node name="Area2D" type="Area2D" parent="Interactables/Cutscenes/wires_scene" unique_id=881342245]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Cutscenes/wires_scene/Area2D" unique_id=1805340573]
+position = Vector2(-37.158203, -3.1210938)
+shape = SubResource("RectangleShape2D_fykra")
+
+[node name="manual_scene" type="Node2D" parent="Interactables/Cutscenes" unique_id=644923904 node_paths=PackedStringArray("canvas", "area")]
+position = Vector2(-5300.508, 2054.0786)
+script = ExtResource("8_u88vb")
+is_oneshot = true
+is_automatic = true
+given_items = Array[StringName]([&"Escape pod manual"])
+dialogue_script = Array[ExtResource("9_lrnvv")]([SubResource("Resource_r6140")])
+canvas = NodePath("../../../InteractionLayer")
+area = NodePath("Area2D")
+
+[node name="Area2D" type="Area2D" parent="Interactables/Cutscenes/manual_scene" unique_id=584134439]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Cutscenes/manual_scene/Area2D" unique_id=1991965647]
+position = Vector2(26.55664, 8.895996)
+shape = SubResource("RectangleShape2D_tblxf")
+
 [node name="Doors" type="Node2D" parent="Interactables" unique_id=1185832492]
 
 [node name="broken_escape_door" parent="Interactables/Doors" unique_id=1271753093 instance=ExtResource("12_pi5ch")]
@@ -349,4 +431,26 @@ is_locked = false
 position = Vector2(-9277, 1842)
 is_locked = false
 
-[connection signal="accepted_script_finished" from="Interactables/Cutscenes/end_cutscene" to="." method="_on_next_scene"]
+[node name="Objects" type="Node2D" parent="Interactables" unique_id=792374605]
+
+[node name="Manual" type="Sprite2D" parent="Interactables/Objects" unique_id=56979684]
+position = Vector2(-10544.625, 1755.75)
+scale = Vector2(0.1371047, 0.1354981)
+texture = ExtResource("14_510s5")
+script = ExtResource("15_87tcb")
+
+[node name="FuelCells" type="Sprite2D" parent="Interactables/Objects" unique_id=1279143415]
+position = Vector2(3179.999, -335)
+scale = Vector2(0.16664615, 0.2145996)
+texture = ExtResource("15_p4xo6")
+script = ExtResource("15_87tcb")
+
+[node name="Wires" type="Sprite2D" parent="Interactables/Objects" unique_id=727291934]
+position = Vector2(4124.1807, 991.42615)
+scale = Vector2(0.41569942, 0.57477915)
+texture = ExtResource("16_87tcb")
+script = ExtResource("15_87tcb")
+
+[connection signal="accepted_script_finished" from="Interactables/Cutscenes/fuel_cell_scene" to="Interactables/Objects/FuelCells" method="_on_destroy"]
+[connection signal="accepted_script_finished" from="Interactables/Cutscenes/wires_scene" to="Interactables/Objects/Wires" method="_on_destroy"]
+[connection signal="accepted_script_finished" from="Interactables/Cutscenes/manual_scene" to="Interactables/Objects/Manual" method="_on_destroy"]
