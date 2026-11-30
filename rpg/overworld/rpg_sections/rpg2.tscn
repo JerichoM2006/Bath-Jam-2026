@@ -451,6 +451,7 @@ scale = Vector2(0.41569942, 0.57477915)
 texture = ExtResource("16_87tcb")
 script = ExtResource("15_87tcb")
 
+[connection signal="accepted_script_finished" from="Interactables/Cutscenes/end_cutscene" to="." method="_on_next_scene"]
 [connection signal="accepted_script_finished" from="Interactables/Cutscenes/fuel_cell_scene" to="Interactables/Objects/FuelCells" method="_on_destroy"]
 [connection signal="accepted_script_finished" from="Interactables/Cutscenes/wires_scene" to="Interactables/Objects/Wires" method="_on_destroy"]
 [connection signal="accepted_script_finished" from="Interactables/Cutscenes/manual_scene" to="Interactables/Objects/Manual" method="_on_destroy"]
