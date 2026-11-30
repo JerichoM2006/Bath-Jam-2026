@@ -1,13 +1,152 @@
 [gd_scene format=3 uid="uid://cpt1ipipn6u0h"]
 
+[ext_resource type="Script" uid="uid://dsnnadfcqhdpb" path="res://menu/menu_manager.gd" id="1_6nwqt"]
 [ext_resource type="Texture2D" uid="uid://dqiv8b720yf7s" path="res://sprites/menu_background.png" id="1_j0t7f"]
+[ext_resource type="FontFile" uid="uid://yc0qub8e1s20" path="res://OMORI_GAME2.ttf" id="2_g18jx"]
+[ext_resource type="AudioStream" uid="uid://cy3ndyjcihwcw" path="res://music/PreMenu.wav" id="2_svuvw"]
+[ext_resource type="AudioStream" uid="uid://bvcljf3yfx88m" path="res://music/Menu.wav" id="3_svuvw"]
 
-[node name="Menu" type="CanvasLayer" unique_id=810977407]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g18jx"]
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=287619315]
+[node name="Menu" type="CanvasLayer" unique_id=810977407 node_paths=PackedStringArray("main_options", "chapter_options", "credits")]
+script = ExtResource("1_6nwqt")
+main_options = NodePath("MarginContainer/VBoxContainer/MarginContainer/MainOptions")
+chapter_options = NodePath("MarginContainer/VBoxContainer/MarginContainer/ChapterOptions")
+credits = NodePath("MarginContainer/VBoxContainer/MarginContainer/Credits")
+chapter1 = "uid://56tfyuyarr71"
+chapter2 = "uid://dqx77pqdp3tps"
+chapter3 = "uid://wua2xlbxjbm5"
+menu_intro = ExtResource("2_svuvw")
+menu_music = ExtResource("3_svuvw")
+
+[node name="Background" type="TextureRect" parent="." unique_id=287619315]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_j0t7f")
+expand_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=59283677]
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=416433581]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=501430341]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_g18jx")
+theme_override_font_sizes/font_size = 115
+text = "Against The Horizon"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1330117960]
+layout_mode = 2
+theme_override_constants/separation = 100
+theme_override_styles/separator = SubResource("StyleBoxEmpty_g18jx")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1105768881]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+
+[node name="MainOptions" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=1108213191]
+visible = false
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/MainOptions" unique_id=1904187650]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("2_g18jx")
+theme_override_font_sizes/font_size = 100
+text = "Start"
+alignment = 0
+
+[node name="ChapterButton" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/MainOptions" unique_id=1365395768]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("2_g18jx")
+theme_override_font_sizes/font_size = 100
+text = "Chapter Select"
+alignment = 0
+
+[node name="Credits" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/MainOptions" unique_id=502085438]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("2_g18jx")
+theme_override_font_sizes/font_size = 100
+text = "Credits
+"
+alignment = 0
+
+[node name="ChapterOptions" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=1404248083]
+visible = false
+layout_mode = 2
+
+[node name="Chapter1" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/ChapterOptions" unique_id=1147767828]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("2_g18jx")
+theme_override_font_sizes/font_size = 100
+text = "Chapter 1"
+alignment = 0
+
+[node name="Chapter2" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/ChapterOptions" unique_id=787983148]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("2_g18jx")
+theme_override_font_sizes/font_size = 100
+text = "Chapter 2"
+alignment = 0
+
+[node name="Chapter3" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/ChapterOptions" unique_id=882157313]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("2_g18jx")
+theme_override_font_sizes/font_size = 100
+text = "Chapter 3
+"
+alignment = 0
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/ChapterOptions" unique_id=377281621]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("2_g18jx")
+theme_override_font_sizes/font_size = 100
+text = "Back
+"
+alignment = 0
+
+[node name="Credits" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=1148214587]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/Credits" unique_id=1475783070]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_g18jx")
+theme_override_font_sizes/font_size = 100
+text = "Jericho - Programmer
+Suriya - Programmer
+Ash - Muscian
+Charlie - Artist"
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/Credits" unique_id=1146639397]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("2_g18jx")
+theme_override_font_sizes/font_size = 100
+text = "Back
+"
+alignment = 0
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/MainOptions/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/MainOptions/ChapterButton" to="." method="_on_chapter_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/MainOptions/Credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/ChapterOptions/Chapter1" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/ChapterOptions/Chapter2" to="." method="_on_chapter_2_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/ChapterOptions/Chapter3" to="." method="_on_chapter_3_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/ChapterOptions/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/Credits/Back" to="." method="_on_back_pressed"]

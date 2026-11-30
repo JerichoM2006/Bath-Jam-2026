@@ -2,7 +2,7 @@ class_name OverworldEnemy
 extends CharacterBody2D
 
 @export_group("Main References")
-@export var enemy_resources: Array[EnemyResource]
+@export var enemy_resource: EnemyResource
 @export var patrol_path: Path2D
 
 @export_group("References Constant")
@@ -74,7 +74,6 @@ func _patrol() -> void:
 	
 	var next_pos: Vector2 = agent.get_next_path_position()
 	velocity = global_position.direction_to(next_pos) * speed
-	move_and_slide()
 
 func _next_point() -> void:
 	_is_waiting = true
@@ -133,12 +132,12 @@ func _start_fight() -> void:
 	_player.static_material.visible = false
 	
 	var instance: FightingManager = battle_scene.instantiate()
-	instance.enemy_resources = enemy_resources
+	instance.enemy_resources.append(enemy_resource)
 	instance.stats_manager.setup(_player.stats_overworld.health_bar.value, _player.stats_overworld.sanity_bar.value, _player.stats_overworld.hurt_material)
 	
 	get_tree().current_scene.add_child(instance)
 	
-	MusicManager.play_music(_player.fighting_music)
+	MusicManager.instant_play(_player.fighting_music)
 	var battle_info: Array = await instance.battle_finished
 	get_tree().paused = false
 	

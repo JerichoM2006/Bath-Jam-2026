@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dv1i2g6auyalp"]
+
+[ext_resource type="Script" uid="uid://dql7fqb445d35" path="res://tools/change_scene.gd" id="1_wxsmm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i5jll"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="TransitionManager" type="CanvasLayer" unique_id=1161588780 node_paths=PackedStringArray("panel")]
+process_mode = 3
+layer = 1000
+script = ExtResource("1_wxsmm")
+panel = NodePath("Panel")
+
+[node name="Panel" type="Panel" parent="." unique_id=1485077977]
+modulate = Color(1, 1, 1, 0)
+z_index = 1000
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_i5jll")

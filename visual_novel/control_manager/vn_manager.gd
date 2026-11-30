@@ -10,7 +10,7 @@ extends CanvasLayer
 @export_group("Script")
 @export var vn_script: VNScript
 
-signal script_finished
+signal script_finished(current_script: VNScript)
 
 var _script_id: int = 0
 
@@ -39,4 +39,6 @@ func _run_script() -> void:
 		if current_script_id != _script_id:
 			return
 	
-	script_finished.emit()
+	if vn_script.next_scene != "":
+		TransitionManager.change_scene(vn_script.next_scene)
+	script_finished.emit(vn_script)

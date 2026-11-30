@@ -57,11 +57,8 @@ func _process(delta):
 	ring.scale = Vector2.ONE * lerpf(_start_scale, end_scale, t)
 	if t >= 1.0:
 		_finish(false)
-
-func _unhandled_input(event):
-	if not _running:
-		return
-	if event is InputEventKey and event.keycode == KEY_SPACE and event.pressed and not event.echo:
+	
+	if Input.is_action_just_pressed("qte_action"):
 		get_viewport().set_input_as_handled()
 		_finish(abs(ring.scale.x - target_scale) <= tolerance)
 

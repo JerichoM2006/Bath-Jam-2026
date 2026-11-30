@@ -5,13 +5,14 @@ extends Control
 @export var qte_prefab: PackedScene
 @export var enemy_prefab: PackedScene
 @export var qte_layer: Control
-@export var enemy_container: HBoxContainer
+@export var enemy_container: Control
+@export var default_sprite: Texture2D
 
 @export_group("QTE Scaling")
 @export var min_sanity_duration_mult := 0.85
-@export var max_sanity_damage_mult := 1.2
-@export var difficulty_damage_influence := 0.2
-@export var min_qte_duration := 0.3
+@export var max_sanity_damage_mult := 1.05
+@export var difficulty_damage_influence := 0.1
+@export var min_qte_duration := 0.25
 @export var min_sanity_delay_mult := 0.8
 @export var min_qte_delay := 0.15
 
@@ -21,10 +22,10 @@ signal enemies_defeated
 signal hp_damage(value: int)
 signal sanity_damage(value: int)
 
-func enemies_turn(sanity: int, difficulty: float) -> void:
+func enemies_turn(sanity: int, difficulty: float, attack: AttackResource) -> void:
 	for enemy in enemies:
 		enemy.jump_animation()
-		await _create_qte(enemy.attacks.pick_random(), sanity, difficulty)
+		await _create_qte(attack, sanity, difficulty)
 
 func add_enemy(enemy: EnemyResource) -> void:
 	var instance: Enemy = enemy_prefab.instantiate()
