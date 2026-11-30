@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://wua2xlbxjbm5"]
 
 [ext_resource type="Script" uid="uid://4b8ajcwf4pmp" path="res://visual_novel/control_manager/vn_manager.gd" id="1_0avi2"]
+[ext_resource type="AudioStream" uid="uid://w7coib2m7gki" path="res://music/VisualNovelChapter3.wav" id="2_3nol3"]
 [ext_resource type="Script" uid="uid://bywe437rki26a" path="res://visual_novel/control_manager/vn_background_manager.gd" id="2_hcsyo"]
 [ext_resource type="Resource" uid="uid://bdk38nbrpjs64" path="res://visual_novel/vn3/vn3.tres" id="2_n5d1q"]
 [ext_resource type="Script" uid="uid://veemwj007nss" path="res://visual_novel/control_manager/vn_character_manager.gd" id="3_uwmy0"]
@@ -18,6 +19,7 @@ background_manager = NodePath("BackgroundLayer")
 character_manager = NodePath("CharacterLayer")
 choice_manager = NodePath("ChoiceLayer")
 dialogue_manager = NodePath("DialogueLayer")
+music = ExtResource("2_3nol3")
 vn_script = ExtResource("2_n5d1q")
 
 [node name="BackgroundLayer" type="Control" parent="." unique_id=496422132 node_paths=PackedStringArray("background", "background_next")]
