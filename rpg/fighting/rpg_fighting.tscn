@@ -9,8 +9,11 @@
 [ext_resource type="PackedScene" uid="uid://n44sqwgyqnll" path="res://rpg/fighting/qte/qte.tscn" id="6_j8afm"]
 [ext_resource type="Texture2D" uid="uid://cywxk773dfcv0" path="res://sprites/ralph/happy_ralph_portrait.PNG" id="7_ag5yi"]
 [ext_resource type="Script" uid="uid://c77ub7lrrocud" path="res://rpg/fighting/stats_manager.gd" id="7_hhl23"]
+[ext_resource type="Texture2D" uid="uid://clchwi8cqutmw" path="res://sprites/ralph/ralph_portrait_hurt.png" id="7_u8o6r"]
+[ext_resource type="Texture2D" uid="uid://6d2lgl007llv" path="res://sprites/ralph/ralph_portrait_insane.png" id="8_fv5sq"]
 [ext_resource type="Script" uid="uid://bxgs81v365nq8" path="res://rpg/fighting/typing_label.gd" id="9_50i2y"]
 [ext_resource type="FontFile" uid="uid://yc0qub8e1s20" path="res://OMORI_GAME2.ttf" id="9_hhl23"]
+[ext_resource type="Texture2D" uid="uid://lr2l3n847i7a" path="res://sprites/ralph/ralph_portrait_both.png" id="9_t1d7s"]
 [ext_resource type="Script" uid="uid://u8i5qbkvwjkx" path="res://rpg/fighting/options/attack_button.gd" id="11_50i2y"]
 [ext_resource type="Script" uid="uid://bwt4whxxh1xks" path="res://rpg/fighting/options/option_attack.gd" id="12_hhl23"]
 
@@ -158,8 +161,9 @@ health_bar = NodePath("PanelContainer/HBoxContainer/MarginContainer/StatsBox/Hea
 sanity_bar = NodePath("PanelContainer/HBoxContainer/MarginContainer/StatsBox/SanityRow/SanityBar")
 portrait = NodePath("PanelContainer/HBoxContainer/Portrait")
 normal_sprite = ExtResource("6_50i2y")
-low_health_sprite = ExtResource("6_50i2y")
-low_sanity_sprite = ExtResource("6_50i2y")
+low_health_sprite = ExtResource("7_u8o6r")
+low_sanity_sprite = ExtResource("8_fv5sq")
+both_sprite = ExtResource("9_t1d7s")
 happy_sprite = ExtResource("7_ag5yi")
 
 [node name="PanelContainer" type="PanelContainer" parent="OptionsLayer/MarginContainer/VBoxContainer/PortraitPanel" unique_id=1845035992]

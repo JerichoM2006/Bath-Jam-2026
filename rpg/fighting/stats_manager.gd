@@ -17,6 +17,7 @@ signal sanity_depleted
 @export var normal_sprite: Texture2D
 @export var low_health_sprite: Texture2D
 @export var low_sanity_sprite: Texture2D
+@export var both_sprite: Texture2D
 @export var happy_sprite: Texture2D
 
 @export_group("Animation")
@@ -48,6 +49,16 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	var value: float = ((health_bar.max_value - health_bar.value) / health_bar.max_value) * 0.5
 	_hurt_material.set_shader_parameter("intensity", value)
+	
+	if not _is_winning:
+		if health_bar.value < health_bar.max_value * health_threshold and sanity_bar.value < sanity_bar.max_value * sanity_threshold:
+			portrait.texture = both_sprite
+		elif health_bar.value < health_bar.max_value * health_threshold:
+			portrait.texture = low_health_sprite
+		elif sanity_bar.value < sanity_bar.max_value * sanity_threshold:
+			portrait.texture = low_sanity_sprite
+		else:
+			portrait.texture = normal_sprite
 
 func _setup_bar(bar: ProgressBar, base_color: Color) -> void:
 	# Give each bar its own fill stylebox so we can tint just the fill
@@ -66,12 +77,6 @@ func change_health(value: float) -> void:
 	var new_value: float = clamp(_targets[health_bar] + value, health_bar.min_value, health_bar.max_value)
 	_animate_bar(health_bar, new_value, health_color)
 	
-	if not _is_winning:
-		if new_value < health_bar.max_value * health_threshold:
-			portrait.texture = low_health_sprite
-		elif sanity_bar.value > sanity_bar.max_value * sanity_threshold and health_bar.value > health_bar.max_value * health_threshold:
-			portrait.texture = normal_sprite
-	
 	if new_value <= health_bar.min_value:
 		health_depleted.emit()
 
@@ -80,12 +85,6 @@ func change_sanity(value: float) -> void:
 	var raw: float = _targets[sanity_bar] + value
 	var new_value: float = clamp(raw, sanity_bar.min_value, sanity_bar.max_value)
 	_animate_bar(sanity_bar, new_value, sanity_color)
-	
-	if not _is_winning:
-		if new_value < sanity_bar.max_value * sanity_threshold and health_bar.value > health_bar.max_value * health_threshold:
-			portrait.texture = low_sanity_sprite
-		elif sanity_bar.value > sanity_bar.max_value * sanity_threshold and health_bar.value > health_bar.max_value * health_threshold:
-			portrait.texture = normal_sprite
 	
 	# Anything that would push sanity below its minimum spills over into health
 	if raw < sanity_bar.min_value:
