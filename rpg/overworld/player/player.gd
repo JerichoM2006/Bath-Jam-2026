@@ -22,6 +22,7 @@ var _current_direction: Vector2 = Vector2.DOWN
 
 func _ready() -> void:
 	MusicManager.play_music(overworld_music)
+	static_material.visible = false
 
 func _process(_delta: float) -> void:
 	_process_inventory()

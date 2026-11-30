@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://bn2mnaqbg2lg2"]
 
 [ext_resource type="Shader" uid="uid://ji3xohar3ufw" path="res://shaders/low_health_shader.gdshader" id="1_gtlm8"]
+[ext_resource type="Script" uid="uid://c2tv15b4twlcs" path="res://rpg/overworld/change_scene_overworld.gd" id="1_pi5ch"]
 [ext_resource type="Shader" uid="uid://3lsfgwuwijye" path="res://shaders/encounter.gdshader" id="2_nn8gq"]
 [ext_resource type="PackedScene" uid="uid://rg4moplph3dm" path="res://rpg/overworld/ui/stats_layer.tscn" id="3_k83xf"]
 [ext_resource type="TileSet" uid="uid://qoismc6pgyct" path="res://sprites/tilemap/ship_tileset.tres" id="4_h1bn1"]
@@ -121,6 +122,8 @@ metadata/_custom_type_script = "uid://23vvwu3r2ghl"
 size = Vector2(748.79395, 393.3047)
 
 [node name="TestWorld2" type="Node2D" unique_id=390283281]
+script = ExtResource("1_pi5ch")
+next_scene = "uid://wua2xlbxjbm5"
 
 [node name="Shaders" type="CanvasLayer" parent="." unique_id=1308342231]
 layer = 100
@@ -292,3 +295,5 @@ area = NodePath("Area2D")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Cutscenes/end_cutscene/Area2D" unique_id=676600748]
 position = Vector2(113.19092, -125.26172)
 shape = SubResource("RectangleShape2D_oefst")
+
+[connection signal="accepted_script_finished" from="Cutscenes/end_cutscene" to="." method="_on_next_scene"]

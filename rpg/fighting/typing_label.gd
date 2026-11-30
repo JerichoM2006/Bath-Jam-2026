@@ -12,6 +12,9 @@ var is_typing: bool = false
 var _typing_id: int = 0
 
 func type_text(new_text: String, delay: float = -1.0) -> void:
+	if not is_inside_tree():
+		return
+	
 	_typing_id += 1
 	var my_id := _typing_id
 
@@ -26,7 +29,7 @@ func type_text(new_text: String, delay: float = -1.0) -> void:
 
 		if i < text.length() - 1:
 			var wait := typing_delay if delay < 0.0 else delay
-			if get_tree():
+			if is_inside_tree():
 				await get_tree().create_timer(wait).timeout
 			if my_id != _typing_id:
 				return

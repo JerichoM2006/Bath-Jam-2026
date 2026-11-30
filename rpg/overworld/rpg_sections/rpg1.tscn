@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://cbrnabqdhapud"]
 
 [ext_resource type="Shader" uid="uid://ji3xohar3ufw" path="res://shaders/low_health_shader.gdshader" id="1_3j2ba"]
+[ext_resource type="Script" uid="uid://c2tv15b4twlcs" path="res://rpg/overworld/change_scene_overworld.gd" id="1_d1h71"]
 [ext_resource type="Shader" uid="uid://3lsfgwuwijye" path="res://shaders/encounter.gdshader" id="2_c57rq"]
 [ext_resource type="PackedScene" uid="uid://rg4moplph3dm" path="res://rpg/overworld/ui/stats_layer.tscn" id="2_yyopj"]
 [ext_resource type="PackedScene" uid="uid://qg4o3fekj5ci" path="res://rpg/overworld/ui/interaction_layer.tscn" id="3_yyopj"]
@@ -285,6 +286,8 @@ metadata/_custom_type_script = "uid://23vvwu3r2ghl"
 size = Vector2(1031.9999, 137)
 
 [node name="TestWorld" type="Node2D" unique_id=390283281]
+script = ExtResource("1_d1h71")
+next_scene = "uid://dqx77pqdp3tps"
 
 [node name="Shaders" type="CanvasLayer" parent="." unique_id=1308342231]
 layer = 100
@@ -328,7 +331,7 @@ tile_map_data = PackedByteArray("AAABAAEAAAADAAIAAAAAAAEAAAADAAIAAAD//wEAAAADAAI
 tile_set = ExtResource("5_drytf")
 
 [node name="Player" parent="." unique_id=1421648187 node_paths=PackedStringArray("static_material", "stats_overworld") instance=ExtResource("7_emax8")]
-position = Vector2(-4094.4956, -174.10974)
+position = Vector2(1535, -2343)
 static_material = NodePath("../Shaders/StaticEffect")
 stats_overworld = NodePath("../StatsLayer")
 speed = 800.0
@@ -524,3 +527,5 @@ area = NodePath("Area2D")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/Cutscene7/Area2D" unique_id=134625913]
 position = Vector2(-12.433838, 24.823364)
 shape = SubResource("RectangleShape2D_tblxf")
+
+[connection signal="accepted_script_finished" from="Interactions/end_cutscene" to="." method="_on_next_scene"]

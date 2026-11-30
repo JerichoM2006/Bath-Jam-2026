@@ -126,12 +126,15 @@ func _start_fight() -> void:
 	var length: float = _player.encounter_sound.get_length()
 	
 	_player.static_material.visible = true
+	_player.static_material.material.set_shader_parameter("intensity", 0.0)
 	var tween := create_tween()
 	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS) 
 	tween.tween_property(_player.static_material.material, "shader_parameter/intensity", 1.0, length)
 	print(_player.static_material.material.get_shader_parameter("intensity"))
 	await get_tree().process_frame
 	await MusicManager.current_player.finished
+	if tween.is_running():
+		await tween.finished
 	print(_player.static_material.material.get_shader_parameter("intensity"))
 	_player.static_material.material.set_shader_parameter("intensity", 0.0)
 	_player.static_material.visible = false
