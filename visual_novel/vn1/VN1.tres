@@ -338,4 +338,5 @@ commands = Array[ExtResource("2_6kagh")]([SubResource("Resource_8rghg")])
 
 [resource]
 script = ExtResource("4_o5heb")
+next_scene = "uid://cbrnabqdhapud"
 beats = Array[ExtResource("1_tsw4j")]([SubResource("Resource_wadjr"), SubResource("Resource_o7oi7"), SubResource("Resource_22vka"), SubResource("Resource_jtilf"), SubResource("Resource_q3kfl"), SubResource("Resource_cirhv"), SubResource("Resource_2bhkw"), SubResource("Resource_osnfl"), SubResource("Resource_1olq2"), SubResource("Resource_ptwra"), SubResource("Resource_ucyt7"), SubResource("Resource_jque4"), SubResource("Resource_0jqse"), SubResource("Resource_h8m5m"), SubResource("Resource_rvh6o"), SubResource("Resource_t4oo5"), SubResource("Resource_df8x0"), SubResource("Resource_ra0lj"), SubResource("Resource_7t8ok"), SubResource("Resource_ydiev"), SubResource("Resource_va5ic"), SubResource("Resource_tt4et"), SubResource("Resource_d6yrf"), SubResource("Resource_wxfin"), SubResource("Resource_ttpcr"), SubResource("Resource_rq3ek"), SubResource("Resource_p7u5a"), SubResource("Resource_k5qub"), SubResource("Resource_a6vxe"), SubResource("Resource_7g16j"), SubResource("Resource_040h2")])
