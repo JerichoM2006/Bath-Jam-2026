@@ -3,7 +3,11 @@
 [ext_resource type="Script" uid="uid://2ll31v1lcvuq" path="res://visual_novel/script_logic/vn_beat.gd" id="1_45w3u"]
 [ext_resource type="Script" uid="uid://ddim5t3sbyvr5" path="res://visual_novel/script_logic/vn_command.gd" id="2_4sdqw"]
 [ext_resource type="Script" uid="uid://tsj50ky1vw2e" path="res://visual_novel/script_logic/commands/cmd_line.gd" id="3_hg5n6"]
+[ext_resource type="Script" uid="uid://b010xl7a56qy7" path="res://visual_novel/script_logic/commands/cmd_enter_character.gd" id="4_6m247"]
 [ext_resource type="Script" uid="uid://fqqm41elkqa6" path="res://visual_novel/script_logic/vn_script.gd" id="4_tmx74"]
+[ext_resource type="Texture2D" uid="uid://cywxk773dfcv0" path="res://sprites/ralph/happy_ralph_portrait.PNG" id="5_ma4ag"]
+[ext_resource type="Script" uid="uid://badk0k73ola6j" path="res://visual_novel/script_logic/commands/cmd_hide_character.gd" id="6_8gjgo"]
+[ext_resource type="Texture2D" uid="uid://c0hjcsv4d15fb" path="res://sprites/dad_portrait.png" id="7_r3ihg"]
 
 [sub_resource type="Resource" id="Resource_eyg6y"]
 resource_name = "Ralph: I’ll stay."
@@ -11,10 +15,16 @@ script = ExtResource("3_hg5n6")
 speaker = "Ralph"
 dialogue = "I’ll stay."
 
+[sub_resource type="Resource" id="Resource_y77ge"]
+resource_name = "Enter LEFT: happy_ralph_portrait.PNG"
+script = ExtResource("4_6m247")
+tex = ExtResource("5_ma4ag")
+metadata/_custom_type_script = "uid://b010xl7a56qy7"
+
 [sub_resource type="Resource" id="Resource_h23mm"]
-resource_name = "[1] Ralph: I’ll stay."
+resource_name = "[2] Ralph: I’ll stay."
 script = ExtResource("1_45w3u")
-commands = Array[ExtResource("2_4sdqw")]([SubResource("Resource_eyg6y")])
+commands = Array[ExtResource("2_4sdqw")]([SubResource("Resource_eyg6y"), SubResource("Resource_y77ge")])
 
 [sub_resource type="Resource" id="Resource_cm8gf"]
 resource_name = "???: I am glad to hear it. You shall be safe."
@@ -32,20 +42,36 @@ resource_name = "…"
 script = ExtResource("3_hg5n6")
 dialogue = "…"
 
+[sub_resource type="Resource" id="Resource_kvgl5"]
+script = ExtResource("6_8gjgo")
+metadata/_custom_type_script = "uid://badk0k73ola6j"
+
+[sub_resource type="Resource" id="Resource_h1yol"]
+resource_name = "Hide RIGHT"
+script = ExtResource("6_8gjgo")
+slot = 2
+metadata/_custom_type_script = "uid://badk0k73ola6j"
+
 [sub_resource type="Resource" id="Resource_wadjr"]
-resource_name = "[1] …"
+resource_name = "[3] …"
 script = ExtResource("1_45w3u")
-commands = Array[ExtResource("2_4sdqw")]([SubResource("Resource_ehbgv")])
+commands = Array[ExtResource("2_4sdqw")]([SubResource("Resource_ehbgv"), SubResource("Resource_kvgl5"), SubResource("Resource_h1yol")])
 
 [sub_resource type="Resource" id="Resource_5tgs3"]
 resource_name = "A boy is standing in the middle of a par"
 script = ExtResource("3_hg5n6")
 dialogue = "A boy is standing in the middle of a park, looking bored and unimpressed. His dad walks up to him."
 
+[sub_resource type="Resource" id="Resource_28lu6"]
+resource_name = "Enter LEFT: happy_ralph_portrait.PNG"
+script = ExtResource("4_6m247")
+tex = ExtResource("5_ma4ag")
+metadata/_custom_type_script = "uid://b010xl7a56qy7"
+
 [sub_resource type="Resource" id="Resource_o7oi7"]
-resource_name = "[1] A boy is standing in the middle of a par"
+resource_name = "[2] A boy is standing in the middle of a par"
 script = ExtResource("1_45w3u")
-commands = Array[ExtResource("2_4sdqw")]([SubResource("Resource_5tgs3")])
+commands = Array[ExtResource("2_4sdqw")]([SubResource("Resource_5tgs3"), SubResource("Resource_28lu6")])
 
 [sub_resource type="Resource" id="Resource_e557f"]
 resource_name = "Dad: Hey, watcha doing there bud?"
@@ -53,10 +79,17 @@ script = ExtResource("3_hg5n6")
 speaker = "Dad"
 dialogue = "Hey, watcha doing there bud?"
 
+[sub_resource type="Resource" id="Resource_8yi3m"]
+resource_name = "Enter RIGHT: dad_portrait.png"
+script = ExtResource("4_6m247")
+slot = 2
+tex = ExtResource("7_r3ihg")
+metadata/_custom_type_script = "uid://b010xl7a56qy7"
+
 [sub_resource type="Resource" id="Resource_22vka"]
-resource_name = "[1] Dad: Hey, watcha doing there bud?"
+resource_name = "[2] Dad: Hey, watcha doing there bud?"
 script = ExtResource("1_45w3u")
-commands = Array[ExtResource("2_4sdqw")]([SubResource("Resource_e557f")])
+commands = Array[ExtResource("2_4sdqw")]([SubResource("Resource_e557f"), SubResource("Resource_8yi3m")])
 
 [sub_resource type="Resource" id="Resource_pq21g"]
 resource_name = "Ralph: Nothing much."
@@ -191,10 +224,20 @@ resource_name = "The ship is gone. Ralph is gone. The bei"
 script = ExtResource("3_hg5n6")
 dialogue = "The ship is gone. Ralph is gone. The being is satiated."
 
+[sub_resource type="Resource" id="Resource_t83c2"]
+script = ExtResource("6_8gjgo")
+metadata/_custom_type_script = "uid://badk0k73ola6j"
+
+[sub_resource type="Resource" id="Resource_vv71d"]
+resource_name = "Hide RIGHT"
+script = ExtResource("6_8gjgo")
+slot = 2
+metadata/_custom_type_script = "uid://badk0k73ola6j"
+
 [sub_resource type="Resource" id="Resource_t4oo5"]
-resource_name = "[1] The ship is gone. Ralph is gone. The bei"
+resource_name = "[3] The ship is gone. Ralph is gone. The bei"
 script = ExtResource("1_45w3u")
-commands = Array[ExtResource("2_4sdqw")]([SubResource("Resource_wmfmf")])
+commands = Array[ExtResource("2_4sdqw")]([SubResource("Resource_wmfmf"), SubResource("Resource_t83c2"), SubResource("Resource_vv71d")])
 
 [resource]
 script = ExtResource("4_tmx74")

@@ -8,6 +8,11 @@ extends Control
 
 enum Slot {LEFT, MIDDLE, RIGHT}
 
+func _ready() -> void:
+	character_left.texture = null
+	character_middle.texture = null
+	character_right.texture = null
+
 func get_slot_node(slot: Slot) -> TextureRect:
 	match slot:
 		Slot.LEFT: return character_left
@@ -43,4 +48,5 @@ func exit(slot: Slot) -> void:
 	var sprite: TextureRect = get_slot_node(slot)
 	var t := create_tween()
 	t.tween_property(sprite, "modulate:a", 0.0, 0.25)
+	sprite.modulate.a = 1.0
 	sprite.texture = null

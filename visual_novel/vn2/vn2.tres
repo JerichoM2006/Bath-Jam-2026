@@ -4,6 +4,13 @@
 [ext_resource type="Script" uid="uid://ddim5t3sbyvr5" path="res://visual_novel/script_logic/vn_command.gd" id="2_n7e6t"]
 [ext_resource type="Script" uid="uid://tsj50ky1vw2e" path="res://visual_novel/script_logic/commands/cmd_line.gd" id="3_a3r16"]
 [ext_resource type="Script" uid="uid://fqqm41elkqa6" path="res://visual_novel/script_logic/vn_script.gd" id="4_hvu3p"]
+[ext_resource type="Script" uid="uid://b010xl7a56qy7" path="res://visual_novel/script_logic/commands/cmd_enter_character.gd" id="4_qbeba"]
+[ext_resource type="Texture2D" uid="uid://dnkomvvtgc8ef" path="res://sprites/mum/mum_portrait.png" id="5_p2ujl"]
+[ext_resource type="Texture2D" uid="uid://dr077jnyvvsxv" path="res://sprites/ralph/normal_ralph_portrait.PNG" id="6_5aabx"]
+[ext_resource type="Script" uid="uid://sqgn5uplpsmo" path="res://visual_novel/script_logic/commands/cmd_show_character.gd" id="7_mqeu2"]
+[ext_resource type="Texture2D" uid="uid://6d2lgl007llv" path="res://sprites/ralph/ralph_portrait_insane.png" id="8_jedlw"]
+[ext_resource type="Texture2D" uid="uid://dhgkf7gnxwnt0" path="res://sprites/mum/mum_portrait_stern.png" id="9_pgx1n"]
+[ext_resource type="Script" uid="uid://badk0k73ola6j" path="res://visual_novel/script_logic/commands/cmd_hide_character.gd" id="10_deop8"]
 
 [sub_resource type="Resource" id="Resource_eyg6y"]
 resource_name = "Mum: Sweetie, have you packed yet?"
@@ -11,10 +18,17 @@ script = ExtResource("3_a3r16")
 speaker = "Mum"
 dialogue = "Sweetie, have you packed yet?"
 
+[sub_resource type="Resource" id="Resource_votk0"]
+resource_name = "Enter RIGHT: mum_portrait.png"
+script = ExtResource("4_qbeba")
+slot = 2
+tex = ExtResource("5_p2ujl")
+metadata/_custom_type_script = "uid://b010xl7a56qy7"
+
 [sub_resource type="Resource" id="Resource_h23mm"]
-resource_name = "[1] Mum: Sweetie, have you packed yet?"
+resource_name = "[2] Mum: Sweetie, have you packed yet?"
 script = ExtResource("1_nmblk")
-commands = Array[ExtResource("2_n7e6t")]([SubResource("Resource_eyg6y")])
+commands = Array[ExtResource("2_n7e6t")]([SubResource("Resource_eyg6y"), SubResource("Resource_votk0")])
 
 [sub_resource type="Resource" id="Resource_cm8gf"]
 resource_name = "Ralph: Why are we going? Why can’t we stay?"
@@ -22,10 +36,16 @@ script = ExtResource("3_a3r16")
 speaker = "Ralph"
 dialogue = "Why are we going? Why can’t we stay?"
 
+[sub_resource type="Resource" id="Resource_g1klm"]
+resource_name = "Enter LEFT: normal_ralph_portrait.PNG"
+script = ExtResource("4_qbeba")
+tex = ExtResource("6_5aabx")
+metadata/_custom_type_script = "uid://b010xl7a56qy7"
+
 [sub_resource type="Resource" id="Resource_fhypx"]
-resource_name = "[1] Ralph: Why are we going? Why can’t we stay?"
+resource_name = "[2] Ralph: Why are we going? Why can’t we stay?"
 script = ExtResource("1_nmblk")
-commands = Array[ExtResource("2_n7e6t")]([SubResource("Resource_cm8gf")])
+commands = Array[ExtResource("2_n7e6t")]([SubResource("Resource_cm8gf"), SubResource("Resource_g1klm")])
 
 [sub_resource type="Resource" id="Resource_ehbgv"]
 resource_name = "Mum: We are going to live with my family back"
@@ -77,10 +97,23 @@ script = ExtResource("3_a3r16")
 speaker = "Mum"
 dialogue = "I SAID WE’RE GOING AND THAT’S IT"
 
+[sub_resource type="Resource" id="Resource_55xyx"]
+resource_name = "Show LEFT: ralph_portrait_insane.png"
+script = ExtResource("7_mqeu2")
+tex = ExtResource("8_jedlw")
+metadata/_custom_type_script = "uid://sqgn5uplpsmo"
+
+[sub_resource type="Resource" id="Resource_tf0wj"]
+resource_name = "Show RIGHT: mum_portrait_stern.png"
+script = ExtResource("7_mqeu2")
+slot = 2
+tex = ExtResource("9_pgx1n")
+metadata/_custom_type_script = "uid://sqgn5uplpsmo"
+
 [sub_resource type="Resource" id="Resource_q3kfl"]
-resource_name = "[1] Mum: I SAID WE’RE GOING AND THAT’S IT"
+resource_name = "[3] Mum: I SAID WE’RE GOING AND THAT’S IT"
 script = ExtResource("1_nmblk")
-commands = Array[ExtResource("2_n7e6t")]([SubResource("Resource_1gykl")])
+commands = Array[ExtResource("2_n7e6t")]([SubResource("Resource_1gykl"), SubResource("Resource_55xyx"), SubResource("Resource_tf0wj")])
 
 [sub_resource type="Resource" id="Resource_mqx47"]
 resource_name = "Ralph: …"
@@ -99,20 +132,36 @@ script = ExtResource("3_a3r16")
 speaker = "Ralph"
 dialogue = "…fine"
 
+[sub_resource type="Resource" id="Resource_hi1yr"]
+resource_name = "Show LEFT: normal_ralph_portrait.PNG"
+script = ExtResource("7_mqeu2")
+tex = ExtResource("6_5aabx")
+metadata/_custom_type_script = "uid://sqgn5uplpsmo"
+
 [sub_resource type="Resource" id="Resource_2bhkw"]
-resource_name = "[1] Ralph: …fine"
+resource_name = "[2] Ralph: …fine"
 script = ExtResource("1_nmblk")
-commands = Array[ExtResource("2_n7e6t")]([SubResource("Resource_7w3vy")])
+commands = Array[ExtResource("2_n7e6t")]([SubResource("Resource_7w3vy"), SubResource("Resource_hi1yr")])
 
 [sub_resource type="Resource" id="Resource_xgggs"]
 resource_name = "They finish packing and go up to the shi"
 script = ExtResource("3_a3r16")
 dialogue = "They finish packing and go up to the ship. Ralph’s mum prepares the ship for flight, and they head off, leaving behind their home."
 
+[sub_resource type="Resource" id="Resource_rmhol"]
+script = ExtResource("10_deop8")
+metadata/_custom_type_script = "uid://badk0k73ola6j"
+
+[sub_resource type="Resource" id="Resource_m6x87"]
+resource_name = "Hide RIGHT"
+script = ExtResource("10_deop8")
+slot = 2
+metadata/_custom_type_script = "uid://badk0k73ola6j"
+
 [sub_resource type="Resource" id="Resource_osnfl"]
-resource_name = "[1] They finish packing and go up to the shi"
+resource_name = "[3] They finish packing and go up to the shi"
 script = ExtResource("1_nmblk")
-commands = Array[ExtResource("2_n7e6t")]([SubResource("Resource_xgggs")])
+commands = Array[ExtResource("2_n7e6t")]([SubResource("Resource_xgggs"), SubResource("Resource_rmhol"), SubResource("Resource_m6x87")])
 
 [sub_resource type="Resource" id="Resource_4jdmc"]
 resource_name = "Mum: Sweetie? Are you there?"
@@ -120,10 +169,17 @@ script = ExtResource("3_a3r16")
 speaker = "Mum"
 dialogue = "Sweetie? Are you there?"
 
+[sub_resource type="Resource" id="Resource_7nhvs"]
+resource_name = "Enter RIGHT: mum_portrait.png"
+script = ExtResource("4_qbeba")
+slot = 2
+tex = ExtResource("5_p2ujl")
+metadata/_custom_type_script = "uid://b010xl7a56qy7"
+
 [sub_resource type="Resource" id="Resource_1olq2"]
-resource_name = "[1] Mum: Sweetie? Are you there?"
+resource_name = "[2] Mum: Sweetie? Are you there?"
 script = ExtResource("1_nmblk")
-commands = Array[ExtResource("2_n7e6t")]([SubResource("Resource_4jdmc")])
+commands = Array[ExtResource("2_n7e6t")]([SubResource("Resource_4jdmc"), SubResource("Resource_7nhvs")])
 
 [sub_resource type="Resource" id="Resource_fgodb"]
 resource_name = "Ralph: …"
@@ -131,10 +187,16 @@ script = ExtResource("3_a3r16")
 speaker = "Ralph"
 dialogue = "…"
 
+[sub_resource type="Resource" id="Resource_83g5x"]
+resource_name = "Enter LEFT: normal_ralph_portrait.PNG"
+script = ExtResource("4_qbeba")
+tex = ExtResource("6_5aabx")
+metadata/_custom_type_script = "uid://b010xl7a56qy7"
+
 [sub_resource type="Resource" id="Resource_ptwra"]
-resource_name = "[1] Ralph: …"
+resource_name = "[2] Ralph: …"
 script = ExtResource("1_nmblk")
-commands = Array[ExtResource("2_n7e6t")]([SubResource("Resource_fgodb")])
+commands = Array[ExtResource("2_n7e6t")]([SubResource("Resource_fgodb"), SubResource("Resource_83g5x")])
 
 [sub_resource type="Resource" id="Resource_6siuo"]
 resource_name = "Mum: Are you still mad at me?"
@@ -164,10 +226,16 @@ script = ExtResource("3_a3r16")
 speaker = "Mum"
 dialogue = "Wait come back please I’m sorry-"
 
+[sub_resource type="Resource" id="Resource_8qesg"]
+resource_name = "Hide RIGHT"
+script = ExtResource("10_deop8")
+slot = 2
+metadata/_custom_type_script = "uid://badk0k73ola6j"
+
 [sub_resource type="Resource" id="Resource_0jqse"]
-resource_name = "[1] Mum: Wait come back please I’m sorry-"
+resource_name = "[2] Mum: Wait come back please I’m sorry-"
 script = ExtResource("1_nmblk")
-commands = Array[ExtResource("2_n7e6t")]([SubResource("Resource_im13e")])
+commands = Array[ExtResource("2_n7e6t")]([SubResource("Resource_im13e"), SubResource("Resource_8qesg")])
 
 [sub_resource type="Resource" id="Resource_2il75"]
 resource_name = "Ralph goes back to his room on the ship,"
@@ -228,10 +296,17 @@ script = ExtResource("3_a3r16")
 speaker = "Mum"
 dialogue = "Sweetie? Are you up? I’ve made breakfast!"
 
+[sub_resource type="Resource" id="Resource_tofqq"]
+resource_name = "Enter RIGHT: mum_portrait.png"
+script = ExtResource("4_qbeba")
+slot = 2
+tex = ExtResource("5_p2ujl")
+metadata/_custom_type_script = "uid://b010xl7a56qy7"
+
 [sub_resource type="Resource" id="Resource_7t8ok"]
-resource_name = "[1] Mum: Sweetie? Are you up? I’ve made breakfast"
+resource_name = "[2] Mum: Sweetie? Are you up? I’ve made breakfast"
 script = ExtResource("1_nmblk")
-commands = Array[ExtResource("2_n7e6t")]([SubResource("Resource_gas8i")])
+commands = Array[ExtResource("2_n7e6t")]([SubResource("Resource_gas8i"), SubResource("Resource_tofqq")])
 
 [sub_resource type="Resource" id="Resource_ngbdt"]
 resource_name = "Ralph: …"
@@ -343,4 +418,5 @@ commands = Array[ExtResource("2_n7e6t")]([SubResource("Resource_6l5dv")])
 
 [resource]
 script = ExtResource("4_hvu3p")
+next_scene = "uid://bn2mnaqbg2lg2"
 beats = Array[ExtResource("1_nmblk")]([SubResource("Resource_h23mm"), SubResource("Resource_fhypx"), SubResource("Resource_wadjr"), SubResource("Resource_o7oi7"), SubResource("Resource_22vka"), SubResource("Resource_jtilf"), SubResource("Resource_q3kfl"), SubResource("Resource_cirhv"), SubResource("Resource_2bhkw"), SubResource("Resource_osnfl"), SubResource("Resource_1olq2"), SubResource("Resource_ptwra"), SubResource("Resource_ucyt7"), SubResource("Resource_jque4"), SubResource("Resource_0jqse"), SubResource("Resource_h8m5m"), SubResource("Resource_rvh6o"), SubResource("Resource_t4oo5"), SubResource("Resource_df8x0"), SubResource("Resource_ra0lj"), SubResource("Resource_7t8ok"), SubResource("Resource_ydiev"), SubResource("Resource_va5ic"), SubResource("Resource_tt4et"), SubResource("Resource_d6yrf"), SubResource("Resource_wxfin"), SubResource("Resource_ttpcr"), SubResource("Resource_rq3ek"), SubResource("Resource_p7u5a"), SubResource("Resource_k5qub"), SubResource("Resource_a6vxe")])

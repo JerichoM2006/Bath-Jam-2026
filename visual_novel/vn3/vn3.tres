@@ -5,9 +5,13 @@
 [ext_resource type="Script" uid="uid://tsj50ky1vw2e" path="res://visual_novel/script_logic/commands/cmd_line.gd" id="3_fq0m8"]
 [ext_resource type="Script" uid="uid://fqqm41elkqa6" path="res://visual_novel/script_logic/vn_script.gd" id="4_56j0s"]
 [ext_resource type="Script" uid="uid://ckjrhoh8xqqk8" path="res://visual_novel/script_logic/vn_choice.gd" id="4_70r1d"]
+[ext_resource type="Script" uid="uid://b010xl7a56qy7" path="res://visual_novel/script_logic/commands/cmd_enter_character.gd" id="4_jqnkl"]
 [ext_resource type="Resource" uid="uid://cdk83lbeab1ss" path="res://visual_novel/vn3/leave_choice.tres" id="5_6udrj"]
+[ext_resource type="Texture2D" uid="uid://dr077jnyvvsxv" path="res://sprites/ralph/normal_ralph_portrait.PNG" id="5_qec51"]
 [ext_resource type="Resource" uid="uid://2gt6l115734" path="res://visual_novel/vn3/stay_choice.tres" id="6_t3w03"]
+[ext_resource type="Texture2D" uid="uid://dnkomvvtgc8ef" path="res://sprites/mum/mum_portrait.png" id="6_y77ge"]
 [ext_resource type="Script" uid="uid://bw0hvjpainhie" path="res://visual_novel/script_logic/commands/cmd_choice.gd" id="7_jqnkl"]
+[ext_resource type="Texture2D" uid="uid://ecbxrxpkj2v" path="res://sprites/mum/bad_mummy.png" id="7_qec51"]
 
 [sub_resource type="Resource" id="Resource_eyg6y"]
 resource_name = "Ralph: …"
@@ -15,10 +19,16 @@ script = ExtResource("3_fq0m8")
 speaker = "Ralph"
 dialogue = "…"
 
+[sub_resource type="Resource" id="Resource_70r1d"]
+resource_name = "Enter LEFT: normal_ralph_portrait.PNG"
+script = ExtResource("4_jqnkl")
+tex = ExtResource("5_qec51")
+metadata/_custom_type_script = "uid://b010xl7a56qy7"
+
 [sub_resource type="Resource" id="Resource_h23mm"]
-resource_name = "[1] Ralph: …"
+resource_name = "[2] Ralph: …"
 script = ExtResource("1_m5wqm")
-commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_eyg6y")])
+commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_eyg6y"), SubResource("Resource_70r1d")])
 
 [sub_resource type="Resource" id="Resource_cm8gf"]
 resource_name = "Mum: …"
@@ -26,10 +36,17 @@ script = ExtResource("3_fq0m8")
 speaker = "Mum"
 dialogue = "…"
 
+[sub_resource type="Resource" id="Resource_6udrj"]
+resource_name = "Enter RIGHT: mum_portrait.png"
+script = ExtResource("4_jqnkl")
+slot = 2
+tex = ExtResource("6_y77ge")
+metadata/_custom_type_script = "uid://b010xl7a56qy7"
+
 [sub_resource type="Resource" id="Resource_fhypx"]
-resource_name = "[1] Mum: …"
+resource_name = "[2] Mum: …"
 script = ExtResource("1_m5wqm")
-commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_cm8gf")])
+commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_cm8gf"), SubResource("Resource_6udrj")])
 
 [sub_resource type="Resource" id="Resource_ehbgv"]
 resource_name = "Ralph: I’m sorry for ignoring you."
@@ -330,10 +347,17 @@ resource_name = "The figure that once took on the appeara"
 script = ExtResource("3_fq0m8")
 dialogue = "The figure that once took on the appearance of Ralph’s mum shifts and morphs into a new inhuman form."
 
+[sub_resource type="Resource" id="Resource_kvgl5"]
+resource_name = "Enter RIGHT: bad_mummy.png"
+script = ExtResource("4_jqnkl")
+slot = 2
+tex = ExtResource("7_qec51")
+metadata/_custom_type_script = "uid://b010xl7a56qy7"
+
 [sub_resource type="Resource" id="Resource_k5qub"]
-resource_name = "[1] The figure that once took on the appeara"
+resource_name = "[2] The figure that once took on the appeara"
 script = ExtResource("1_m5wqm")
-commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_60p3m")])
+commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_60p3m"), SubResource("Resource_kvgl5")])
 
 [sub_resource type="Resource" id="Resource_6l5dv"]
 resource_name = "Ralph: What are you? Where’s my mum?"

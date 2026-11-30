@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://2ll31v1lcvuq" path="res://visual_novel/script_logic/vn_beat.gd" id="1_eyg6y"]
 [ext_resource type="Script" uid="uid://ddim5t3sbyvr5" path="res://visual_novel/script_logic/vn_command.gd" id="2_h23mm"]
 [ext_resource type="Script" uid="uid://tsj50ky1vw2e" path="res://visual_novel/script_logic/commands/cmd_line.gd" id="3_cm8gf"]
+[ext_resource type="Script" uid="uid://b010xl7a56qy7" path="res://visual_novel/script_logic/commands/cmd_enter_character.gd" id="4_5kcha"]
 [ext_resource type="Script" uid="uid://fqqm41elkqa6" path="res://visual_novel/script_logic/vn_script.gd" id="4_fhypx"]
+[ext_resource type="Texture2D" uid="uid://dmcmsy5yrqeoo" path="res://sprites/mum/bad_mummy_stern.png" id="5_eh6px"]
 
 [sub_resource type="Resource" id="Resource_eyg6y"]
 resource_name = "Ralph: I’m sorry but I need to go. Can you let "
@@ -22,10 +24,17 @@ script = ExtResource("3_cm8gf")
 speaker = "???"
 dialogue = "I cannot do that. You must stay."
 
+[sub_resource type="Resource" id="Resource_qec51"]
+resource_name = "Enter RIGHT: bad_mummy_stern.png"
+script = ExtResource("4_5kcha")
+slot = 2
+tex = ExtResource("5_eh6px")
+metadata/_custom_type_script = "uid://b010xl7a56qy7"
+
 [sub_resource type="Resource" id="Resource_fhypx"]
-resource_name = "[1] ???: I cannot do that. You must stay."
+resource_name = "[2] ???: I cannot do that. You must stay."
 script = ExtResource("1_eyg6y")
-commands = Array[ExtResource("2_h23mm")]([SubResource("Resource_cm8gf")])
+commands = Array[ExtResource("2_h23mm")]([SubResource("Resource_cm8gf"), SubResource("Resource_qec51")])
 
 [sub_resource type="Resource" id="Resource_ehbgv"]
 resource_name = "Ralph: Why? I need to get out of here! The ship"
@@ -95,4 +104,5 @@ commands = Array[ExtResource("2_h23mm")]([SubResource("Resource_mqx47")])
 
 [resource]
 script = ExtResource("4_fhypx")
+next_scene = "uid://dawg0thh0143w"
 beats = Array[ExtResource("1_eyg6y")]([SubResource("Resource_h23mm"), SubResource("Resource_fhypx"), SubResource("Resource_wadjr"), SubResource("Resource_o7oi7"), SubResource("Resource_22vka"), SubResource("Resource_jtilf"), SubResource("Resource_q3kfl"), SubResource("Resource_cirhv")])
