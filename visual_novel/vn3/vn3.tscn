@@ -12,7 +12,7 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e3avo"]
 bg_color = Color(0, 0, 0, 1)
 
-[node name="Visual Novel" type="CanvasLayer" unique_id=1307066182 node_paths=PackedStringArray("background_manager", "character_manager", "choice_manager", "dialogue_manager")]
+[node name="Visual Novel2" type="CanvasLayer" unique_id=1307066182 node_paths=PackedStringArray("background_manager", "character_manager", "choice_manager", "dialogue_manager")]
 script = ExtResource("1_0avi2")
 background_manager = NodePath("BackgroundLayer")
 character_manager = NodePath("CharacterLayer")

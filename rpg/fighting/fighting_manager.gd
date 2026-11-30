@@ -50,7 +50,8 @@ func _on_options_panel_on_player_attack(type: OptionAttack, target: Enemy) -> vo
 	if enemy_manager.enemies.size():
 		_enemy_attk = enemy_manager.enemies[0].attacks.pick_random()
 		await get_tree().create_timer(1.0).timeout
-		enemy_manager.enemies[0].spirte.texture = _enemy_attk.sprite
+		if enemy_manager.enemies.size():
+			enemy_manager.enemies[0].spirte.texture = _enemy_attk.sprite
 		
 		options_manager._on_back_pressed()
 	else:

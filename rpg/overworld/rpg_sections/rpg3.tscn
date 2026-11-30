@@ -5,13 +5,18 @@
 [ext_resource type="PackedScene" uid="uid://qg4o3fekj5ci" path="res://rpg/overworld/ui/interaction_layer.tscn" id="3_j2j3n"]
 [ext_resource type="PackedScene" uid="uid://rg4moplph3dm" path="res://rpg/overworld/ui/stats_layer.tscn" id="4_4e4re"]
 [ext_resource type="PackedScene" uid="uid://dxp344de4yrsl" path="res://rpg/overworld/player/player.tscn" id="5_p6rnf"]
+[ext_resource type="AudioStream" uid="uid://bpaqt2ollvggg" path="res://music/Boss_Fight.wav" id="6_8liko"]
 [ext_resource type="Script" uid="uid://b3g3027eel5jl" path="res://rpg/overworld/boss_start.gd" id="6_mmu0c"]
 [ext_resource type="Script" uid="uid://d27rw8lu3sj2x" path="res://rpg/fighting/enemy/attack_resource.gd" id="7_4e4re"]
 [ext_resource type="Texture2D" uid="uid://bi3mhi1yk6wig" path="res://sprites/enemies/boss/mum_corrupted_black.png" id="8_mmu0c"]
 [ext_resource type="Script" uid="uid://dyfd8gnh0riq1" path="res://rpg/fighting/enemy/enemy_resource.gd" id="8_p6rnf"]
 [ext_resource type="PackedScene" uid="uid://b706p2m54lvc0" path="res://rpg/fighting/rpg_fighting.tscn" id="9_mmu0c"]
 [ext_resource type="Texture2D" uid="uid://b1g5ky2mtumjr" path="res://sprites/enemies/boss/mum_corrupted.png" id="10_n4ld2"]
+[ext_resource type="Texture2D" uid="uid://cqs0ll3dr7vot" path="res://sprites/enemies/boss/corrupted_eye.png" id="10_s4xp2"]
+[ext_resource type="Texture2D" uid="uid://bu804dn67mtjl" path="res://sprites/enemies/boss/corrupted_blue.png" id="11_ul1qc"]
+[ext_resource type="Texture2D" uid="uid://cdkw0hd6fs5m3" path="res://sprites/enemies/boss/corrupted_orange.png" id="12_glxa2"]
 [ext_resource type="PackedScene" uid="uid://cpt1ipipn6u0h" path="res://menu/menu.tscn" id="12_n4ld2"]
+[ext_resource type="Texture2D" uid="uid://oa5h0k7sxmtx" path="res://sprites/enemies/boss/hollow_purple.png" id="13_eu7n0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_n4ld2"]
 shader = ExtResource("1_wlyxv")
@@ -42,12 +47,50 @@ qte_delay = Vector2(1, 1.5)
 sprite = ExtResource("8_mmu0c")
 metadata/_custom_type_script = "uid://d27rw8lu3sj2x"
 
+[sub_resource type="Resource" id="Resource_8liko"]
+script = ExtResource("7_4e4re")
+attack_amount = Vector2i(3, 6)
+attack_damage = Vector2i(5, 10)
+attack_sanity = Vector2i(20, 25)
+qte_duration = Vector2(0.25, 0.75)
+qte_delay = Vector2(0.75, 0.9)
+sprite = ExtResource("10_s4xp2")
+metadata/_custom_type_script = "uid://d27rw8lu3sj2x"
+
+[sub_resource type="Resource" id="Resource_s4xp2"]
+script = ExtResource("7_4e4re")
+attack_amount = Vector2i(3, 5)
+attack_sanity = Vector2i(5, 10)
+qte_duration = Vector2(0.75, 1.25)
+qte_delay = Vector2(1.5, 1.6)
+sprite = ExtResource("11_ul1qc")
+metadata/_custom_type_script = "uid://d27rw8lu3sj2x"
+
+[sub_resource type="Resource" id="Resource_glxa2"]
+script = ExtResource("7_4e4re")
+attack_amount = Vector2i(4, 6)
+attack_damage = Vector2i(5, 10)
+qte_duration = Vector2(1, 1.5)
+qte_delay = Vector2(1.4, 1.7)
+sprite = ExtResource("12_glxa2")
+metadata/_custom_type_script = "uid://d27rw8lu3sj2x"
+
+[sub_resource type="Resource" id="Resource_eu7n0"]
+script = ExtResource("7_4e4re")
+attack_amount = Vector2i(1, 2)
+attack_damage = Vector2i(25, 50)
+attack_sanity = Vector2i(10, 35)
+qte_duration = Vector2(0.5, 1.5)
+qte_delay = Vector2(1.5, 2)
+sprite = ExtResource("13_eu7n0")
+metadata/_custom_type_script = "uid://d27rw8lu3sj2x"
+
 [sub_resource type="Resource" id="Resource_wlyxv"]
 script = ExtResource("8_p6rnf")
 name = "Mum???"
-max_health = 200
+max_health = 150
 sprite = ExtResource("10_n4ld2")
-attacks = Array[ExtResource("7_4e4re")]([SubResource("Resource_n4ld2"), null])
+attacks = Array[ExtResource("7_4e4re")]([SubResource("Resource_n4ld2"), SubResource("Resource_8liko"), SubResource("Resource_s4xp2"), SubResource("Resource_glxa2"), SubResource("Resource_eu7n0")])
 metadata/_custom_type_script = "uid://dyfd8gnh0riq1"
 
 [node name="Rpg3" type="Node2D" unique_id=1399097073]
@@ -84,6 +127,7 @@ hurt_material = NodePath("../Shaders/DamageEffect")
 position = Vector2(8, 4)
 static_material = NodePath("../Shaders/StaticEffect")
 stats_overworld = NodePath("../StatsLayer")
+fighting_music = ExtResource("6_8liko")
 speed = 800.0
 
 [node name="BossStart" type="Node2D" parent="." unique_id=118157667]
