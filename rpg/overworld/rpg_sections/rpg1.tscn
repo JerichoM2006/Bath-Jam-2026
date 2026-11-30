@@ -230,6 +230,16 @@ metadata/_custom_type_script = "uid://23vvwu3r2ghl"
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v6sip"]
 size = Vector2(1625.9999, 228.5503)
 
+[sub_resource type="Resource" id="Resource_7cd3f"]
+script = ExtResource("10_m6pd1")
+sprite = ExtResource("11_ttc7n")
+name = "Ralph"
+dialgoue = "That's weird...why's the door locked? "
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tblxf"]
+size = Vector2(1031.9999, 137)
+
 [sub_resource type="Resource" id="Resource_0rlxo"]
 script = ExtResource("10_m6pd1")
 sprite = ExtResource("11_ttc7n")
@@ -274,16 +284,6 @@ metadata/_custom_type_script = "uid://23vvwu3r2ghl"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fykra"]
 size = Vector2(1804, 430)
-
-[sub_resource type="Resource" id="Resource_7cd3f"]
-script = ExtResource("10_m6pd1")
-sprite = ExtResource("11_ttc7n")
-name = "Ralph"
-dialgoue = "That's weird...why's the door locked? "
-metadata/_custom_type_script = "uid://23vvwu3r2ghl"
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tblxf"]
-size = Vector2(1031.9999, 137)
 
 [node name="TestWorld" type="Node2D" unique_id=390283281]
 script = ExtResource("1_d1h71")
@@ -331,7 +331,7 @@ tile_map_data = PackedByteArray("AAABAAEAAAADAAIAAAAAAAEAAAADAAIAAAD//wEAAAADAAI
 tile_set = ExtResource("5_drytf")
 
 [node name="Player" parent="." unique_id=1421648187 node_paths=PackedStringArray("static_material", "stats_overworld") instance=ExtResource("7_emax8")]
-position = Vector2(1535, -2343)
+position = Vector2(1120, -3081)
 static_material = NodePath("../Shaders/StaticEffect")
 stats_overworld = NodePath("../StatsLayer")
 speed = 800.0
@@ -370,162 +370,223 @@ patrol_path = NodePath("../../EnemyPaths/enemy_path_4")
 
 [node name="Interactions" type="Node2D" parent="." unique_id=138045777]
 
-[node name="hall_door" parent="Interactions" unique_id=1271753093 instance=ExtResource("13_ttc7n")]
-position = Vector2(-4077, -656.00006)
-rotation = 1.5707964
+[node name="cutscenes" type="Node2D" parent="Interactions" unique_id=627150776]
 
-[node name="BeginningCutscene" type="Node2D" parent="Interactions" unique_id=2132603017 node_paths=PackedStringArray("canvas", "area")]
+[node name="BeginningCutscene" type="Node2D" parent="Interactions/cutscenes" unique_id=2132603017 node_paths=PackedStringArray("canvas", "area")]
 position = Vector2(1552, -2339)
 script = ExtResource("9_6m2tb")
 is_oneshot = true
 is_automatic = true
 dialogue_script = Array[ExtResource("10_m6pd1")]([SubResource("Resource_e3avo"), SubResource("Resource_rt2ho"), SubResource("Resource_d1h71"), SubResource("Resource_mr5vv")])
-canvas = NodePath("../../InteractionLayer")
+canvas = NodePath("../../../InteractionLayer")
 area = NodePath("Area2D")
 
-[node name="Area2D" type="Area2D" parent="Interactions/BeginningCutscene" unique_id=2124693503]
+[node name="Area2D" type="Area2D" parent="Interactions/cutscenes/BeginningCutscene" unique_id=2124693503]
+position = Vector2(12, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/BeginningCutscene/Area2D" unique_id=1414500275]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/cutscenes/BeginningCutscene/Area2D" unique_id=1414500275]
+position = Vector2(-427, -761)
 shape = SubResource("CircleShape2D_ln4xa")
 
-[node name="BeginningCutscene2" type="Node2D" parent="Interactions" unique_id=1584297953 node_paths=PackedStringArray("canvas", "area")]
+[node name="BeginningCutscene2" type="Node2D" parent="Interactions/cutscenes" unique_id=1584297953 node_paths=PackedStringArray("canvas", "area")]
 position = Vector2(1559, -305)
 script = ExtResource("9_6m2tb")
 is_oneshot = true
 is_automatic = true
 dialogue_script = Array[ExtResource("10_m6pd1")]([SubResource("Resource_m6pd1"), SubResource("Resource_ttc7n"), SubResource("Resource_6m2tb"), SubResource("Resource_02ipk")])
-canvas = NodePath("../../InteractionLayer")
+canvas = NodePath("../../../InteractionLayer")
 area = NodePath("Area2D")
 
-[node name="Area2D" type="Area2D" parent="Interactions/BeginningCutscene2" unique_id=1181619416]
+[node name="Area2D" type="Area2D" parent="Interactions/cutscenes/BeginningCutscene2" unique_id=1181619416]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/BeginningCutscene2/Area2D" unique_id=344521546]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/cutscenes/BeginningCutscene2/Area2D" unique_id=344521546]
 position = Vector2(10, -616)
 shape = SubResource("RectangleShape2D_6m2tb")
 
-[node name="BeginningCutscene3" type="Node2D" parent="Interactions" unique_id=453214101 node_paths=PackedStringArray("canvas", "area")]
+[node name="BeginningCutscene3" type="Node2D" parent="Interactions/cutscenes" unique_id=453214101 node_paths=PackedStringArray("canvas", "area")]
 position = Vector2(1543, 296)
 script = ExtResource("9_6m2tb")
 is_oneshot = true
 is_automatic = true
 dialogue_script = Array[ExtResource("10_m6pd1")]([SubResource("Resource_m8maq"), SubResource("Resource_sk66s")])
-canvas = NodePath("../../InteractionLayer")
+canvas = NodePath("../../../InteractionLayer")
 area = NodePath("Area2D")
 
-[node name="Area2D" type="Area2D" parent="Interactions/BeginningCutscene3" unique_id=53794473]
+[node name="Area2D" type="Area2D" parent="Interactions/cutscenes/BeginningCutscene3" unique_id=53794473]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/BeginningCutscene3/Area2D" unique_id=2092845716]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/cutscenes/BeginningCutscene3/Area2D" unique_id=2092845716]
 position = Vector2(10, -616)
 shape = SubResource("RectangleShape2D_6m2tb")
 
-[node name="Cutscene1" type="Node2D" parent="Interactions" unique_id=1122058719 node_paths=PackedStringArray("canvas", "area")]
+[node name="Cutscene1" type="Node2D" parent="Interactions/cutscenes" unique_id=1122058719 node_paths=PackedStringArray("canvas", "area")]
 script = ExtResource("9_6m2tb")
 is_oneshot = true
 is_automatic = true
 dialogue_script = Array[ExtResource("10_m6pd1")]([SubResource("Resource_ny2g4"), SubResource("Resource_vbklt")])
-canvas = NodePath("../../InteractionLayer")
+canvas = NodePath("../../../InteractionLayer")
 area = NodePath("Area2D")
 
-[node name="Area2D" type="Area2D" parent="Interactions/Cutscene1" unique_id=1404942299]
+[node name="Area2D" type="Area2D" parent="Interactions/cutscenes/Cutscene1" unique_id=1404942299]
 position = Vector2(1544.3232, 1364.8458)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/Cutscene1/Area2D" unique_id=1384572572]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/cutscenes/Cutscene1/Area2D" unique_id=1384572572]
 position = Vector2(-14.323242, 8.154175)
 shape = SubResource("RectangleShape2D_ny2g4")
 
-[node name="Cutscene2" type="Node2D" parent="Interactions" unique_id=43692477 node_paths=PackedStringArray("canvas", "area")]
+[node name="Cutscene2" type="Node2D" parent="Interactions/cutscenes" unique_id=43692477 node_paths=PackedStringArray("canvas", "area")]
 position = Vector2(1492.0864, 4812.361)
 script = ExtResource("9_6m2tb")
 is_oneshot = true
 is_automatic = true
 dialogue_script = Array[ExtResource("10_m6pd1")]([SubResource("Resource_u6wks"), SubResource("Resource_oefst"), SubResource("Resource_v6sip")])
-canvas = NodePath("../../InteractionLayer")
+canvas = NodePath("../../../InteractionLayer")
 area = NodePath("Area2D")
 
-[node name="Area2D" type="Area2D" parent="Interactions/Cutscene2" unique_id=1303837372]
+[node name="Area2D" type="Area2D" parent="Interactions/cutscenes/Cutscene2" unique_id=1303837372]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/Cutscene2/Area2D" unique_id=130423880]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/cutscenes/Cutscene2/Area2D" unique_id=130423880]
 position = Vector2(55.68518, 15.63916)
 shape = SubResource("RectangleShape2D_vbklt")
 
-[node name="Cutscene3" type="Node2D" parent="Interactions" unique_id=785283270 node_paths=PackedStringArray("canvas", "area")]
+[node name="Cutscene3" type="Node2D" parent="Interactions/cutscenes" unique_id=785283270 node_paths=PackedStringArray("canvas", "area")]
 position = Vector2(-1812.7144, 1295.1984)
 script = ExtResource("9_6m2tb")
 is_oneshot = true
 is_automatic = true
 dialogue_script = Array[ExtResource("10_m6pd1")]([SubResource("Resource_vigxa"), SubResource("Resource_m8i7a")])
-canvas = NodePath("../../InteractionLayer")
+canvas = NodePath("../../../InteractionLayer")
 area = NodePath("Area2D")
 
-[node name="Area2D" type="Area2D" parent="Interactions/Cutscene3" unique_id=940686449]
+[node name="Area2D" type="Area2D" parent="Interactions/cutscenes/Cutscene3" unique_id=940686449]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/Cutscene3/Area2D" unique_id=1742490427]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/cutscenes/Cutscene3/Area2D" unique_id=1742490427]
 position = Vector2(23.714355, -4.6983643)
 shape = SubResource("RectangleShape2D_u6wks")
 
-[node name="Cutscene4" type="Node2D" parent="Interactions" unique_id=145948756 node_paths=PackedStringArray("canvas", "area")]
+[node name="Cutscene4" type="Node2D" parent="Interactions/cutscenes" unique_id=145948756 node_paths=PackedStringArray("canvas", "area")]
 position = Vector2(-8208.547, 4103.9297)
 script = ExtResource("9_6m2tb")
 is_oneshot = true
 is_automatic = true
 dialogue_script = Array[ExtResource("10_m6pd1")]([SubResource("Resource_v4stq"), SubResource("Resource_ajx6w")])
-canvas = NodePath("../../InteractionLayer")
+canvas = NodePath("../../../InteractionLayer")
 area = NodePath("Area2D")
 
-[node name="Area2D" type="Area2D" parent="Interactions/Cutscene4" unique_id=57445216]
+[node name="Area2D" type="Area2D" parent="Interactions/cutscenes/Cutscene4" unique_id=57445216]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/Cutscene4/Area2D" unique_id=914249143]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/cutscenes/Cutscene4/Area2D" unique_id=914249143]
 position = Vector2(136.54688, -1489.9297)
 shape = SubResource("RectangleShape2D_oefst")
 
-[node name="Cutscene5" type="Node2D" parent="Interactions" unique_id=1592003451 node_paths=PackedStringArray("canvas", "area")]
+[node name="Cutscene5" type="Node2D" parent="Interactions/cutscenes" unique_id=1592003451 node_paths=PackedStringArray("canvas", "area")]
 position = Vector2(-5840.636, 5383.4497)
 script = ExtResource("9_6m2tb")
 is_automatic = true
 needed_items = Array[StringName]([&"Storage room code"])
 dialogue_script = Array[ExtResource("10_m6pd1")]([SubResource("Resource_0ikon")])
 rejected_script = Array[ExtResource("10_m6pd1")]([SubResource("Resource_fds68")])
-canvas = NodePath("../../InteractionLayer")
+canvas = NodePath("../../../InteractionLayer")
 area = NodePath("Area2D")
 
-[node name="Area2D" type="Area2D" parent="Interactions/Cutscene5" unique_id=596637515]
+[node name="Area2D" type="Area2D" parent="Interactions/cutscenes/Cutscene5" unique_id=596637515]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/Cutscene5/Area2D" unique_id=679850384]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/cutscenes/Cutscene5/Area2D" unique_id=679850384]
 position = Vector2(168.63623, 238.5503)
 shape = SubResource("RectangleShape2D_v6sip")
 
-[node name="end_cutscene" type="Node2D" parent="Interactions" unique_id=1148922670 node_paths=PackedStringArray("canvas", "area")]
+[node name="Cutscene7" type="Node2D" parent="Interactions/cutscenes" unique_id=665278773 node_paths=PackedStringArray("canvas", "area")]
+position = Vector2(-4088.5662, -525.32336)
+script = ExtResource("9_6m2tb")
+is_automatic = true
+dialogue_script = Array[ExtResource("10_m6pd1")]([SubResource("Resource_7cd3f")])
+canvas = NodePath("../../../InteractionLayer")
+area = NodePath("Area2D")
+
+[node name="Area2D" type="Area2D" parent="Interactions/cutscenes/Cutscene7" unique_id=1609475869]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/cutscenes/Cutscene7/Area2D" unique_id=134625913]
+position = Vector2(-12.433838, 24.823364)
+shape = SubResource("RectangleShape2D_tblxf")
+
+[node name="end_cutscene" type="Node2D" parent="Interactions/cutscenes" unique_id=1148922670 node_paths=PackedStringArray("canvas", "area")]
 position = Vector2(-5605.3037, 8654.625)
 script = ExtResource("9_6m2tb")
 is_oneshot = true
 is_automatic = true
 dialogue_script = Array[ExtResource("10_m6pd1")]([SubResource("Resource_0rlxo"), SubResource("Resource_by072"), SubResource("Resource_ecknr"), SubResource("Resource_vdeuo"), SubResource("Resource_0vvho"), SubResource("Resource_tblxf")])
-canvas = NodePath("../../InteractionLayer")
+canvas = NodePath("../../../InteractionLayer")
 area = NodePath("Area2D")
 
-[node name="Area2D" type="Area2D" parent="Interactions/end_cutscene" unique_id=1175255211]
+[node name="Area2D" type="Area2D" parent="Interactions/cutscenes/end_cutscene" unique_id=1175255211]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/end_cutscene/Area2D" unique_id=825003051]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/cutscenes/end_cutscene/Area2D" unique_id=825003051]
 position = Vector2(-71.69629, 26.375)
 shape = SubResource("RectangleShape2D_fykra")
 
-[node name="storage_door" parent="Interactions" unique_id=1753660230 node_paths=PackedStringArray("interactable") instance=ExtResource("13_ttc7n")]
+[node name="doors" type="Node2D" parent="Interactions" unique_id=1456249249]
+
+[node name="hall_door" parent="Interactions/doors" unique_id=1271753093 instance=ExtResource("13_ttc7n")]
+position = Vector2(-4077, -656.00006)
+rotation = 1.5707964
+
+[node name="storage_door_1" parent="Interactions/doors" unique_id=1753660230 node_paths=PackedStringArray("interactable") instance=ExtResource("13_ttc7n")]
 position = Vector2(-5616.0005, 5880)
 rotation = 1.5707964
-interactable = NodePath("../Cutscene5")
+interactable = NodePath("../../cutscenes/Cutscene5")
 
-[node name="Cutscene7" type="Node2D" parent="Interactions" unique_id=665278773 node_paths=PackedStringArray("canvas", "area")]
-position = Vector2(-4088.5662, -525.32336)
-script = ExtResource("9_6m2tb")
-is_automatic = true
-dialogue_script = Array[ExtResource("10_m6pd1")]([SubResource("Resource_7cd3f")])
-canvas = NodePath("../../InteractionLayer")
-area = NodePath("Area2D")
+[node name="storage_door_2" parent="Interactions/doors" unique_id=1932029655 node_paths=PackedStringArray("interactable") instance=ExtResource("13_ttc7n")]
+position = Vector2(-5608, 8991)
+rotation = 1.5707964
+scale = Vector2(1.75, 1.75)
+interactable = NodePath("../../cutscenes/Cutscene5")
 
-[node name="Area2D" type="Area2D" parent="Interactions/Cutscene7" unique_id=1609475869]
+[node name="bathroom_door" parent="Interactions/doors" unique_id=1653855837 instance=ExtResource("13_ttc7n")]
+position = Vector2(4670, 1314)
+scale = Vector2(1.25, 1.25)
+is_locked = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/Cutscene7/Area2D" unique_id=134625913]
-position = Vector2(-12.433838, 24.823364)
-shape = SubResource("RectangleShape2D_tblxf")
+[node name="ralph_bedroom_door" parent="Interactions/doors" unique_id=1644244449 instance=ExtResource("13_ttc7n")]
+position = Vector2(1547.0001, -1271)
+rotation = 1.5707964
+scale = Vector2(1.25, 1.25)
+is_locked = false
 
-[connection signal="accepted_script_finished" from="Interactions/end_cutscene" to="." method="_on_next_scene"]
+[node name="mum_bedroom_door" parent="Interactions/doors" unique_id=476282198 instance=ExtResource("13_ttc7n")]
+position = Vector2(1562.9999, 4425)
+rotation = 1.5707964
+scale = Vector2(1.25, 1.25)
+is_locked = false
+
+[node name="main_area_door" parent="Interactions/doors" unique_id=1551199029 instance=ExtResource("13_ttc7n")]
+position = Vector2(-1587.0001, 1327.0001)
+scale = Vector2(1.25, 1.25)
+is_locked = false
+
+[node name="living_room_door_1" parent="Interactions/doors" unique_id=1172954901 instance=ExtResource("13_ttc7n")]
+position = Vector2(-4677, 4354)
+is_locked = false
+
+[node name="living_room_door_2" parent="Interactions/doors" unique_id=1650618627 instance=ExtResource("13_ttc7n")]
+position = Vector2(-3070.0002, 2934)
+rotation = 1.5707964
+scale = Vector2(1.563, 1.5)
+is_locked = false
+
+[node name="kitchen_door" parent="Interactions/doors" unique_id=966331924 instance=ExtResource("13_ttc7n")]
+position = Vector2(-6582.9995, 4389)
+scale = Vector2(1.25, 1.5)
+is_locked = false
+
+[node name="kitchen_dining_door" parent="Interactions/doors" unique_id=2097020233 instance=ExtResource("13_ttc7n")]
+position = Vector2(-8189, 2935.0002)
+rotation = 1.5707964
+is_locked = false
+
+[node name="dining_door" parent="Interactions/doors" unique_id=721885785 instance=ExtResource("13_ttc7n")]
+position = Vector2(-6580, 821)
+is_locked = false
+
+[node name="toilet_door" parent="Interactions/doors" unique_id=718034438 instance=ExtResource("13_ttc7n")]
+position = Vector2(-9672, 317)
+scale = Vector2(1.25, 1.3)
+is_locked = false
