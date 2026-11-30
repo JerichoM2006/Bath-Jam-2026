@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cpt1ipipn6u0h"]
+
+[ext_resource type="Texture2D" uid="uid://dqiv8b720yf7s" path="res://sprites/menu_background.png" id="1_j0t7f"]
+
+[node name="Menu" type="CanvasLayer" unique_id=810977407]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=287619315]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_j0t7f")

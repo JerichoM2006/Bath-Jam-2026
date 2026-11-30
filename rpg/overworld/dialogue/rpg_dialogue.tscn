@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://23vvwu3r2ghl" path="res://rpg/overworld/dialogue/dialogue_resource.gd" id="2_ylh6h"]
 [ext_resource type="Texture2D" uid="uid://dxa76ivpw6mxg" path="res://V1-hq.webp" id="3_0pwp3"]
 [ext_resource type="Texture2D" uid="uid://bmc7ddgsv3lxe" path="res://skeleton right.png" id="4_0pwp3"]
+[ext_resource type="FontFile" uid="uid://yc0qub8e1s20" path="res://OMORI_GAME2.ttf" id="7_e0qic"]
 
 [sub_resource type="Resource" id="Resource_263np"]
 script = ExtResource("2_ylh6h")
@@ -87,8 +88,10 @@ theme_override_constants/margin_bottom = 6
 [node name="Name" type="RichTextLabel" parent="DialogueMargin/DialogueBox/NameRow/NamePlate/NameMargin" unique_id=827196650]
 layout_mode = 2
 mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 40
-theme_override_font_sizes/bold_font_size = 40
+theme_override_fonts/normal_font = ExtResource("7_e0qic")
+theme_override_fonts/bold_font = ExtResource("7_e0qic")
+theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/bold_font_size = 50
 bbcode_enabled = true
 text = "[b]Suriya[/b]"
 fit_content = true
@@ -108,5 +111,7 @@ theme_override_constants/margin_bottom = 16
 
 [node name="DialogueText" type="RichTextLabel" parent="DialogueMargin/DialogueBox/PanelContainer/Margin" unique_id=339420297]
 layout_mode = 2
-theme_override_font_sizes/normal_font_size = 32
+theme_override_fonts/normal_font = ExtResource("7_e0qic")
+theme_override_fonts/bold_font = ExtResource("7_e0qic")
+theme_override_font_sizes/normal_font_size = 40
 text = "Suriya needed to see if he could reach his lecture in time"

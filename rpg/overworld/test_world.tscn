@@ -2,6 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://3lsfgwuwijye" path="res://shaders/encounter.gdshader" id="2_1o3xr"]
 [ext_resource type="Script" uid="uid://c7b2nr5e101d3" path="res://rpg/overworld/interactable.gd" id="3_q3fcb"]
+[ext_resource type="PackedScene" uid="uid://qg4o3fekj5ci" path="res://rpg/overworld/ui/interaction_layer.tscn" id="3_rorg4"]
 [ext_resource type="Script" uid="uid://23vvwu3r2ghl" path="res://rpg/overworld/dialogue/dialogue_resource.gd" id="4_sd0uy"]
 [ext_resource type="Texture2D" uid="uid://dxa76ivpw6mxg" path="res://V1-hq.webp" id="5_k5eov"]
 [ext_resource type="PackedScene" uid="uid://dxp344de4yrsl" path="res://rpg/overworld/player/player.tscn" id="5_sd0uy"]
@@ -94,23 +95,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="InteractionLayer" type="CanvasLayer" parent="." unique_id=1518936534]
-
-[node name="Label" type="Label" parent="InteractionLayer" unique_id=1099421541]
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.95
-anchor_right = 0.5
-anchor_bottom = 0.95
-offset_left = -74.0
-offset_top = -23.0
-offset_right = 74.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_font_sizes/font_size = 50
-text = "Press 'E' to interact"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="InteractionLayer" parent="." unique_id=546284872 instance=ExtResource("3_rorg4")]
 
 [node name="StatsLayer" type="CanvasLayer" parent="." unique_id=345987929 node_paths=PackedStringArray("health_bar", "sanity_bar", "portrait", "hurt_material")]
 script = ExtResource("9_autp6")

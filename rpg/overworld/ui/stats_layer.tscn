@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://rg4moplph3dm"]
+
+[ext_resource type="Script" uid="uid://b6e1sguswfr74" path="res://rpg/overworld/player/stats_overworld.gd" id="1_6hrka"]
+[ext_resource type="Texture2D" uid="uid://dr077jnyvvsxv" path="res://sprites/ralph/normal_ralph_portrait.PNG" id="2_r3bhd"]
+[ext_resource type="Texture2D" uid="uid://bmc7ddgsv3lxe" path="res://skeleton right.png" id="3_5r104"]
+[ext_resource type="FontFile" uid="uid://yc0qub8e1s20" path="res://OMORI_GAME2.ttf" id="4_r3bhd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rorg4"]
+bg_color = Color(0.5333242, 1.0949746e-06, 2.8878452e-07, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8mp1a"]
+bg_color = Color(1.540184e-06, 0, 0.5015642, 1)
+
+[node name="StatsLayer" type="CanvasLayer" unique_id=1181645923 node_paths=PackedStringArray("health_bar", "sanity_bar", "portrait")]
+script = ExtResource("1_6hrka")
+health_bar = NodePath("OptionsLayer/PortraitPanel/PanelContainer/HBoxContainer/MarginContainer/StatsBox/HealthRow/HealthBar")
+sanity_bar = NodePath("OptionsLayer/PortraitPanel/PanelContainer/HBoxContainer/MarginContainer/StatsBox/SanityRow/SanityBar")
+portrait = NodePath("OptionsLayer/PortraitPanel/PanelContainer/HBoxContainer/Portrait")
+normal_sprite = ExtResource("2_r3bhd")
+low_health_sprite = ExtResource("2_r3bhd")
+low_sanity_sprite = ExtResource("2_r3bhd")
+
+[node name="OptionsLayer" type="Control" parent="." unique_id=738053699]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PortraitPanel" type="MarginContainer" parent="OptionsLayer" unique_id=1672625082]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 220.0
+grow_horizontal = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 1350
+theme_override_constants/margin_bottom = 100
+
+[node name="PanelContainer" type="PanelContainer" parent="OptionsLayer/PortraitPanel" unique_id=402335912]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="OptionsLayer/PortraitPanel/PanelContainer" unique_id=1575698574]
+layout_mode = 2
+
+[node name="Portrait" type="TextureRect" parent="OptionsLayer/PortraitPanel/PanelContainer/HBoxContainer" unique_id=1128286587]
+layout_mode = 2
+texture = ExtResource("3_5r104")
+expand_mode = 3
+stretch_mode = 5
+flip_h = true
+
+[node name="MarginContainer" type="MarginContainer" parent="OptionsLayer/PortraitPanel/PanelContainer/HBoxContainer" unique_id=122597644]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 25
+
+[node name="StatsBox" type="VBoxContainer" parent="OptionsLayer/PortraitPanel/PanelContainer/HBoxContainer/MarginContainer" unique_id=229494562]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 25
+
+[node name="HealthRow" type="HBoxContainer" parent="OptionsLayer/PortraitPanel/PanelContainer/HBoxContainer/MarginContainer/StatsBox" unique_id=2028062035]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 15
+
+[node name="HealthLabel" type="Label" parent="OptionsLayer/PortraitPanel/PanelContainer/HBoxContainer/MarginContainer/StatsBox/HealthRow" unique_id=2061222348]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_r3bhd")
+theme_override_font_sizes/font_size = 35
+text = "HP"
+
+[node name="HealthBar" type="ProgressBar" parent="OptionsLayer/PortraitPanel/PanelContainer/HBoxContainer/MarginContainer/StatsBox/HealthRow" unique_id=1827659451]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_styles/fill = SubResource("StyleBoxFlat_rorg4")
+value = 100.0
+show_percentage = false
+
+[node name="SanityRow" type="HBoxContainer" parent="OptionsLayer/PortraitPanel/PanelContainer/HBoxContainer/MarginContainer/StatsBox" unique_id=1947436607]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 15
+
+[node name="SanityLabel" type="Label" parent="OptionsLayer/PortraitPanel/PanelContainer/HBoxContainer/MarginContainer/StatsBox/SanityRow" unique_id=655410405]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_r3bhd")
+theme_override_font_sizes/font_size = 35
+text = "SANITY"
+
+[node name="SanityBar" type="ProgressBar" parent="OptionsLayer/PortraitPanel/PanelContainer/HBoxContainer/MarginContainer/StatsBox/SanityRow" unique_id=266539015]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_styles/fill = SubResource("StyleBoxFlat_8mp1a")
+value = 100.0
+show_percentage = false
