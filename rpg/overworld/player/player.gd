@@ -6,6 +6,7 @@ extends CharacterBody2D
 @export var player_sprite: AnimatedSprite2D
 @export var static_material: ColorRect
 @export var stats_overworld: StatsOverworld
+@export var audio: AudioStreamPlayer
 
 @export_group("Sounds")
 @export var overworld_music: AudioStream
@@ -13,7 +14,7 @@ extends CharacterBody2D
 @export var encounter_sound: AudioStream
 
 @export_group("Parameters")
-@export var speed: float = 300.0
+@export var speed: float = 500.0
 
 @export_group("Testing")
 @export var items: Array[StringName]
@@ -23,6 +24,7 @@ var _current_direction: Vector2 = Vector2.DOWN
 func _ready() -> void:
 	MusicManager.play_music(overworld_music)
 	static_material.visible = false
+	audio.volume_db = -60.0
 
 func _process(_delta: float) -> void:
 	_process_inventory()
@@ -46,7 +48,9 @@ func _movement() -> void:
 	var direction := Vector2(direction_x, direction_y).normalized()
 	if direction:
 		velocity = direction * speed
+		audio.volume_db = 0.0
 	else:
+		audio.volume_db = -60.0
 		velocity = velocity.move_toward(Vector2.ZERO, speed)
 	
 	move_and_slide()

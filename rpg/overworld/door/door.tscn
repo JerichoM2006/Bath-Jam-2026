@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d1sohi4g6r7nj" path="res://rpg/overworld/door/door.gd" id="1_2ivab"]
 [ext_resource type="Texture2D" uid="uid://gt0edc65ji83" path="res://sprites/door_spritesheet.png" id="2_u1ebn"]
+[ext_resource type="AudioStream" uid="uid://cw1ht52r030o5" path="res://sfx/DoorOpeningSFX.wav" id="3_2ivab"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_snpfm"]
 atlas = ExtResource("2_u1ebn")
@@ -59,12 +60,13 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ln4xa"]
 size = Vector2(84, 772)
 
-[node name="Door" type="Node2D" unique_id=1271753093 node_paths=PackedStringArray("animated_sprite", "static_body")]
+[node name="Door" type="Node2D" unique_id=1271753093 node_paths=PackedStringArray("animated_sprite", "static_body", "audio")]
 scale = Vector2(1.25, 1.4)
 script = ExtResource("1_2ivab")
 is_locked = true
 animated_sprite = NodePath("AnimatedSprite2D")
 static_body = NodePath("StaticBody2D")
+audio = NodePath("AudioStreamPlayer")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=611972739]
 position = Vector2(-154, 0)
@@ -80,3 +82,6 @@ collision_mask = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=103148987]
 position = Vector2(2, 5)
 shape = SubResource("RectangleShape2D_ln4xa")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=728558622]
+stream = ExtResource("3_2ivab")
