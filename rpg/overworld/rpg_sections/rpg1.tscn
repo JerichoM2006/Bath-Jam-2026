@@ -97,7 +97,7 @@ radius = 301.00165
 script = ExtResource("10_m6pd1")
 sprite = ExtResource("11_ttc7n")
 name = "Ralph"
-dialgoue = "Where is everyone?"
+dialgoue = "Where is she?"
 metadata/_custom_type_script = "uid://23vvwu3r2ghl"
 
 [sub_resource type="Resource" id="Resource_ttc7n"]
@@ -116,7 +116,7 @@ metadata/_custom_type_script = "uid://23vvwu3r2ghl"
 script = ExtResource("10_m6pd1")
 sprite = ExtResource("11_ttc7n")
 name = "Ralph"
-dialgoue = "The ship warning is so loud. I need to go to the escape pods."
+dialgoue = "I need to find mum first. Her room should be just across the hall."
 metadata/_custom_type_script = "uid://23vvwu3r2ghl"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6m2tb"]
@@ -133,8 +133,83 @@ metadata/_custom_type_script = "uid://23vvwu3r2ghl"
 script = ExtResource("10_m6pd1")
 sprite = ExtResource("12_m6pd1")
 name = "Ralph"
-dialgoue = "A wrench. I can use it as self defence."
+dialgoue = "A wrench. It might come in handy. Kinda reminds me of dad."
 metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="Resource" id="Resource_ny2g4"]
+script = ExtResource("10_m6pd1")
+sprite = ExtResource("11_ttc7n")
+name = "Ralph"
+dialgoue = "What... What is that?"
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="Resource" id="Resource_vbklt"]
+script = ExtResource("10_m6pd1")
+sprite = ExtResource("11_ttc7n")
+name = "Ralph"
+dialgoue = "I hope that it hasn't hurt mum..."
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ny2g4"]
+size = Vector2(716, 705.00006)
+
+[sub_resource type="Resource" id="Resource_u6wks"]
+script = ExtResource("10_m6pd1")
+sprite = ExtResource("11_ttc7n")
+name = "Ralph"
+dialgoue = "Mum! Mum where are you?!"
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="Resource" id="Resource_oefst"]
+script = ExtResource("10_m6pd1")
+sprite = ExtResource("11_ttc7n")
+name = "Ralph"
+dialgoue = "I guess she's not here..."
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="Resource" id="Resource_v6sip"]
+script = ExtResource("10_m6pd1")
+sprite = ExtResource("11_ttc7n")
+name = "Ralph"
+dialgoue = "Maybe she's getting food from the kitchen to bring with us?"
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vbklt"]
+size = Vector2(866.4568, 658.63916)
+
+[sub_resource type="Resource" id="Resource_vigxa"]
+script = ExtResource("10_m6pd1")
+sprite = ExtResource("11_ttc7n")
+name = "Ralph"
+dialgoue = "Mum! Mum where are y-"
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="Resource" id="Resource_m8i7a"]
+script = ExtResource("10_m6pd1")
+sprite = ExtResource("11_ttc7n")
+name = "Ralph"
+dialgoue = "Oh no, there's more of them!"
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u6wks"]
+size = Vector2(620, 849.00006)
+
+[sub_resource type="Resource" id="Resource_v4stq"]
+script = ExtResource("10_m6pd1")
+sprite = ExtResource("11_ttc7n")
+name = "Ralph"
+dialgoue = "Mum?! Are you in here?"
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="Resource" id="Resource_ajx6w"]
+script = ExtResource("10_m6pd1")
+sprite = ExtResource("11_ttc7n")
+name = "Ralph"
+dialgoue = "She's not here...She must be in the storage room, preparing the escape pods."
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oefst"]
+size = Vector2(2362, 5774)
 
 [node name="TestWorld" type="Node2D" unique_id=390283281]
 
@@ -180,7 +255,7 @@ tile_map_data = PackedByteArray("AAABAAEAAAADAAIAAAAAAAEAAAADAAIAAAD//wEAAAADAAI
 tile_set = ExtResource("5_drytf")
 
 [node name="Player" parent="." unique_id=1421648187 node_paths=PackedStringArray("static_material", "stats_overworld") instance=ExtResource("7_emax8")]
-position = Vector2(1542, -2380)
+position = Vector2(-5254.335, 959.9907)
 static_material = NodePath("../Shaders/StaticEffect")
 stats_overworld = NodePath("../StatsLayer")
 speed = 800.0
@@ -262,3 +337,63 @@ area = NodePath("Area2D")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/BeginningCutscene3/Area2D" unique_id=2092845716]
 position = Vector2(10, -616)
 shape = SubResource("RectangleShape2D_6m2tb")
+
+[node name="Cutscene1" type="Node2D" parent="Interactions" unique_id=1122058719 node_paths=PackedStringArray("canvas", "area")]
+script = ExtResource("9_6m2tb")
+is_oneshot = true
+is_automatic = true
+dialogue_script = Array[ExtResource("10_m6pd1")]([SubResource("Resource_ny2g4"), SubResource("Resource_vbklt")])
+canvas = NodePath("../../InteractionLayer")
+area = NodePath("Area2D")
+
+[node name="Area2D" type="Area2D" parent="Interactions/Cutscene1" unique_id=1404942299]
+position = Vector2(1544.3232, 1364.8458)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/Cutscene1/Area2D" unique_id=1384572572]
+position = Vector2(-14.323242, 8.154175)
+shape = SubResource("RectangleShape2D_ny2g4")
+
+[node name="Cutscene2" type="Node2D" parent="Interactions" unique_id=43692477 node_paths=PackedStringArray("canvas", "area")]
+position = Vector2(1492.0864, 4812.361)
+script = ExtResource("9_6m2tb")
+is_oneshot = true
+is_automatic = true
+dialogue_script = Array[ExtResource("10_m6pd1")]([SubResource("Resource_u6wks"), SubResource("Resource_oefst"), SubResource("Resource_v6sip")])
+canvas = NodePath("../../InteractionLayer")
+area = NodePath("Area2D")
+
+[node name="Area2D" type="Area2D" parent="Interactions/Cutscene2" unique_id=1303837372]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/Cutscene2/Area2D" unique_id=130423880]
+position = Vector2(55.68518, 15.63916)
+shape = SubResource("RectangleShape2D_vbklt")
+
+[node name="Cutscene3" type="Node2D" parent="Interactions" unique_id=785283270 node_paths=PackedStringArray("canvas", "area")]
+position = Vector2(-1812.7144, 1295.1984)
+script = ExtResource("9_6m2tb")
+is_oneshot = true
+is_automatic = true
+dialogue_script = Array[ExtResource("10_m6pd1")]([SubResource("Resource_vigxa"), SubResource("Resource_m8i7a")])
+canvas = NodePath("../../InteractionLayer")
+area = NodePath("Area2D")
+
+[node name="Area2D" type="Area2D" parent="Interactions/Cutscene3" unique_id=940686449]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/Cutscene3/Area2D" unique_id=1742490427]
+position = Vector2(23.714355, -4.6983643)
+shape = SubResource("RectangleShape2D_u6wks")
+
+[node name="Cutscene4" type="Node2D" parent="Interactions" unique_id=145948756 node_paths=PackedStringArray("canvas", "area")]
+position = Vector2(-8208.547, 4103.9297)
+script = ExtResource("9_6m2tb")
+is_oneshot = true
+is_automatic = true
+dialogue_script = Array[ExtResource("10_m6pd1")]([SubResource("Resource_v4stq"), SubResource("Resource_ajx6w")])
+canvas = NodePath("../../InteractionLayer")
+area = NodePath("Area2D")
+
+[node name="Area2D" type="Area2D" parent="Interactions/Cutscene4" unique_id=57445216]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/Cutscene4/Area2D" unique_id=914249143]
+position = Vector2(136.54688, -1489.9297)
+shape = SubResource("RectangleShape2D_oefst")
