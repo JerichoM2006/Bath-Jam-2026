@@ -15,6 +15,10 @@ func get_slot_node(slot: Slot) -> TextureRect:
 		_: return character_middle
 
 func show_character(slot: Slot, tex: Texture2D) -> void:
+	if not tex:
+		exit(slot)
+		return
+	
 	var parsed_slot: TextureRect = get_slot_node(slot)
 	parsed_slot.texture = tex
 	parsed_slot.size = tex.get_size()
@@ -26,6 +30,7 @@ func show_character(slot: Slot, tex: Texture2D) -> void:
 
 func enter(slot: Slot) -> void:
 	var sprite: TextureRect = get_slot_node(slot)
+	
 	sprite.modulate.a = 0.0
 	var start_x := sprite.position.x - 60
 	var end_x := sprite.position.x
@@ -38,3 +43,4 @@ func exit(slot: Slot) -> void:
 	var sprite: TextureRect = get_slot_node(slot)
 	var t := create_tween()
 	t.tween_property(sprite, "modulate:a", 0.0, 0.25)
+	sprite.texture = null

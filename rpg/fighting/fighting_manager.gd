@@ -20,12 +20,14 @@ func _ready() -> void:
 	for enemy in enemy_resources:
 		enemy_manager.add_enemy(enemy)
 	
-	enemy_manager.default_sprite = enemy_resources[0].sprite
-	options_manager.enemy = enemy_manager.enemies[0]
+	if enemy_manager.enemies.size():
+		enemy_manager.default_sprite = enemy_resources[0].sprite
+		options_manager.enemy = enemy_manager.enemies[0]
+		_enemy_attk = enemy_manager.enemies[0].attacks.pick_random()
 	
-	_enemy_attk = enemy_manager.enemies[0].attacks.pick_random()
 	await get_tree().create_timer(1.0).timeout
-	enemy_manager.enemies[0].spirte.texture = _enemy_attk.sprite
+	if enemy_manager.enemies.size():
+		enemy_manager.enemies[0].spirte.texture = _enemy_attk.sprite
 
 func _on_options_panel_on_player_attack(type: OptionAttack, target: Enemy) -> void:
 	if target != null:

@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://dawg0thh0143w"]
+
+[ext_resource type="Shader" uid="uid://ji3xohar3ufw" path="res://shaders/low_health_shader.gdshader" id="1_wlyxv"]
+[ext_resource type="Shader" uid="uid://3lsfgwuwijye" path="res://shaders/encounter.gdshader" id="2_8c165"]
+[ext_resource type="PackedScene" uid="uid://qg4o3fekj5ci" path="res://rpg/overworld/ui/interaction_layer.tscn" id="3_j2j3n"]
+[ext_resource type="PackedScene" uid="uid://rg4moplph3dm" path="res://rpg/overworld/ui/stats_layer.tscn" id="4_4e4re"]
+[ext_resource type="PackedScene" uid="uid://dxp344de4yrsl" path="res://rpg/overworld/player/player.tscn" id="5_p6rnf"]
+[ext_resource type="Script" uid="uid://b3g3027eel5jl" path="res://rpg/overworld/boss_start.gd" id="6_mmu0c"]
+[ext_resource type="Script" uid="uid://d27rw8lu3sj2x" path="res://rpg/fighting/enemy/attack_resource.gd" id="7_4e4re"]
+[ext_resource type="Texture2D" uid="uid://bi3mhi1yk6wig" path="res://sprites/enemies/boss/mum_corrupted_black.png" id="8_mmu0c"]
+[ext_resource type="Script" uid="uid://dyfd8gnh0riq1" path="res://rpg/fighting/enemy/enemy_resource.gd" id="8_p6rnf"]
+[ext_resource type="PackedScene" uid="uid://b706p2m54lvc0" path="res://rpg/fighting/rpg_fighting.tscn" id="9_mmu0c"]
+[ext_resource type="Texture2D" uid="uid://b1g5ky2mtumjr" path="res://sprites/enemies/boss/mum_corrupted.png" id="10_n4ld2"]
+[ext_resource type="PackedScene" uid="uid://cpt1ipipn6u0h" path="res://menu/menu.tscn" id="12_n4ld2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n4ld2"]
+shader = ExtResource("1_wlyxv")
+shader_parameter/intensity = 0.5050000239875
+shader_parameter/wobble_strength = 0.006
+shader_parameter/aberration_strength = 0.012
+shader_parameter/heartbeat_speed = 1.4
+shader_parameter/glitch_amount = 0.5
+shader_parameter/grain_strength = 0.1
+shader_parameter/vignette_color = Color(0.3, 0, 0.05, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8liko"]
+shader = ExtResource("2_8c165")
+shader_parameter/intensity = 0.0
+shader_parameter/slice_count = 28.0
+shader_parameter/block_size = 18.0
+shader_parameter/split_strength = 0.04
+shader_parameter/glitch_fps = 14.0
+shader_parameter/end_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Resource" id="Resource_n4ld2"]
+script = ExtResource("7_4e4re")
+attack_amount = Vector2i(3, 5)
+attack_damage = Vector2i(5, 10)
+attack_sanity = Vector2i(1, 5)
+qte_duration = Vector2(1, 1.25)
+qte_delay = Vector2(1, 1.5)
+sprite = ExtResource("8_mmu0c")
+metadata/_custom_type_script = "uid://d27rw8lu3sj2x"
+
+[sub_resource type="Resource" id="Resource_wlyxv"]
+script = ExtResource("8_p6rnf")
+name = "Mum???"
+max_health = 200
+sprite = ExtResource("10_n4ld2")
+attacks = Array[ExtResource("7_4e4re")]([SubResource("Resource_n4ld2")])
+metadata/_custom_type_script = "uid://dyfd8gnh0riq1"
+
+[node name="Rpg3" type="Node2D" unique_id=1399097073]
+
+[node name="Shaders" type="CanvasLayer" parent="." unique_id=1972307504]
+layer = 100
+
+[node name="DamageEffect" type="ColorRect" parent="Shaders" unique_id=238720615]
+process_mode = 3
+material = SubResource("ShaderMaterial_n4ld2")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="StaticEffect" type="ColorRect" parent="Shaders" unique_id=1127240579]
+material = SubResource("ShaderMaterial_8liko")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="InteractionLayer" parent="." unique_id=546284872 instance=ExtResource("3_j2j3n")]
+visible = false
+
+[node name="StatsLayer" parent="." unique_id=1181645923 node_paths=PackedStringArray("hurt_material") instance=ExtResource("4_4e4re")]
+hurt_material = NodePath("../Shaders/DamageEffect")
+
+[node name="Player" parent="." unique_id=1421648187 node_paths=PackedStringArray("static_material", "stats_overworld") instance=ExtResource("5_p6rnf")]
+position = Vector2(8, 4)
+static_material = NodePath("../Shaders/StaticEffect")
+stats_overworld = NodePath("../StatsLayer")
+speed = 800.0
+
+[node name="BossStart" type="Node2D" parent="." unique_id=118157667]
+script = ExtResource("6_mmu0c")
+enemy_resource = SubResource("Resource_wlyxv")
+battle_scene = ExtResource("9_mmu0c")
+next_scene = ExtResource("12_n4ld2")

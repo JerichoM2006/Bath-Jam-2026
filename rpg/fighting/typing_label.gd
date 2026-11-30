@@ -26,7 +26,8 @@ func type_text(new_text: String, delay: float = -1.0) -> void:
 
 		if i < text.length() - 1:
 			var wait := typing_delay if delay < 0.0 else delay
-			await get_tree().create_timer(wait).timeout
+			if get_tree():
+				await get_tree().create_timer(wait).timeout
 			if my_id != _typing_id:
 				return
 

@@ -515,13 +515,13 @@ next = ExtResource("6_t3w03")
 metadata/_custom_type_script = "uid://ckjrhoh8xqqk8"
 
 [sub_resource type="Resource" id="Resource_ei6pp"]
-resource_name = "Choice:  / "
+resource_name = "Choice: Leave / Stay"
 script = ExtResource("7_jqnkl")
 choices = Array[ExtResource("4_70r1d")]([SubResource("Resource_ybqmc"), SubResource("Resource_y3rtv")])
 metadata/_custom_type_script = "uid://bw0hvjpainhie"
 
 [sub_resource type="Resource" id="Resource_rjtpd"]
-resource_name = "[1] Choice:  / "
+resource_name = "[1] Choice: Leave / Stay"
 script = ExtResource("1_m5wqm")
 commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_ei6pp")])
 metadata/_custom_type_script = "uid://2ll31v1lcvuq"

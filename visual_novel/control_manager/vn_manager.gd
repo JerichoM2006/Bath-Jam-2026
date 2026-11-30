@@ -6,6 +6,7 @@ extends CanvasLayer
 @export var character_manager: VNCharacterManager
 @export var choice_manager: VNChoiceManager
 @export var dialogue_manager: VNDialogueManager
+@export var music: AudioStream
 
 @export_group("Script")
 @export var vn_script: VNScript
@@ -16,6 +17,7 @@ var _script_id: int = 0
 
 func _ready() -> void:
 	choice_manager.choice_chosen.connect(new_script)
+	MusicManager.play_music(music)
 	
 	if not vn_script:
 		push_warning("WARNING::vn_manager.gd::_ready::No script")

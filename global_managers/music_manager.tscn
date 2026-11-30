@@ -9,6 +9,6 @@ primary_player = NodePath("PrimaryPlayer")
 secondary_player = NodePath("SecondaryPlayer")
 fading_time = 0.5
 
-[node name="PrimaryPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1031092644]
+[node name="PrimaryPlayer" type="AudioStreamPlayer" parent="." unique_id=1947077229]
 
-[node name="SecondaryPlayer" type="AudioStreamPlayer2D" parent="." unique_id=104212130]
+[node name="SecondaryPlayer" type="AudioStreamPlayer" parent="." unique_id=38037189]
