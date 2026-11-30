@@ -4,7 +4,13 @@ extends CharacterBody2D
 @export_group("References")
 @export var inventory_prefab: PackedScene
 @export var player_sprite: AnimatedSprite2D
+@export var static_material: ColorRect
 @export var stats_overworld: StatsOverworld
+
+@export_group("Sounds")
+@export var overworld_music: AudioStream
+@export var fighting_music: AudioStream
+@export var encounter_sound: AudioStream
 
 @export_group("Parameters")
 @export var speed: float = 300.0
@@ -13,6 +19,9 @@ extends CharacterBody2D
 @export var items: Array[StringName]
 
 var _current_direction: Vector2 = Vector2.DOWN
+
+func _ready() -> void:
+	MusicManager.play_music(overworld_music)
 
 func _process(_delta: float) -> void:
 	_process_inventory()

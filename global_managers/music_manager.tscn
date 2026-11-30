@@ -3,9 +3,11 @@
 [ext_resource type="Script" uid="uid://dboa3iyu4gvkr" path="res://global_managers/music_manager.gd" id="1_c8jih"]
 
 [node name="MusicManager" type="Node2D" unique_id=1871564240 node_paths=PackedStringArray("primary_player", "secondary_player")]
+process_mode = 3
 script = ExtResource("1_c8jih")
 primary_player = NodePath("PrimaryPlayer")
 secondary_player = NodePath("SecondaryPlayer")
+fading_time = 0.5
 
 [node name="PrimaryPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1031092644]
 

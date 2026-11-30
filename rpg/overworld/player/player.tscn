@@ -2,7 +2,20 @@
 
 [ext_resource type="Script" uid="uid://bapiuuqup4yxw" path="res://rpg/overworld/player/player.gd" id="1_qtbl1"]
 [ext_resource type="PackedScene" uid="uid://cvmqp6p7i4nj0" path="res://rpg/overworld/inventory/inventory.tscn" id="2_fh6jj"]
+[ext_resource type="Shader" uid="uid://3lsfgwuwijye" path="res://shaders/encounter.gdshader" id="3_8h033"]
 [ext_resource type="Texture2D" uid="uid://3nylwvmsmtbg" path="res://sprites/ralph/ralph_overworld_spritesheet.png" id="3_fh6jj"]
+[ext_resource type="AudioStream" uid="uid://h3jgd3lnej75" path="res://music/IdleRPGMusic.wav" id="3_qtbl1"]
+[ext_resource type="AudioStream" uid="uid://bih0sx8h0dubc" path="res://music/RPGNormalFight.wav" id="4_cvn4y"]
+[ext_resource type="AudioStream" uid="uid://cju8jopfhrugs" path="res://music/FightEncounterSound.wav" id="4_m2f28"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a43n3"]
+shader = ExtResource("3_8h033")
+shader_parameter/intensity = 0.0
+shader_parameter/slice_count = 28.0
+shader_parameter/block_size = 18.0
+shader_parameter/split_strength = 0.04
+shader_parameter/glitch_fps = 14.0
+shader_parameter/end_color = Color(0, 0, 0, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_omu6a"]
 size = Vector2(110, 375)
@@ -176,6 +189,10 @@ collision_mask = 7
 script = ExtResource("1_qtbl1")
 inventory_prefab = ExtResource("2_fh6jj")
 player_sprite = NodePath("PlayerSprite")
+static_material = SubResource("ShaderMaterial_a43n3")
+overworld_music = ExtResource("3_qtbl1")
+fighting_music = ExtResource("4_cvn4y")
+encounter_sound = ExtResource("4_m2f28")
 speed = 500.0
 
 [node name="PlayerCollision" type="CollisionShape2D" parent="." unique_id=516895455]

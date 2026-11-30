@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://qy56hlcbo2mt"]
 
+[ext_resource type="Shader" uid="uid://3lsfgwuwijye" path="res://shaders/encounter.gdshader" id="2_1o3xr"]
 [ext_resource type="Script" uid="uid://c7b2nr5e101d3" path="res://rpg/overworld/interactable.gd" id="3_q3fcb"]
 [ext_resource type="Script" uid="uid://23vvwu3r2ghl" path="res://rpg/overworld/dialogue/dialogue_resource.gd" id="4_sd0uy"]
 [ext_resource type="Texture2D" uid="uid://dxa76ivpw6mxg" path="res://V1-hq.webp" id="5_k5eov"]
@@ -9,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://c30lsi1k5f50k" path="res://icon.svg" id="7_vbs3o"]
 [ext_resource type="TileSet" uid="uid://qoismc6pgyct" path="res://sprites/tilemap/ship_tileset.tres" id="8_7esc1"]
 [ext_resource type="Script" uid="uid://b6e1sguswfr74" path="res://rpg/overworld/player/stats_overworld.gd" id="9_autp6"]
+[ext_resource type="AudioStream" uid="uid://mbl3o3vn4pes" path="res://music/FightEncounterSound.wav" id="9_nyxgh"]
 [ext_resource type="Texture2D" uid="uid://dr077jnyvvsxv" path="res://sprites/ralph/normal_ralph_portrait.PNG" id="10_1o3xr"]
 [ext_resource type="Shader" uid="uid://ji3xohar3ufw" path="res://shaders/low_health_shader.gdshader" id="11_yb8rf"]
 
@@ -21,6 +23,15 @@ shader_parameter/heartbeat_speed = 1.4
 shader_parameter/glitch_amount = 0.5
 shader_parameter/grain_strength = 0.1
 shader_parameter/vignette_color = Color(0.3, 0, 0.05, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ln4xa"]
+shader = ExtResource("2_1o3xr")
+shader_parameter/intensity = 0.0
+shader_parameter/slice_count = 28.0
+shader_parameter/block_size = 18.0
+shader_parameter/split_strength = 0.04
+shader_parameter/glitch_fps = 14.0
+shader_parameter/end_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rorg4"]
 bg_color = Color(0.5333242, 1.0949746e-06, 2.8878452e-07, 1)
@@ -59,7 +70,7 @@ radius = 58.077534
 [sub_resource type="CircleShape2D" id="CircleShape2D_ln4xa"]
 radius = 240.20824
 
-[node name="TestWorld" type="Node2D" unique_id=390283281]
+[node name="TestWorld2" type="Node2D" unique_id=390283281]
 
 [node name="Shaders" type="CanvasLayer" parent="." unique_id=1308342231]
 layer = 100
@@ -73,6 +84,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="StaticEffect" type="ColorRect" parent="Shaders" unique_id=498365070]
+visible = false
+material = SubResource("ShaderMaterial_ln4xa")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="InteractionLayer" type="CanvasLayer" parent="." unique_id=1518936534]
 
@@ -203,9 +223,11 @@ position = Vector2(1141, -659)
 velocity = Vector2(-0.91571045, -0.15795617)
 patrol_path = NodePath("../Path2D")
 
-[node name="Player" parent="." unique_id=1421648187 node_paths=PackedStringArray("stats_overworld") instance=ExtResource("5_sd0uy")]
+[node name="Player" parent="." unique_id=1421648187 node_paths=PackedStringArray("static_material", "stats_overworld") instance=ExtResource("5_sd0uy")]
 position = Vector2(1, -6)
+static_material = NodePath("../Shaders/StaticEffect")
 stats_overworld = NodePath("../StatsLayer")
+encounter_sound = ExtResource("9_nyxgh")
 items = Array[StringName]([&"Mead"])
 
 [node name="Path2D" type="Path2D" parent="." unique_id=459106301]

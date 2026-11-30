@@ -14,6 +14,8 @@ func _ready() -> void:
 	current_player = primary_player
 
 func play_music(stream: AudioStream) -> void:
+	if current_player.stream == stream:
+		return
 	var next_player: AudioStreamPlayer2D = secondary_player if current_player == primary_player else primary_player
 	
 	if tween and tween.is_running():

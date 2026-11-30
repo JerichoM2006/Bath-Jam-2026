@@ -120,7 +120,17 @@ func _can_see_player() -> bool:
 func _start_fight() -> void:
 	starting_fight.emit()
 	get_tree().paused = true
-	await get_tree().create_timer(2.0).timeout
+	MusicManager.play_music(_player.encounter_sound)
+	
+	var length: float = _player.encounter_sound.get_length()
+	
+	_player.static_material.visible = true
+	var tween := create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS) 
+	tween.tween_property(_player.static_material.material, "shader_parameter/intensity", 1.0, length)
+	await MusicManager.current_player.finished
+	_player.static_material.material.set_shader_parameter("intensity", 0)
+	_player.static_material.visible = false
 	
 	var instance: FightingManager = battle_scene.instantiate()
 	instance.enemy_resources = enemy_resources
@@ -128,12 +138,14 @@ func _start_fight() -> void:
 	
 	get_tree().current_scene.add_child(instance)
 	
+	MusicManager.play_music(_player.fighting_music)
 	var battle_info: Array = await instance.battle_finished
 	get_tree().paused = false
 	
 	if battle_info[0]:
 		_player.stats_overworld.health_bar.value = battle_info[1]
 		_player.stats_overworld.sanity_bar.value = battle_info[2]
+		MusicManager.play_music(_player.overworld_music)
 		queue_free()
 	else:
 		get_tree().reload_current_scene()
