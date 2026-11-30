@@ -126,7 +126,8 @@ text = "Press 'E' to interact"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="StatsLayer" parent="." unique_id=1181645923 instance=ExtResource("2_yyopj")]
+[node name="StatsLayer" parent="." unique_id=1181645923 node_paths=PackedStringArray("hurt_material") instance=ExtResource("2_yyopj")]
+hurt_material = NodePath("../Shaders/DamageEffect")
 
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=40606667]
 visible = false
