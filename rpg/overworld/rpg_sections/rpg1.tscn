@@ -328,7 +328,7 @@ tile_map_data = PackedByteArray("AAABAAEAAAADAAIAAAAAAAEAAAADAAIAAAD//wEAAAADAAI
 tile_set = ExtResource("5_drytf")
 
 [node name="Player" parent="." unique_id=1421648187 node_paths=PackedStringArray("static_material", "stats_overworld") instance=ExtResource("7_emax8")]
-position = Vector2(-4094.4956, -174.10974)
+position = Vector2(1120, -3081)
 static_material = NodePath("../Shaders/StaticEffect")
 stats_overworld = NodePath("../StatsLayer")
 speed = 800.0
@@ -379,8 +379,10 @@ canvas = NodePath("../../../InteractionLayer")
 area = NodePath("Area2D")
 
 [node name="Area2D" type="Area2D" parent="Interactions/cutscenes/BeginningCutscene" unique_id=2124693503]
+position = Vector2(12, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/cutscenes/BeginningCutscene/Area2D" unique_id=1414500275]
+position = Vector2(-427, -761)
 shape = SubResource("CircleShape2D_ln4xa")
 
 [node name="BeginningCutscene2" type="Node2D" parent="Interactions/cutscenes" unique_id=1584297953 node_paths=PackedStringArray("canvas", "area")]

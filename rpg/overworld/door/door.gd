@@ -10,6 +10,7 @@ func _ready() -> void:
 	if is_locked:
 		animated_sprite.play("close")
 	else:
+		static_body.queue_free()
 		animated_sprite.play("open")
 	
 	if interactable:
