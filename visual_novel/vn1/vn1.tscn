@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cn2w0uuj1s84f" path="res://visual_novel/control_manager/vn_choice_manager.gd" id="5_55xyx"]
 [ext_resource type="PackedScene" uid="uid://b7in4pn0x36ga" path="res://visual_novel/choice/choice.tscn" id="6_tf0wj"]
 [ext_resource type="Script" uid="uid://dm7vyitvtx1k1" path="res://visual_novel/control_manager/vn_dialogue_manager.gd" id="7_hi1yr"]
+[ext_resource type="FontFile" uid="uid://yc0qub8e1s20" path="res://OMORI_GAME2.ttf" id="8_01xll"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e3avo"]
 bg_color = Color(0, 0, 0, 1)
@@ -224,8 +225,10 @@ theme_override_constants/margin_bottom = 6
 [node name="Name" type="RichTextLabel" parent="DialogueLayer/DialogueBox/NameRow/NamePlate/NameMargin" unique_id=1076982878]
 layout_mode = 2
 mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 40
-theme_override_font_sizes/bold_font_size = 40
+theme_override_fonts/normal_font = ExtResource("8_01xll")
+theme_override_fonts/bold_font = ExtResource("8_01xll")
+theme_override_font_sizes/normal_font_size = 70
+theme_override_font_sizes/bold_font_size = 70
 bbcode_enabled = true
 text = "[b]Suriya[/b]"
 fit_content = true
@@ -245,5 +248,6 @@ theme_override_constants/margin_bottom = 16
 
 [node name="DialogueText" type="RichTextLabel" parent="DialogueLayer/DialogueBox/PanelContainer/Margin" unique_id=245217140]
 layout_mode = 2
-theme_override_font_sizes/normal_font_size = 32
+theme_override_fonts/normal_font = ExtResource("8_01xll")
+theme_override_font_sizes/normal_font_size = 50
 text = "Suriya needed to see if he could reach his lecture in time"

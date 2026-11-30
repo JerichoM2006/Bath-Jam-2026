@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dsnnadfcqhdpb" path="res://menu/menu_manager.gd" id="1_6nwqt"]
 [ext_resource type="Texture2D" uid="uid://dqiv8b720yf7s" path="res://sprites/menu_background.png" id="1_j0t7f"]
 [ext_resource type="FontFile" uid="uid://yc0qub8e1s20" path="res://OMORI_GAME2.ttf" id="2_g18jx"]
-[ext_resource type="PackedScene" uid="uid://qy56hlcbo2mt" path="res://rpg/overworld/test_world.tscn" id="2_juveg"]
 [ext_resource type="AudioStream" uid="uid://cy3ndyjcihwcw" path="res://music/PreMenu.wav" id="2_svuvw"]
 [ext_resource type="AudioStream" uid="uid://bvcljf3yfx88m" path="res://music/Menu.wav" id="3_svuvw"]
 
@@ -14,7 +13,9 @@ script = ExtResource("1_6nwqt")
 main_options = NodePath("MarginContainer/VBoxContainer/MarginContainer/MainOptions")
 chapter_options = NodePath("MarginContainer/VBoxContainer/MarginContainer/ChapterOptions")
 credits = NodePath("MarginContainer/VBoxContainer/MarginContainer/Credits")
-chapter1 = ExtResource("2_juveg")
+chapter1 = "uid://56tfyuyarr71"
+chapter2 = "uid://dqx77pqdp3tps"
+chapter3 = "uid://wua2xlbxjbm5"
 menu_intro = ExtResource("2_svuvw")
 menu_music = ExtResource("3_svuvw")
 

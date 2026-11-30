@@ -16,7 +16,7 @@ Dad: The stars look pretty don’t they. You see that constellation over there? 
 ---
 ???: I guess. They’re just dots in the sky. I don’t really see the point of adding meaning to these things.
 ---
-Dad: It makes life more interesting, people like to find stories in the small things. One night, we should go stargazing. I have an old telescope lying around somewhere.
+Dad: It makes life more interesting, people like to find stories in the small things. One night, we should go stargazing. I can show you how to use my telescope!
 ---
 ???: …
 ---
@@ -50,7 +50,7 @@ No one is there.
 ---
 ???: Dad, where are you?
 ---
-(Black hole) Mum: We need to go home now.
+Mum: We need to go home now.
 ---
 The boy runs off, trying to find his dad.
 ---

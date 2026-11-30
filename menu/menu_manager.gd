@@ -7,9 +7,9 @@ extends CanvasLayer
 @export var credits: Control
 
 @export_group("Scenes")
-@export var chapter1: PackedScene
-@export var chapter2: PackedScene
-@export var chapter3: PackedScene
+@export_file("*.tscn") var chapter1: String
+@export_file("*.tscn") var chapter2: String
+@export_file("*.tscn") var chapter3: String
 
 @export_group("Music")
 @export var menu_intro: AudioStream
@@ -22,7 +22,7 @@ func _ready() -> void:
 	_on_back_pressed()
 
 func _on_start_button_pressed() -> void:
-	get_tree().change_scene_to_packed(chapter1)
+	TransitionManager.change_scene(chapter1)
 
 func _on_chapter_button_pressed() -> void:
 	main_options.visible = false
@@ -40,7 +40,7 @@ func _on_back_pressed() -> void:
 	credits.visible = false
 
 func _on_chapter_2_pressed() -> void:
-	get_tree().change_scene_to_packed(chapter2)
+	TransitionManager.change_scene(chapter2)
 
 func _on_chapter_3_pressed() -> void:
-	get_tree().change_scene_to_packed(chapter3)
+	TransitionManager.change_scene(chapter3)
