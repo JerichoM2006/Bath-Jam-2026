@@ -1,13 +1,13 @@
 extends Node
 
 @export_group("References")
-@export var primary_player: AudioStreamPlayer2D
-@export var secondary_player: AudioStreamPlayer2D
+@export var primary_player: AudioStreamPlayer
+@export var secondary_player: AudioStreamPlayer
 
 @export_group("Parameters")
 @export var fading_time: float = 1.0
 
-var current_player: AudioStreamPlayer2D
+var current_player: AudioStreamPlayer
 var tween: Tween
 
 func _ready() -> void:
@@ -16,7 +16,7 @@ func _ready() -> void:
 func play_music(stream: AudioStream) -> void:
 	if current_player.stream == stream:
 		return
-	var next_player: AudioStreamPlayer2D = secondary_player if current_player == primary_player else primary_player
+	var next_player: AudioStreamPlayer = secondary_player if current_player == primary_player else primary_player
 	
 	if tween and tween.is_running():
 		tween.kill()
@@ -50,7 +50,7 @@ func instant_play(stream: AudioStream) -> void:
 	if tween and tween.is_running():
 		tween.kill()
 
-	var next_player: AudioStreamPlayer2D = secondary_player if current_player == primary_player else primary_player
+	var next_player: AudioStreamPlayer = secondary_player if current_player == primary_player else primary_player
 	next_player.stream = stream
 	next_player.volume_db = 0.0
 	next_player.play()
