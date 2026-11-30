@@ -171,7 +171,7 @@ blend_mode = 1
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1073585396]
 position = Vector2(10, -199)
-navigation_polygon = SubResource("NavigationPolygon_oyhc2")
+navigation_polygon = SubResource("NavigationPolygon_ln4xa")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="NavigationRegion2D" unique_id=1223250825]
 z_index = -10
