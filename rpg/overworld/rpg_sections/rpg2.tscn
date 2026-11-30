@@ -262,7 +262,7 @@ tile_map_data = PackedByteArray("AAAAAP7/AwABAAEAAAD///7/AwAAAAEAAAD/////AwACAAE
 tile_set = ExtResource("6_87tcb")
 
 [node name="Player" parent="." unique_id=1421648187 node_paths=PackedStringArray("static_material", "stats_overworld") instance=ExtResource("5_nagqb")]
-position = Vector2(3418.7363, 420.5376)
+position = Vector2(-5636, -273)
 static_material = NodePath("../Shaders/StaticEffect")
 stats_overworld = NodePath("../StatsLayer")
 speed = 800.0

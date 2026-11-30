@@ -59,13 +59,13 @@ script = ExtResource("1_nmblk")
 commands = Array[ExtResource("2_n7e6t")]([SubResource("Resource_ehbgv")])
 
 [sub_resource type="Resource" id="Resource_5tgs3"]
-resource_name = "Ralph: But can’t we live here still? I don’t wa"
+resource_name = "Ralph: But why!? Why can’t we stay!? I don’t wa"
 script = ExtResource("3_a3r16")
 speaker = "Ralph"
-dialogue = "But can’t we live here still? I don’t want to go!"
+dialogue = "But why!? Why can’t we stay!? I don’t want to go!"
 
 [sub_resource type="Resource" id="Resource_o7oi7"]
-resource_name = "[1] Ralph: But can’t we live here still? I don’t wa"
+resource_name = "[1] Ralph: But why!? Why can’t we stay!? I don’t wa"
 script = ExtResource("1_nmblk")
 commands = Array[ExtResource("2_n7e6t")]([SubResource("Resource_5tgs3")])
 
@@ -259,13 +259,13 @@ script = ExtResource("1_nmblk")
 commands = Array[ExtResource("2_n7e6t")]([SubResource("Resource_yqvpp")])
 
 [sub_resource type="Resource" id="Resource_wmfmf"]
-resource_name = "Ralph: (Why is mum so adamant about this? I don"
+resource_name = "Ralph:  (Why is mum making me do this? I don’t "
 script = ExtResource("3_a3r16")
 speaker = "Ralph"
-dialogue = "(Why is mum so adamant about this? I don’t get it)"
+dialogue = " (Why is mum making me do this? I don’t get it)"
 
 [sub_resource type="Resource" id="Resource_t4oo5"]
-resource_name = "[1] Ralph: (Why is mum so adamant about this? I don"
+resource_name = "[1] Ralph:  (Why is mum making me do this? I don’t "
 script = ExtResource("1_nmblk")
 commands = Array[ExtResource("2_n7e6t")]([SubResource("Resource_wmfmf")])
 

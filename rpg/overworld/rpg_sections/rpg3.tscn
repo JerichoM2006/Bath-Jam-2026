@@ -95,6 +95,19 @@ metadata/_custom_type_script = "uid://dyfd8gnh0riq1"
 
 [node name="Rpg3" type="Node2D" unique_id=1399097073]
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2039953067]
+process_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=623187192]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_eu7n0")
+expand_mode = 3
+
 [node name="Shaders" type="CanvasLayer" parent="." unique_id=1972307504]
 layer = 100
 
@@ -122,18 +135,6 @@ visible = false
 
 [node name="StatsLayer" parent="." unique_id=1181645923 node_paths=PackedStringArray("hurt_material") instance=ExtResource("4_4e4re")]
 hurt_material = NodePath("../Shaders/DamageEffect")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2039953067]
-process_mode = 3
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=623187192]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("5_eu7n0")
 
 [node name="Player" parent="." unique_id=1421648187 node_paths=PackedStringArray("static_material", "stats_overworld") instance=ExtResource("5_p6rnf")]
 position = Vector2(8, 4)

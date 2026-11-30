@@ -371,13 +371,13 @@ script = ExtResource("1_m5wqm")
 commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_6l5dv")])
 
 [sub_resource type="Resource" id="Resource_v74l1"]
-resource_name = "???: I am a being from the stars. I am here t"
+resource_name = "???:  I am hunger. I am null. I am zero. I am"
 script = ExtResource("3_fq0m8")
 speaker = "???"
-dialogue = "I am a being from the stars. I am here to help you. I can offer you comfort and peace."
+dialogue = " I am hunger. I am null. I am zero. I am that which feeds in the darkness of the abyss. But I am here to help you. I can offer you comfort and peace."
 
 [sub_resource type="Resource" id="Resource_7g16j"]
-resource_name = "[1] ???: I am a being from the stars. I am here t"
+resource_name = "[1] ???:  I am hunger. I am null. I am zero. I am"
 script = ExtResource("1_m5wqm")
 commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_v74l1")])
 
