@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://c7b2nr5e101d3" path="res://rpg/overworld/interactable.gd" id="9_6m2tb"]
 [ext_resource type="Script" uid="uid://23vvwu3r2ghl" path="res://rpg/overworld/dialogue/dialogue_resource.gd" id="10_m6pd1"]
 [ext_resource type="Texture2D" uid="uid://dr077jnyvvsxv" path="res://sprites/ralph/normal_ralph_portrait.PNG" id="11_ttc7n"]
+[ext_resource type="Texture2D" uid="uid://cywxk773dfcv0" path="res://sprites/ralph/happy_ralph_portrait.PNG" id="12_m6pd1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lhg4b"]
 shader = ExtResource("1_3j2ba")
@@ -91,6 +92,49 @@ metadata/_custom_type_script = "uid://23vvwu3r2ghl"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ln4xa"]
 radius = 301.00165
+
+[sub_resource type="Resource" id="Resource_m6pd1"]
+script = ExtResource("10_m6pd1")
+sprite = ExtResource("11_ttc7n")
+name = "Ralph"
+dialgoue = "Where is everyone?"
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="Resource" id="Resource_ttc7n"]
+script = ExtResource("10_m6pd1")
+name = "8-3-JASC-WTFF"
+dialgoue = "Warning. Warning. Warning."
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="Resource" id="Resource_6m2tb"]
+script = ExtResource("10_m6pd1")
+name = "8-3-JASC-WTFF"
+dialgoue = "Hull breach detected. Go to escape pods immediately."
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="Resource" id="Resource_02ipk"]
+script = ExtResource("10_m6pd1")
+sprite = ExtResource("11_ttc7n")
+name = "Ralph"
+dialgoue = "The ship warning is so loud. I need to go to the escape pods."
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6m2tb"]
+size = Vector2(955, 301)
+
+[sub_resource type="Resource" id="Resource_m8maq"]
+script = ExtResource("10_m6pd1")
+sprite = ExtResource("11_ttc7n")
+name = "Ralph"
+dialgoue = "What's this?"
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
+
+[sub_resource type="Resource" id="Resource_sk66s"]
+script = ExtResource("10_m6pd1")
+sprite = ExtResource("12_m6pd1")
+name = "Ralph"
+dialgoue = "A wrench. I can use it as self defence."
+metadata/_custom_type_script = "uid://23vvwu3r2ghl"
 
 [node name="TestWorld" type="Node2D" unique_id=390283281]
 
@@ -188,3 +232,33 @@ area = NodePath("Area2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/BeginningCutscene/Area2D" unique_id=1414500275]
 shape = SubResource("CircleShape2D_ln4xa")
+
+[node name="BeginningCutscene2" type="Node2D" parent="Interactions" unique_id=1584297953 node_paths=PackedStringArray("canvas", "area")]
+position = Vector2(1559, -305)
+script = ExtResource("9_6m2tb")
+is_oneshot = true
+is_automatic = true
+dialogue_script = Array[ExtResource("10_m6pd1")]([SubResource("Resource_m6pd1"), SubResource("Resource_ttc7n"), SubResource("Resource_6m2tb"), SubResource("Resource_02ipk")])
+canvas = NodePath("../../InteractionLayer")
+area = NodePath("Area2D")
+
+[node name="Area2D" type="Area2D" parent="Interactions/BeginningCutscene2" unique_id=1181619416]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/BeginningCutscene2/Area2D" unique_id=344521546]
+position = Vector2(10, -616)
+shape = SubResource("RectangleShape2D_6m2tb")
+
+[node name="BeginningCutscene3" type="Node2D" parent="Interactions" unique_id=453214101 node_paths=PackedStringArray("canvas", "area")]
+position = Vector2(1543, 296)
+script = ExtResource("9_6m2tb")
+is_oneshot = true
+is_automatic = true
+dialogue_script = Array[ExtResource("10_m6pd1")]([SubResource("Resource_m8maq"), SubResource("Resource_sk66s")])
+canvas = NodePath("../../InteractionLayer")
+area = NodePath("Area2D")
+
+[node name="Area2D" type="Area2D" parent="Interactions/BeginningCutscene3" unique_id=53794473]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/BeginningCutscene3/Area2D" unique_id=2092845716]
+position = Vector2(10, -616)
+shape = SubResource("RectangleShape2D_6m2tb")
