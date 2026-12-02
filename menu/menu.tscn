@@ -130,7 +130,7 @@ theme_override_fonts/font = ExtResource("2_g18jx")
 theme_override_font_sizes/font_size = 100
 text = "Jericho - Programmer
 Suriya - Programmer
-Ash - Muscian
+Ash - Music
 Charlie - Artist"
 
 [node name="Back" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/Credits" unique_id=1146639397]

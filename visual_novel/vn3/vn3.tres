@@ -14,10 +14,10 @@
 [ext_resource type="Texture2D" uid="uid://ecbxrxpkj2v" path="res://sprites/mum/bad_mummy.png" id="7_qec51"]
 
 [sub_resource type="Resource" id="Resource_eyg6y"]
-resource_name = "Ralph: …"
+resource_name = "Ralph: ..."
 script = ExtResource("3_fq0m8")
 speaker = "Ralph"
-dialogue = "…"
+dialogue = "..."
 
 [sub_resource type="Resource" id="Resource_70r1d"]
 resource_name = "Enter LEFT: normal_ralph_portrait.PNG"
@@ -26,15 +26,15 @@ tex = ExtResource("5_qec51")
 metadata/_custom_type_script = "uid://b010xl7a56qy7"
 
 [sub_resource type="Resource" id="Resource_h23mm"]
-resource_name = "[2] Ralph: …"
+resource_name = "[2] Ralph: ..."
 script = ExtResource("1_m5wqm")
 commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_eyg6y"), SubResource("Resource_70r1d")])
 
 [sub_resource type="Resource" id="Resource_cm8gf"]
-resource_name = "Mum: …"
+resource_name = "Mum: ..."
 script = ExtResource("3_fq0m8")
 speaker = "Mum"
-dialogue = "…"
+dialogue = "..."
 
 [sub_resource type="Resource" id="Resource_6udrj"]
 resource_name = "Enter RIGHT: mum_portrait.png"
@@ -44,7 +44,7 @@ tex = ExtResource("6_y77ge")
 metadata/_custom_type_script = "uid://b010xl7a56qy7"
 
 [sub_resource type="Resource" id="Resource_fhypx"]
-resource_name = "[2] Mum: …"
+resource_name = "[2] Mum: ..."
 script = ExtResource("1_m5wqm")
 commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_cm8gf"), SubResource("Resource_6udrj")])
 
@@ -60,13 +60,13 @@ script = ExtResource("1_m5wqm")
 commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_ehbgv")])
 
 [sub_resource type="Resource" id="Resource_5tgs3"]
-resource_name = "Mum: …"
+resource_name = "Mum: ..."
 script = ExtResource("3_fq0m8")
 speaker = "Mum"
-dialogue = "…"
+dialogue = "..."
 
 [sub_resource type="Resource" id="Resource_o7oi7"]
-resource_name = "[1] Mum: …"
+resource_name = "[1] Mum: ..."
 script = ExtResource("1_m5wqm")
 commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_5tgs3")])
 
@@ -126,13 +126,13 @@ script = ExtResource("1_m5wqm")
 commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_7w3vy")])
 
 [sub_resource type="Resource" id="Resource_xgggs"]
-resource_name = "Ralph: …"
+resource_name = "Ralph: ..."
 script = ExtResource("3_fq0m8")
 speaker = "Ralph"
-dialogue = "…"
+dialogue = "..."
 
 [sub_resource type="Resource" id="Resource_osnfl"]
-resource_name = "[1] Ralph: …"
+resource_name = "[1] Ralph: ..."
 script = ExtResource("1_m5wqm")
 commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_xgggs")])
 
@@ -201,16 +201,6 @@ dialogue = "Oh! That one. Unfortunately, I forgot about it."
 resource_name = "[1] Mum: Oh! That one. Unfortunately, I forgot ab"
 script = ExtResource("1_m5wqm")
 commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_2il75")])
-
-[sub_resource type="Resource" id="Resource_yqvpp"]
-resource_name = "Ralph: "
-script = ExtResource("3_fq0m8")
-speaker = "Ralph"
-
-[sub_resource type="Resource" id="Resource_rvh6o"]
-resource_name = "[1] Ralph: "
-script = ExtResource("1_m5wqm")
-commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_yqvpp")])
 
 [sub_resource type="Resource" id="Resource_wmfmf"]
 resource_name = "Ralph: Will we ever see dad’s grave again?"
@@ -288,13 +278,13 @@ script = ExtResource("1_m5wqm")
 commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_halva")])
 
 [sub_resource type="Resource" id="Resource_6v7t6"]
-resource_name = "Mum: …"
+resource_name = "Mum: ..."
 script = ExtResource("3_fq0m8")
 speaker = "Mum"
-dialogue = "…"
+dialogue = "..."
 
 [sub_resource type="Resource" id="Resource_d6yrf"]
-resource_name = "[1] Mum: …"
+resource_name = "[1] Mum: ..."
 script = ExtResource("1_m5wqm")
 commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_6v7t6")])
 
@@ -310,13 +300,13 @@ script = ExtResource("1_m5wqm")
 commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_2t61w")])
 
 [sub_resource type="Resource" id="Resource_qeiof"]
-resource_name = "Mum: …"
+resource_name = "Mum: ..."
 script = ExtResource("3_fq0m8")
 speaker = "Mum"
-dialogue = "…"
+dialogue = "..."
 
 [sub_resource type="Resource" id="Resource_ttpcr"]
-resource_name = "[1] Mum: …"
+resource_name = "[1] Mum: ..."
 script = ExtResource("1_m5wqm")
 commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_qeiof")])
 
@@ -437,13 +427,13 @@ script = ExtResource("1_m5wqm")
 commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_4l0ew")])
 
 [sub_resource type="Resource" id="Resource_t08wb"]
-resource_name = "Ralph: …Why would you do this for me?"
+resource_name = "Ralph: ...Why would you do this for me?"
 script = ExtResource("3_fq0m8")
 speaker = "Ralph"
-dialogue = "…Why would you do this for me?"
+dialogue = "...Why would you do this for me?"
 
 [sub_resource type="Resource" id="Resource_oqjn8"]
-resource_name = "[1] Ralph: …Why would you do this for me?"
+resource_name = "[1] Ralph: ...Why would you do this for me?"
 script = ExtResource("1_m5wqm")
 commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_t08wb")])
 
@@ -459,13 +449,13 @@ script = ExtResource("1_m5wqm")
 commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_q7bnw")])
 
 [sub_resource type="Resource" id="Resource_mpfcl"]
-resource_name = "Ralph: …"
+resource_name = "Ralph: ..."
 script = ExtResource("3_fq0m8")
 speaker = "Ralph"
-dialogue = "…"
+dialogue = "..."
 
 [sub_resource type="Resource" id="Resource_bfe20"]
-resource_name = "[1] Ralph: …"
+resource_name = "[1] Ralph: ..."
 script = ExtResource("1_m5wqm")
 commands = Array[ExtResource("2_xkg3w")]([SubResource("Resource_mpfcl")])
 
@@ -552,4 +542,4 @@ metadata/_custom_type_script = "uid://2ll31v1lcvuq"
 
 [resource]
 script = ExtResource("4_56j0s")
-beats = Array[ExtResource("1_m5wqm")]([SubResource("Resource_h23mm"), SubResource("Resource_fhypx"), SubResource("Resource_wadjr"), SubResource("Resource_o7oi7"), SubResource("Resource_22vka"), SubResource("Resource_jtilf"), SubResource("Resource_q3kfl"), SubResource("Resource_cirhv"), SubResource("Resource_2bhkw"), SubResource("Resource_osnfl"), SubResource("Resource_1olq2"), SubResource("Resource_ptwra"), SubResource("Resource_ucyt7"), SubResource("Resource_jque4"), SubResource("Resource_0jqse"), SubResource("Resource_h8m5m"), SubResource("Resource_rvh6o"), SubResource("Resource_t4oo5"), SubResource("Resource_df8x0"), SubResource("Resource_ra0lj"), SubResource("Resource_7t8ok"), SubResource("Resource_ydiev"), SubResource("Resource_va5ic"), SubResource("Resource_tt4et"), SubResource("Resource_d6yrf"), SubResource("Resource_wxfin"), SubResource("Resource_ttpcr"), SubResource("Resource_rq3ek"), SubResource("Resource_p7u5a"), SubResource("Resource_k5qub"), SubResource("Resource_a6vxe"), SubResource("Resource_7g16j"), SubResource("Resource_040h2"), SubResource("Resource_k3ppt"), SubResource("Resource_duyq1"), SubResource("Resource_xdvkf"), SubResource("Resource_5gkgt"), SubResource("Resource_oqjn8"), SubResource("Resource_cbmpv"), SubResource("Resource_bfe20"), SubResource("Resource_dlauu"), SubResource("Resource_t0wuj"), SubResource("Resource_32frm"), SubResource("Resource_dxuhs"), SubResource("Resource_1tigm"), SubResource("Resource_rjtpd")])
+beats = Array[ExtResource("1_m5wqm")]([SubResource("Resource_h23mm"), SubResource("Resource_fhypx"), SubResource("Resource_wadjr"), SubResource("Resource_o7oi7"), SubResource("Resource_22vka"), SubResource("Resource_jtilf"), SubResource("Resource_q3kfl"), SubResource("Resource_cirhv"), SubResource("Resource_2bhkw"), SubResource("Resource_osnfl"), SubResource("Resource_1olq2"), SubResource("Resource_ptwra"), SubResource("Resource_ucyt7"), SubResource("Resource_jque4"), SubResource("Resource_0jqse"), SubResource("Resource_h8m5m"), SubResource("Resource_t4oo5"), SubResource("Resource_df8x0"), SubResource("Resource_ra0lj"), SubResource("Resource_7t8ok"), SubResource("Resource_ydiev"), SubResource("Resource_va5ic"), SubResource("Resource_tt4et"), SubResource("Resource_d6yrf"), SubResource("Resource_wxfin"), SubResource("Resource_ttpcr"), SubResource("Resource_rq3ek"), SubResource("Resource_p7u5a"), SubResource("Resource_k5qub"), SubResource("Resource_a6vxe"), SubResource("Resource_7g16j"), SubResource("Resource_040h2"), SubResource("Resource_k3ppt"), SubResource("Resource_duyq1"), SubResource("Resource_xdvkf"), SubResource("Resource_5gkgt"), SubResource("Resource_oqjn8"), SubResource("Resource_cbmpv"), SubResource("Resource_bfe20"), SubResource("Resource_dlauu"), SubResource("Resource_t0wuj"), SubResource("Resource_32frm"), SubResource("Resource_dxuhs"), SubResource("Resource_1tigm"), SubResource("Resource_rjtpd")])
